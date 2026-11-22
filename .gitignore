@@ -1,0 +1,15 @@
+/page-build/
+/概率与统计-复习.html
+/SDSC5001-Lecture1-Reading*.html
+/学习记录-本机.json
+/学习记录-本机.tmp
+/state-*.json
+/state-*.tmp
+*.local.json
+*.local.tmp
+*.pdf
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.venv/
