@@ -1,0 +1,109 @@
+import json
+from pathlib import Path
+import re
+import tempfile
+import threading
+import unittest
+from contextlib import contextmanager
+from http.client import HTTPConnection
+
+from study_workbench.app import STATE_NAME, WorkbenchServer
+
+
+@contextmanager
+def running_workbench(workspace, tutor=None):
+    options = {"tutor": tutor} if tutor is not None else {}
+    server = WorkbenchServer(("127.0.0.1", 0), workspace, workspace / STATE_NAME, **options)
+    worker = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.02})
+    worker.start()
+    try:
+        yield server.server_port
+    finally:
+        server.shutdown()
+        server.server_close()
+        worker.join()
+
+
+def request(port, method, path, payload=None):
+    connection = HTTPConnection("127.0.0.1", port, timeout=5)
+    try:
+        headers = {"Origin": f"http://127.0.0.1:{port}", "Content-Type": "application/json"}
+        data = None if payload is None else json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        connection.request(method, path, body=data, headers=headers)
+        response = connection.getresponse()
+        return response.status, response.read().decode("utf-8")
+    finally:
+        connection.close()
+
+
+class WorkbenchTests(unittest.TestCase):
+    def test_reopens_last_position_draft_and_conversation_from_disk(self):
+        with tempfile.TemporaryDirectory() as directory:
+            workspace = Path(directory)
+            current = {
+                "node": "p-value",
+                "scroll": 742,
+                "quote": "at least as extreme",
+                "rev": 10,
+                "threads": {
+                    "p-value": {
+                        "messages": [{"role": "user", "text": "包括等号吗？"}],
+                        "draft": "还没确认的草稿",
+                        "notes": [{"text": "至少一样极端，包含等号。"}],
+                    }
+                },
+            }
+            with running_workbench(workspace) as port:
+                self.assertEqual(request(port, "POST", "/api/state", current)[0], 200)
+                stale = dict(current, rev=8, scroll=0)
+                self.assertEqual(request(port, "POST", "/api/state", stale)[0], 200)
+            with running_workbench(workspace) as port:
+                status, state = request(port, "GET", "/api/state")
+            self.assertEqual(status, 200)
+            self.assertEqual(json.loads(state), current)
+
+    def test_exports_confirmed_notes_without_dialogue_or_drafts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            workspace = Path(directory)
+            state = {
+                "rev": 1, "node": "p-value",
+                "threads": {
+                    "p-value": {
+                        "draft": "未确认说明",
+                        "notes": [{"text": "已确认笔记"}],
+                        "messages": [{"role": "user", "text": "个人问答内容"}],
+                    }
+                },
+            }
+            with running_workbench(workspace) as port:
+                self.assertEqual(request(port, "POST", "/api/state", state)[0], 200)
+                status, html = request(port, "GET", "/export")
+                self.assertEqual(status, 200)
+                saved = re.search(r'id="export-data" type="application/json">(.*?)</script>', html)
+                self.assertIsNotNone(saved)
+                self.assertEqual(json.loads(saved[1]), {"threads": {"p-value": {"notes": [{"text": "已确认笔记"}]}}})
+                self.assertNotIn("个人问答内容", html)
+                self.assertNotIn("未确认说明", html)
+
+    def test_question_includes_selected_sentence_and_saved_notes(self):
+        observed = []
+
+        def tutor(context):
+            observed.append(context)
+            return {"reply": "包括观察值。", "draft": "至少一样极端：包含等号。", "usedMemory": True, "mode": "live"}
+
+        with tempfile.TemporaryDirectory() as directory:
+            with running_workbench(Path(directory), tutor) as port:
+                status, reply = request(port, "POST", "/api/ask", {
+                    "id": "p-value",
+                    "quote": "at least as extreme",
+                    "text": "我还没理解包含等号的地方。",
+                    "history": [{"role": "assistant", "text": "右尾应当看更大的值。"}],
+                    "previous": ["先确认检验方向。"],
+                })
+        self.assertEqual(status, 200)
+        answer = json.loads(reply)
+        self.assertEqual(answer["draft"], "至少一样极端：包含等号。")
+        self.assertTrue(answer["usedMemory"])
+        self.assertEqual(observed[0]["quote"], "at least as extreme")
+        self.assertEqual(observed[0]["previous"], ["先确认检验方向。"])

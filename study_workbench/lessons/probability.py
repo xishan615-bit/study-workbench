@@ -1,4 +1,4 @@
-"""Course Review PDF, pp. 2–21. Explanations and English practice are editorial."""
+"""Curated bilingual course example. The original slides are local inputs."""
 
 GROUPS = [
     ("1.1", "概率与推断"),

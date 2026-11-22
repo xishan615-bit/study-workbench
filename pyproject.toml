@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "study-workbench"
+version = "0.1.0"
+description = "Local bilingual study workbench with topic-linked notes."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["PyMuPDF>=1.24"]
+
+[project.scripts]
+study-workbench = "study_workbench.app:main"
+
+[tool.setuptools.packages.find]
+include = ["study_workbench*"]
+
+[tool.setuptools.package-data]
+study_workbench = ["web/*.html"]
