@@ -82,8 +82,43 @@ class WorkbenchTests(unittest.TestCase):
                 saved = re.search(r'id="export-data" type="application/json">(.*?)</script>', html)
                 self.assertIsNotNone(saved)
                 self.assertEqual(json.loads(saved[1]), {"threads": {"p-value": {"notes": [{"text": "已确认笔记"}]}}})
+                course = re.search(r'id="course-data" type="application/json">(.*?)</script>', html)
+                self.assertIsNotNone(course)
+                bundled = json.loads(course[1])
+                bayes = next(node for node in bundled["nodes"] if node["id"] == "bayes")
+                self.assertIn("蓝章", bayes["beginner"][0])
                 self.assertNotIn("个人问答内容", html)
                 self.assertNotIn("未确认说明", html)
+
+    def test_uses_workspace_catalog_for_full_course_and_export(self):
+        catalog = {
+            "groups": [["1.1", "计数"]],
+            "nodes": [{
+                "id": "roll-a-die", "section": "1.1", "title": "掷骰子", "en": "Rolling a die",
+                "refs": [1], "zh": "公平骰子有六个等可能的结果。", "terms": "fair die（公平骰子）",
+                "question": "What is the probability of rolling a six?", "answer": "One sixth.",
+                "point": "数清所有等可能的结果。", "beginner": ["把骰子的六个面分别摊开来看。"],
+            }],
+            "pages": {"1": ["掷骰子", "1", ["roll-a-die"]]},
+            "meta": {
+                "full": True, "title": "测试课程", "en": "Test course", "sourcePageCount": 1,
+                "initialNode": "roll-a-die", "notice": "演示数据",
+                "chapters": [{
+                    "id": "1", "label": "Chapter 1", "title": "计数", "en": "Counting",
+                    "start": 1, "span": "1", "focus": "数结果。",
+                }],
+            },
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            workspace = Path(directory)
+            (workspace / "course.local.json").write_text(json.dumps(catalog), encoding="utf-8")
+            with running_workbench(workspace) as port:
+                for route in ("/", "/export"):
+                    status, html = request(port, "GET", route)
+                    self.assertEqual(status, 200)
+                    expected = dict(catalog, images={})
+                    course = re.search(r'id="course-data" type="application/json">(.*?)</script>', html)
+                    self.assertEqual(json.loads(course[1]), expected)
 
     def test_question_includes_selected_sentence_and_saved_notes(self):
         observed = []

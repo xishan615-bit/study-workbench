@@ -7,9 +7,12 @@ GROUPS = [
     ("1.4", "假设检验"),
 ]
 
-def node(id, section, title, en, refs, zh, terms, question, answer, point):
-    return dict(id=id, section=section, title=title, en=en, refs=refs, zh=zh,
-                terms=terms, question=question, answer=answer, point=point)
+def node(id, section, title, en, refs, zh, terms, question, answer, point, *, beginner=()):
+    result = dict(id=id, section=section, title=title, en=en, refs=refs, zh=zh,
+                  terms=terms, question=question, answer=answer, point=point)
+    if beginner:
+        result["beginner"] = list(beginner)
+    return result
 
 NODES = [
     node("bayes", "1.1", "贝叶斯定理", "Bayes’ theorem", [3],
@@ -17,7 +20,11 @@ NODES = [
          "prior probability（先验概率）；likelihood（似然）；evidence（证据或归一化分母）；posterior probability（后验概率）",
          "Identify the prior, likelihood, evidence and posterior in Bayes’ theorem.",
          "P(B|A) = P(A|B)P(B)/P(A). The denominator is the marginal probability of the evidence.",
-         "先确定在问哪个条件方向，再写分母。P(A|B) 与 P(B|A) 通常不同。"),
+         "先确定在问哪个条件方向，再写分母。P(A|B) 与 P(B|A) 通常不同。",
+         beginner=(
+             "一家书店有 20 张订单，其中 4 张是预约单。预约单里有 3 张盖了蓝章，普通订单里也有 2 张盖了蓝章。看到蓝章时，这张订单有多大机会是预约单？",
+             "先把盖蓝章的订单摆出来，一共有 3+2=5 张，其中 3 张是预约单。答案是 3÷5。要是改问预约单有多少盖了蓝章，就先摆出 4 张预约单，答案变成 3÷4。",
+         )),
     node("inference", "1.1", "从样本推断总体", "Statistical inference", [4],
          "总体分布带有未知参数 μ、σ² 等。抽样时把 X₁,…,Xₙ 看作随机变量，采到的数据是这些变量的实际取值。课件图中使用独立同分布随机样本，观测值示意为 3.5、4.2、…、2.8。估计回答参数大约是多少，例如 μ 的点估计为 2.5，区间估计为 (2.0, 3.0)。检验则回答数据对某个主张是否提供了足够证据，例如 μ ≤ 2 对 μ > 2。",
          "population（总体）；random sample（随机样本）；independent and identically distributed, i.i.d.（独立同分布）；observed data（观测数据）",
@@ -113,7 +120,11 @@ NODES = [
          "assuming that the null hypothesis is true（假定零假设成立）；at least as extreme as observed（至少和观察到的一样极端）；observed test statistic（观测检验统计量）",
          "What does a p-value of 0.03 mean?",
          "If H₀ were true, the probability of obtaining a test statistic at least as extreme as the observed one would be 0.03.",
-         "at least as extreme 里的 at least 包含观测值本身。条件写在 H₀ 上。"),
+         "at least as extreme 里的 at least 包含观测值本身。条件写在 H₀ 上。",
+         beginner=(
+             "假如你怀疑硬币偏向正面，抛三次得到两次正面。先按公平硬币来想，这个结果有多常见？",
+             "三次抛掷共有八种同样可能的结果。刚好两次正面有三种，三次正面有一种。从观测的两次开始，把两次和三次都算进去，所以这个右尾 p 值是 4÷8。",
+         )),
     node("p-value-slide", "1.4", "品茶 p 值图与边界差异", "Tea example: discrete p-value", [20, 19, 18, 11],
          "原图比较 X=1 与 X=7。它使用严格大于，给出 P(X′>1)=247/256≈0.9648 和 P(X′>7)=1/256≈0.0039。课件第 19 页的「至少一样极端」定义包含观察值，所以以同一个二项模型为例，应算 P(X′≥1)=255/256≈0.9961 和 P(X′≥7)=9/256≈0.0352。两种写法在 0.05 门槛下的拒绝决定恰好一致，数值仍不同。\n补充区别：第 11 页的固定四杯分组与上述二项模型的独立试验假设不同。若每组固定四杯且猜测者恰好选四杯，猜中某一组四杯的数量可按超几何分布建模；总判断正确数只能是偶数。这一建模提醒是补充，不属于原图的解答。",
          "strictly more extreme（严格更极端）；include the observed value（包含观察值）；a discrete test statistic（离散检验统计量）；under the binomial model（在二项模型下）",

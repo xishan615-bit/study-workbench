@@ -11,6 +11,10 @@ header{height:64px;display:flex;align-items:center;justify-content:space-between
 #reading{padding:30px clamp(20px,3vw,48px) 60px;scroll-behavior:auto}#reading>div{max-width:870px;margin:auto}.intro{padding:4px 0 22px}.intro h1{font-size:clamp(28px,3.5vw,46px);font-weight:750;line-height:1.15;margin:8px 0 9px;letter-spacing:-.03em}.intro p{margin:8px 0}.notice{background:var(--warm);padding:8px 12px;border-radius:7px;font-size:13px}.section-title{font-weight:750;font-size:20px;margin:22px 0 11px}.section-title span{color:var(--green);margin-right:8px}
 article{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:20px 22px;margin-bottom:13px;scroll-margin-top:17px}article.is-active{border-color:#79a590}article h3{font-size:22px;line-height:1.32;margin:5px 0}.en-title{font-size:14px;color:var(--soft);margin:0 0 10px}.node-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.node-top button{white-space:nowrap}.zh p{margin:10px 0}.english{background:var(--pale);border-radius:8px;padding:11px 13px;margin:14px 0 11px;font-size:14px}.english p{margin:4px 0}.english summary{cursor:pointer}.refs{display:flex;flex-wrap:wrap;gap:5px}.refs button{padding:3px 7px;font-size:12px}h4{margin:0}.term{line-height:1.55}.saved-note{border-left:3px solid var(--green);padding:0 8px 0 11px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7f2}.saved-note p{margin:4px 0}.notes:empty{display:none}.coverage{padding:10px 0 20px}.coverage summary{cursor:pointer;font-weight:700}.coverage table{width:100%;margin-top:10px;border-collapse:collapse;font-size:13px}.coverage td,.coverage th{padding:5px 8px;text-align:left;border-bottom:1px solid var(--line)}
 #chat{background:var(--paper);border-left:1px solid var(--line);display:flex;flex-direction:column;padding:16px;gap:10px}.chat-head{display:flex;justify-content:space-between;align-items:start;gap:8px}.chat-head h2{font-size:19px;margin:2px 0}.chat-head p{margin:0}.chat-meta{padding:7px 9px;border-radius:7px;background:var(--pale);white-space:pre-wrap;overflow-wrap:anywhere}#history{overflow:auto;flex:1;min-height:60px;padding:0 2px}.msg{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:9px 10px;margin:8px 0;border-radius:8px}.msg.user{background:var(--pale)}.msg strong{display:block;font-size:12px;color:var(--green);margin-bottom:3px}.msg button{display:block;margin-top:4px}.msg p{margin:3px 0}.draft{padding:9px;background:var(--warm);border-radius:8px}.draft p{margin:0 0 5px}.draft textarea{min-height:70px}textarea{display:block;width:100%;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff;color:var(--ink);font-size:14px}#question{min-height:70px}.compose-actions{display:flex;gap:7px;align-items:center;margin-top:7px;flex-wrap:wrap}.active-quote{font-size:13px;border-left:2px solid #7ba795;padding-left:8px;font-style:normal;margin:0}.help{font-size:13px}.status{font-size:12px;color:var(--soft)}#selection{position:fixed;z-index:5;box-shadow:0 2px 8px #1c3a3230}dialog{width:min(95vw,1000px);border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#25343178}dialog .dialog-head{display:flex;gap:10px;align-items:center;justify-content:space-between}dialog img{display:block;width:100%;height:auto;max-height:75dvh;object-fit:contain;margin-top:7px}
+.beginner{background:#f9f4e8;border-left:3px solid #a27742;border-radius:0 8px 8px 0;margin:12px 0 16px;padding:11px 14px;line-height:1.75;overflow-wrap:anywhere}
+.beginner h4{color:#624823}.beginner p{margin:8px 0}.beginner p:last-child{margin-bottom:0}
+.before-beginner .beginner,.before-beginner .course-explanation-title{display:none}
+.course-chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;margin-top:12px}.course-chapters button{text-align:left;overflow-wrap:anywhere;font-size:13px}.course-chapters button span{display:block;color:var(--soft);font-weight:400}.lecture-header{margin:35px 0 16px;padding:4px 0 12px;border-bottom:1px solid var(--line)}.lecture-header h2{font-size:29px;margin:4px 0;line-height:1.3}.lecture-header p{margin:5px 0}.chapter-menu>summary{cursor:pointer;padding:6px 5px;margin:4px 0;color:var(--green);font-weight:650;overflow-wrap:anywhere}.chapter-menu>div{padding-left:6px}.point{color:var(--soft);font-size:13px;margin:0 0 11px}.exam-order{margin-top:12px!important}.card-link{padding:3px 7px;font-size:12px;margin:0 5px 5px 0}
 [hidden]{display:none!important}body.reader #layout{grid-template-columns:234px minmax(0,1fr)}body.reader #chat,body.reader .ask-btn{display:none}
 @media(max-width:1150px){#layout{grid-template-columns:183px minmax(0,1fr) 308px}#reading{padding-inline:21px}nav{padding-inline:10px}}
 @media(max-width:850px){#layout{grid-template-columns:145px minmax(0,1fr)}#chat{position:fixed;right:0;top:64px;bottom:0;width:min(355px,100vw);transform:translateX(100%);z-index:3;box-shadow:-10px 0 30px #2d453420}body.chat-open #chat{transform:none}body.reader #layout{grid-template-columns:145px minmax(0,1fr)}}
@@ -19,13 +23,13 @@ article{background:var(--paper);border:1px solid var(--line);border-radius:13px;
 </style>
 </head>
 <body>
-<header><strong>SDSC5001 · 复习工作台</strong><div class="actions"><span class="status" id="saveStatus" role="status"></span><button id="export">下载阅读版</button><button id="mobileChat">问答</button></div></header>
+<header><strong>SDSC5001 · 复习工作台</strong><div class="actions"><span class="status" id="saveStatus" role="status"></span><button id="home" data-home="1" hidden>课程目录</button><button id="export">下载阅读版</button><button id="mobileChat">问答</button></div></header>
 <div id="layout">
 <nav aria-label="章节目录"><label class="eyebrow" for="find">章节目录</label><input id="find" type="search" placeholder="搜索术语、公式、页码"><div id="tree"></div></nav>
 <main id="reading" tabindex="0"><div>
-<div class="intro"><div class="eyebrow">Lecture 01 · 交互试点</div><h1>概率与统计</h1><p class="muted">Probability and Statistics</p><p>沿着目录复习。遇到疑问，选中原句或点「问这一点」。知识点下方会显示你确认保存的复习笔记。</p><div class="notice">本页取总复习 PDF 第 2–21 页。PDF 首页所列期末范围为 Lecture 2–9。</div></div>
+<div class="intro"><div class="eyebrow" id="introLabel">Lecture 01 · 交互试点</div><h1 id="courseTitle">概率与统计</h1><p class="muted" id="courseEnglish">Probability and Statistics</p><p>沿着目录复习。遇到疑问，选中原句或点「问这一点」。知识点下方会显示你确认保存的复习笔记。</p><div id="courseNotice" class="notice">本页取总复习 PDF 第 2–21 页。PDF 首页所列期末范围为 Lecture 2–9。</div><div class="course-chapters" id="chapterGrid" hidden></div></div>
 <div id="content"></div>
-<details class="coverage" id="coverage"><summary>逐页覆盖清单 · PDF 2–21 页</summary><div id="coverageList"></div></details>
+<details class="coverage" id="coverage"><summary id="coverageTitle">逐页覆盖清单 · PDF 2–21 页</summary><div id="coverageList"></div></details>
 </div></main>
 <aside id="chat" aria-label="学习问答">
 <div class="chat-head"><div><div class="eyebrow">知识点问答</div><h2 id="chatTitle"></h2><p class="muted small" id="chatPage"></p></div><button id="closeChat">收起</button></div>
@@ -46,10 +50,18 @@ const exportData = JSON.parse(document.querySelector("#export-data").textContent
 const reader = location.protocol === "file:" || exportData !== null;
 const el = id => document.getElementById(id);
 const nodes = Object.fromEntries(course.nodes.map(n => [n.id,n]));
+const meta = course.meta || {};
+const chapters = meta.chapters || [];
+const expanded = new Set();
+const hasBeginner = course.nodes.some(n => n.beginner?.length);
+const priorReadingLayout = meta.full ? "full-course-v1" : "lecture-1";
+const currentLayout = hasBeginner ? (meta.full ? "full-course-v2" : "lecture-1-v2") : priorReadingLayout;
+const initialNode = (Object.hasOwn(nodes,meta.initialNode) ? nodes[meta.initialNode] : course.nodes[0]).id;
+const chapterOf = n => n.section.split(".")[0];
 const storeKey = "sdsc5001-l01-study-prototype-v1";
 const clean = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const quoteHtml = value => clean(value);
-const blank = () => ({node:"bayes", quote:"", scroll:0, chatScroll:0, open:false, rev:0, threads:{}});
+const blank = () => ({node:initialNode, quote:"", scroll:0, chatScroll:0, open:false, rev:0, threads:{}});
 const emptyThread = () => ({messages:[],notes:[],draft:"",input:""});
 let state = blank(), queue = Promise.resolve(), timer, selection, activeRequest, restoring = true;
 let serverEnabled = !reader;
@@ -89,24 +101,53 @@ function sync(keepalive = false){
     return queue;
 }
 function renderTree(query = ""){
-    const q = query.toLowerCase().trim().replace(/^pdf\s*/,"");
-    const matches = n => !q || [n.title,n.en,n.zh,n.terms,n.question,n.answer,n.point,...n.refs].join(" ").toLowerCase().includes(q);
-    el("tree").innerHTML = course.groups.map(([id,title]) => {
+    const q = query.toLowerCase().trim();
+    const page = /^(?:pdf\s*)?(\d+)\s*页?$/.exec(q);
+    const matches = n => !q || (page ? n.refs.includes(Number(page[1])) :
+        [n.title,n.en,n.zh,n.terms,n.question,n.answer,n.point,...(n.beginner || [])].join(" ").toLowerCase().includes(q));
+    const groups = selected => selected.map(([id,title]) => {
         const items = course.nodes.filter(n=>n.section===id && matches(n));
         if(!items.length) return "";
         return '<h3>'+clean(id+" "+title)+'</h3>'+items.map(n=>'<button type="button" class="'+(n.id===state.node?'current':'')+'" data-jump="'+n.id+'">'+clean(n.title)+'</button>').join("");
-    }).join("") + (q && !course.nodes.some(matches)?'<p class="small">没有找到对应知识点。</p>':'')+'<button class="coverage-btn" data-coverage="1">逐页覆盖清单</button>';
+    }).join("");
+    const tree = chapters.length?chapters.map(ch=>{
+        const entries=groups(course.groups.filter(([id])=>id.split(".")[0]===ch.id));
+        if(!entries)return "";
+        const open=q || expanded.has(ch.id) || chapterOf(nodes[state.node])===ch.id;
+        return '<details class="chapter-menu" data-menu="'+clean(ch.id)+'" '+(open?'open':'')+'><summary>'+clean(ch.label+' · '+ch.title)+'</summary><div>'+entries+'</div></details>';
+    }).join(""):groups(course.groups);
+    el("tree").innerHTML=tree+(q && !course.nodes.some(matches)?'<p class="small">没有找到对应知识点。</p>':'')+'<button class="coverage-btn" data-coverage="1">逐页覆盖清单</button>';
 }
 function renderContent(){
-    el("content").innerHTML = course.groups.map(([id,title])=>'<h2 class="section-title"><span>'+id+'</span>'+clean(title)+'</h2>'+course.nodes.filter(n=>n.section===id).map(n=>
+    const groups = selection=>selection.map(([id,title])=>'<h2 class="section-title"><span>'+clean(id)+'</span>'+clean(title)+'</h2>'+course.nodes.filter(n=>n.section===id).map(n=>
         '<article id="item-'+n.id+'" data-node="'+n.id+'"><div class="node-top"><div><h3>'+clean(n.title)+'</h3><p class="en-title" lang="en">'+clean(n.en)+'</p></div><button class="ask-btn" data-ask="'+n.id+'">问这一点</button></div>'+
-        '<div class="zh">'+n.zh.split("\n").map((p,i)=>'<p data-paragraph="'+i+'">'+clean(p)+'</p>').join("")+'</div>'+
+        (n.beginner?.length?'<section class="beginner" aria-labelledby="beginner-'+n.id+'"><h4 id="beginner-'+n.id+'">零基础讲解</h4>'+n.beginner.map(p=>'<p>'+clean(p)+'</p>').join("")+'</section>':'')+
+        '<div class="zh">'+(n.beginner?.length?'<h4 class="course-explanation-title">课件知识点</h4>':'')+n.zh.split("\n").map((p,i)=>'<p data-paragraph="'+i+'">'+clean(p)+'</p>').join("")+'</div>'+
         '<div class="english"><h4>英文考点与表达</h4><p class="term">'+clean(n.terms)+'</p><p><span class="muted small">练习题干：</span><span lang="en">'+clean(n.question)+'</span></p><details><summary>查看英文示范答法</summary><p lang="en">'+clean(n.answer)+'</p></details></div>'+
+        (meta.full?'<p class="point"><strong>考前提醒：</strong>'+clean(n.point)+'</p>':'')+
+        (n.related?.length?'<div class="small muted">关联知识点 '+n.related.map(key=>'<button class="card-link" data-jump="'+key+'">'+clean(nodes[key].title)+'</button>').join("")+'</div>':'')+
         '<div class="notes" id="notes-'+n.id+'"></div><div class="refs" aria-label="来源">'+n.refs.map(refButton).join("")+'</div></article>'
     ).join("")).join("");
+    el("content").innerHTML=chapters.length?chapters.map(ch=>
+      '<div class="lecture-header" id="lecture-'+clean(ch.id)+'"><div class="eyebrow">'+clean(ch.label+' · PDF '+ch.span)+'</div><h2>'+clean(ch.title)+'</h2><p lang="en" class="muted">'+clean(ch.en)+'</p><p>'+clean(ch.focus)+'</p>'+refButton(ch.start)+'</div>'+
+      groups(course.groups.filter(([id])=>id.split(".")[0]===ch.id))
+    ).join(""):groups(course.groups);
     el("coverageList").innerHTML='<table><thead><tr><th>原页</th><th>内容</th><th>知识点归属</th></tr></thead><tbody>'+Object.entries(course.pages).map(([p,[label,slide,ids]])=>
       '<tr><td>'+refButton(p)+'</td><td>'+clean(label)+' <span class="muted">· 幻灯片 '+clean(slide)+'</span></td><td>'+ (ids.length?ids.map(id=>'<button class="subtle" data-jump="'+id+'">'+clean(nodes[id].title)+'</button>').join(""):'章节封面')+'</td></tr>').join("")+'</tbody></table>';
     course.nodes.forEach(n=>renderNotes(n.id));
+}
+function setCourseHeader(){
+    if(!meta.full)return;
+    document.title=meta.title;
+    el("introLabel").textContent=course.nodes.length+" 个知识点 · "+meta.sourcePageCount+" 页逐页索引";
+    el("courseTitle").textContent=meta.title;
+    el("courseEnglish").textContent=meta.en;
+    el("courseNotice").textContent=meta.notice;
+    el("coverageTitle").textContent="逐页覆盖清单 · PDF 1–"+meta.sourcePageCount+" 页";
+    el("home").hidden=false;
+    el("chapterGrid").hidden=false;
+    const order=chapters.filter(ch=>ch.id!=="1").concat(chapters.filter(ch=>ch.id==="1"));
+    el("chapterGrid").innerHTML=order.map(ch=>'<button data-lecture="'+clean(ch.id)+'">'+clean(ch.label+' · '+ch.title)+'<span>'+clean(ch.id==="1"?"先修回顾":"PDF "+ch.span+" 页")+'</span></button>').join("");
 }
 function refButton(p){return '<button class="source-ref" type="button" data-page="'+p+'">PDF '+p+' 页</button>';}
 function renderNotes(id){
@@ -122,7 +163,8 @@ function renderActive(){
 function renderChat({historyEnd=false}={}){
     const n=nodes[state.node], t=getThread(n.id);
     el("chatTitle").textContent=n.title;
-    el("chatPage").textContent="Lecture 01 · PDF "+n.refs.join("、")+" 页";
+    const chapter=chapters.find(ch=>ch.id===chapterOf(n));
+    el("chatPage").textContent=(chapter?.label||"Lecture 01")+" · PDF "+n.refs.join("、")+" 页";
     el("quote").textContent=state.quote;
     el("quote").hidden=!state.quote;
     el("memory").hidden=!t.notes.length;
@@ -147,7 +189,7 @@ function choose(id,{ask=false,quote="",jump=false}={}){
     if(changed||ask)state.quote=quote;
     if(ask){state.open=true;document.body.classList.add("chat-open");}
     renderActive();
-    renderChat({historyEnd:changed});
+    if(!reader)renderChat({historyEnd:changed});
     if(jump){
         el("item-"+id).scrollIntoView({block:"start"});
         state.scroll=el("reading").scrollTop;
@@ -158,7 +200,7 @@ function choose(id,{ask=false,quote="",jump=false}={}){
 function zoomPage(number){
     const [title,slide]=course.pages[number];
     const image=course.images[number];
-    el("sourceTitle").textContent="PDF "+number+" 页 · 幻灯片 "+slide+" · "+title;
+    el("sourceTitle").textContent="PDF "+number+" 页 · "+(slide==="—"?"":"幻灯片 "+slide+" · ")+title;
     el("missingSource").hidden=!!image;el("sourceImage").hidden=!image;
     if(image){el("sourceImage").src=image;el("sourceImage").alt=title;}
     el("source").showModal();
@@ -218,8 +260,19 @@ function attachEvents(){
         if(btn.dataset.jump) choose(btn.dataset.jump,{jump:true});
         if(btn.dataset.ask) choose(btn.dataset.ask,{ask:true});
         if(btn.dataset.page) zoomPage(btn.dataset.page);
+        if(btn.dataset.home) el("reading").scrollTop=0;
+        if(btn.dataset.lecture){
+            const id=btn.dataset.lecture, first=course.nodes.find(n=>chapterOf(n)===id);
+            if(first) choose(first.id);
+            el("lecture-"+id)?.scrollIntoView({block:"start"});
+        }
         if(btn.dataset.coverage){el("coverage").open=true;el("coverage").scrollIntoView({block:"start"});}
     });
+    el("tree").addEventListener("toggle",event=>{
+        const id=event.target.dataset.menu;
+        if(!id||el("find").value.trim())return;
+        if(event.target.open)expanded.add(id);else expanded.delete(id);
+    },true);
     el("find").addEventListener("input",()=>renderTree(el("find").value));
     el("closeSource").addEventListener("click",()=>el("source").close());
     el("reading").addEventListener("scroll",()=>{
@@ -257,10 +310,32 @@ function attachEvents(){
     el("export").onclick=async()=>{await save(true);location.href="/export";};
     el("history").addEventListener("scroll",()=>{state.chatScroll=el("history").scrollTop;save();},{passive:true});
     el("ask").addEventListener("submit",sendQuestion);
+    el("demo").hidden=!Object.hasOwn(nodes,"p-value");
     el("demo").addEventListener("click",demo);
     window.addEventListener("pagehide",()=>{saveLocal();sync(true);});
 }
+function migrateReadingPosition(priorLayout){
+    const reading = el("reading");
+    if(priorLayout!==priorReadingLayout || !hasBeginner){
+        el("item-"+state.node)?.scrollIntoView({block:"start"});
+        return;
+    }
+    // Recover the old reading block before adding the new explanations above it.
+    const position = element => element.getBoundingClientRect().top-reading.getBoundingClientRect().top+reading.scrollTop;
+    reading.classList.add("before-beginner");
+    let anchor = reading.querySelector(".intro"), offset = position(anchor);
+    for(const block of reading.querySelectorAll(".lecture-header, .section-title, article, .zh p, .english, .point, .notes:not(:empty), .refs, .coverage")){
+        const top = position(block);
+        if(top>state.scroll)break;
+        anchor=block;
+        offset=top;
+    }
+    reading.classList.remove("before-beginner");
+    reading.scrollTop=state.scroll+position(anchor)-offset;
+}
 async function start(){
+    setCourseHeader();
+    let migrate=false;
     if(reader){
         state={...blank(),...(exportData||{})};
         el("export").hidden=true;el("mobileChat").hidden=true;
@@ -271,13 +346,21 @@ async function start(){
         try{local=JSON.parse(localStorage.getItem(storeKey));}catch{}
         try{disk=await (await fetch("/api/state")).json();}catch{serverEnabled=false;}
         state={...blank(),...((local?.rev||0)>(disk?.rev||0)?local:disk||local)};
-        if(!nodes[state.node])state.node="bayes";
+        if(!nodes[state.node])state.node=blank().node;
+        migrate=!!(state.rev && state.layout!==currentLayout && (meta.full || state.layout===priorReadingLayout));
         document.body.classList.toggle("chat-open",state.open);
         status(state.rev?"本机记录已恢复":"本机复习");
     }
+    const priorLayout = state.layout;
+    state.layout=currentLayout;
     renderContent();renderActive();if(!reader)renderChat();attachEvents();
     requestAnimationFrame(()=>{
-        el("reading").scrollTop=state.scroll||0;el("history").scrollTop=state.chatScroll||0;
+        if(migrate){
+            migrateReadingPosition(priorLayout);
+            state.scroll=el("reading").scrollTop;
+            save(true);
+        }else el("reading").scrollTop=state.scroll||0;
+        el("history").scrollTop=state.chatScroll||0;
         requestAnimationFrame(()=>{restoring=false;});
     });
 }
