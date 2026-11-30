@@ -33,4 +33,5 @@ Windows 也可以双击 `打开复习.cmd`。启动后在页面右侧点 **「�
 | `study_workbench/web/` | 复习页面和问答面板 |
 | `tests/` | 恢复学习记录、问答上下文和导出边界的测试 |
 
+编写零基础短讲、互动图或逐页对照时，参阅 [课程讲解编写指南](docs/lesson-authoring.md)。
 数据流和维护方式详见 [项目说明](docs/development.md)。
