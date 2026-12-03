@@ -1,8 +1,11 @@
 /page-build/
 /概率与统计-复习.html
-/SDSC5001-Lecture1-Reading*.html
-/SDSC5001-总复习.html
-/SDSC5001-Course-Review*.html
+/课程总复习.html
+/*-总复习.html
+/*-Course-Review*.html
+/*-Reading*.html
+/Course-Review*.html
+/Study-Reading*.html
 /学习记录-本机.json
 /学习记录-本机.tmp
 /state-*.json

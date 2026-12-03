@@ -7,7 +7,8 @@ from .lessons.probability import GROUPS, NODES, PAGES
 
 COURSE_FILE = "course.local.json"
 EXAMPLE_INDEX = "概率与统计-复习.html"
-COURSE_INDEX = "SDSC5001-总复习.html"
+COURSE_INDEX = "课程总复习.html"
+VALID_ROLES = {"overview", "family", "method", "variant", "metric", "diagnostic"}
 
 
 def load_course(workspace):
@@ -33,6 +34,10 @@ def load_course(workspace):
                                    or not node["beginner"]
                                    or not all(isinstance(p, str) and p.strip() for p in node["beginner"])):
             raise ValueError(f"零基础讲解格式无效：{id}")
+        if node.get("role") and node["role"] not in VALID_ROLES:
+            raise ValueError(f"节点角色类型无效：{id}")
+        if node.get("parent") and node["parent"] not in nodes:
+            raise ValueError(f"父节点引用不存在：{id} -> {node['parent']}")
     if any(id not in nodes for _, _, ids in course["pages"].values() for id in ids):
         raise ValueError("有页码链接指向不存在的知识点")
     expected = int(course["meta"]["sourcePageCount"])

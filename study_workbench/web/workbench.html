@@ -3,368 +3,2175 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SDSC5001 · 概率与统计</title>
+<title>Study Workbench · 思维导图课程复习工作台</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" onload="window.__katexReady && window.__katexReady()"></script>
 <style>
-:root{--bg:#f5f5ef;--paper:#fffefb;--ink:#243330;--soft:#536461;--line:#dbe0d8;--green:#195e4d;--pale:#e8f1eb;--warm:#f9efda}
-*{box-sizing:border-box}body{margin:0;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}button[disabled]{cursor:wait;opacity:.6}button,.link{border:1px solid var(--line);background:var(--paper);color:var(--green);border-radius:8px;padding:6px 10px;font-weight:600}button:hover{border-color:var(--green)}button.primary{background:var(--green);color:white;border-color:var(--green)}.subtle{border-color:transparent;background:transparent}.muted{color:var(--soft)}.small{font-size:13px}.eyebrow{color:var(--green);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-header{height:64px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 22px;background:var(--paper);border-bottom:1px solid var(--line)}header strong{font-size:17px}header .actions{display:flex;align-items:center;gap:8px}#layout{display:grid;grid-template-columns:234px minmax(0,1fr) 350px;height:calc(100dvh - 64px);max-width:1800px;margin:auto}nav,#reading,#chat{min-width:0;overflow:auto;scrollbar-color:#b7c3b9 transparent}nav{padding:20px 14px 40px;border-right:1px solid var(--line)}nav label{display:block;margin-bottom:6px}nav input{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--ink)}#tree{margin-top:18px}#tree h3{margin:19px 6px 5px;font-size:13px;color:var(--soft)}#tree button{display:block;text-align:left;width:100%;border:0;background:transparent;font-weight:500;color:var(--ink);padding:6px 8px;font-size:13px}#tree button:hover,#tree button.current{background:var(--pale);color:var(--green)}#tree button.coverage-btn{margin-top:17px;border-top:1px solid var(--line);border-radius:0;padding-top:13px}
-#reading{padding:30px clamp(20px,3vw,48px) 60px;scroll-behavior:auto}#reading>div{max-width:870px;margin:auto}.intro{padding:4px 0 22px}.intro h1{font-size:clamp(28px,3.5vw,46px);font-weight:750;line-height:1.15;margin:8px 0 9px;letter-spacing:-.03em}.intro p{margin:8px 0}.notice{background:var(--warm);padding:8px 12px;border-radius:7px;font-size:13px}.section-title{font-weight:750;font-size:20px;margin:22px 0 11px}.section-title span{color:var(--green);margin-right:8px}
-article{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:20px 22px;margin-bottom:13px;scroll-margin-top:17px}article.is-active{border-color:#79a590}article h3{font-size:22px;line-height:1.32;margin:5px 0}.en-title{font-size:14px;color:var(--soft);margin:0 0 10px}.node-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.node-top button{white-space:nowrap}.zh p{margin:10px 0}.english{background:var(--pale);border-radius:8px;padding:11px 13px;margin:14px 0 11px;font-size:14px}.english p{margin:4px 0}.english summary{cursor:pointer}.refs{display:flex;flex-wrap:wrap;gap:5px}.refs button{padding:3px 7px;font-size:12px}h4{margin:0}.term{line-height:1.55}.saved-note{border-left:3px solid var(--green);padding:0 8px 0 11px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7f2}.saved-note p{margin:4px 0}.notes:empty{display:none}.coverage{padding:10px 0 20px}.coverage summary{cursor:pointer;font-weight:700}.coverage table{width:100%;margin-top:10px;border-collapse:collapse;font-size:13px}.coverage td,.coverage th{padding:5px 8px;text-align:left;border-bottom:1px solid var(--line)}
-#chat{background:var(--paper);border-left:1px solid var(--line);display:flex;flex-direction:column;padding:16px;gap:10px}.chat-head{display:flex;justify-content:space-between;align-items:start;gap:8px}.chat-head h2{font-size:19px;margin:2px 0}.chat-head p{margin:0}.chat-meta{padding:7px 9px;border-radius:7px;background:var(--pale);white-space:pre-wrap;overflow-wrap:anywhere}#history{overflow:auto;flex:1;min-height:60px;padding:0 2px}.msg{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:9px 10px;margin:8px 0;border-radius:8px}.msg.user{background:var(--pale)}.msg strong{display:block;font-size:12px;color:var(--green);margin-bottom:3px}.msg button{display:block;margin-top:4px}.msg p{margin:3px 0}.draft{padding:9px;background:var(--warm);border-radius:8px}.draft p{margin:0 0 5px}.draft textarea{min-height:70px}textarea{display:block;width:100%;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff;color:var(--ink);font-size:14px}#question{min-height:70px}.compose-actions{display:flex;gap:7px;align-items:center;margin-top:7px;flex-wrap:wrap}.active-quote{font-size:13px;border-left:2px solid #7ba795;padding-left:8px;font-style:normal;margin:0}.help{font-size:13px}.status{font-size:12px;color:var(--soft)}#selection{position:fixed;z-index:5;box-shadow:0 2px 8px #1c3a3230}dialog{width:min(95vw,1000px);border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#25343178}dialog .dialog-head{display:flex;gap:10px;align-items:center;justify-content:space-between}dialog img{display:block;width:100%;height:auto;max-height:75dvh;object-fit:contain;margin-top:7px}
-.beginner{background:#f9f4e8;border-left:3px solid #a27742;border-radius:0 8px 8px 0;margin:12px 0 16px;padding:11px 14px;line-height:1.75;overflow-wrap:anywhere}
-.beginner h4{color:#624823}.beginner p{margin:8px 0}.beginner p:last-child{margin-bottom:0}
-.before-beginner .beginner,.before-beginner .course-explanation-title{display:none}
-.course-chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;margin-top:12px}.course-chapters button{text-align:left;overflow-wrap:anywhere;font-size:13px}.course-chapters button span{display:block;color:var(--soft);font-weight:400}.lecture-header{margin:35px 0 16px;padding:4px 0 12px;border-bottom:1px solid var(--line)}.lecture-header h2{font-size:29px;margin:4px 0;line-height:1.3}.lecture-header p{margin:5px 0}.chapter-menu>summary{cursor:pointer;padding:6px 5px;margin:4px 0;color:var(--green);font-weight:650;overflow-wrap:anywhere}.chapter-menu>div{padding-left:6px}.point{color:var(--soft);font-size:13px;margin:0 0 11px}.exam-order{margin-top:12px!important}.card-link{padding:3px 7px;font-size:12px;margin:0 5px 5px 0}
-[hidden]{display:none!important}body.reader #layout{grid-template-columns:234px minmax(0,1fr)}body.reader #chat,body.reader .ask-btn{display:none}
-@media(max-width:1150px){#layout{grid-template-columns:183px minmax(0,1fr) 308px}#reading{padding-inline:21px}nav{padding-inline:10px}}
-@media(max-width:850px){#layout{grid-template-columns:145px minmax(0,1fr)}#chat{position:fixed;right:0;top:64px;bottom:0;width:min(355px,100vw);transform:translateX(100%);z-index:3;box-shadow:-10px 0 30px #2d453420}body.chat-open #chat{transform:none}body.reader #layout{grid-template-columns:145px minmax(0,1fr)}}
-@media(max-width:590px){header{padding-inline:12px}header strong{font-size:14px}#layout,body.reader #layout{grid-template-columns:minmax(0,1fr)}nav{display:none}#reading{padding:16px 12px 40px}article{padding:14px}article h3{font-size:18px}#export,#mobileChat{font-size:12px}}
-@media(min-width:851px){#mobileChat,#closeChat{display:none}}
+:root {
+  --bg: #f3f5f4;
+  --paper: #ffffff;
+  --subtle-bg: #f8faf9;
+  --ink: #182623;
+  --soft: #4e615d;
+  --muted: #788b86;
+  --line: #dce3e0;
+  --brand: #0f6251;
+  --brand-dark: #094538;
+  --brand-pale: #e4f2ee;
+  --blue: #1d4ed8;
+  --blue-pale: #e8effd;
+  --purple: #6d28d9;
+  --purple-pale: #f1ebfe;
+  --amber: #b45309;
+  --amber-pale: #fef3c7;
+  --red: #b91c1c;
+  --red-pale: #fee2e2;
+  --teal: #0f766e;
+  --teal-pale: #ccfbf1;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(18, 38, 34, 0.05);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 15px/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+button, input, textarea, select { font: inherit; }
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all .15s ease;
+}
+button:hover { border-color: var(--brand); color: var(--brand); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+button.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+button.primary:hover { background: var(--brand-dark); color: #fff; }
+button.ghost { border-color: transparent; background: transparent; color: var(--soft); }
+button.ghost:hover { background: var(--brand-pale); color: var(--brand); }
+
+/* Top Header */
+header.topbar {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 18px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-wrap strong { font-size: 16px; white-space: nowrap; letter-spacing: -.01em; }
+.exam-pill {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--amber-pale);
+  color: var(--amber);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mode-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg);
+  padding: 4px;
+  border-radius: 10px;
+}
+.mode-tabs button {
+  border: 0;
+  background: transparent;
+  padding: 6px 13px;
+  border-radius: 7px;
+  color: var(--soft);
+  font-size: 13.5px;
+}
+.mode-tabs button.active {
+  background: var(--paper);
+  color: var(--brand);
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+.top-actions { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.status-text { font-size: 12px; color: var(--muted); }
+
+/* Views */
+.view-panel { display: none; height: calc(100dvh - 58px); overflow: auto; }
+.view-panel.active { display: block; }
+
+/* Role Badges */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.role-overview { background: #e0f2fe; color: #0369a1; }
+.role-family { background: var(--purple-pale); color: var(--purple); }
+.role-method { background: var(--brand-pale); color: var(--brand); }
+.role-variant { background: var(--blue-pale); color: var(--blue); }
+.role-metric { background: var(--amber-pale); color: var(--amber); }
+.role-diagnostic { background: var(--red-pale); color: var(--red); }
+
+/* ================= VIEW 1: MIND MAP ================= */
+.map-container { max-width: 1440px; margin: 0 auto; padding: 24px 24px 60px; }
+.map-hero {
+  background: linear-gradient(135deg, #0f5243 0%, #153e35 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 22px 26px;
+  margin-bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.map-hero h1 { margin: 4px 0 6px; font-size: 24px; }
+.map-hero p { margin: 0; opacity: .9; font-size: 14px; max-width: 780px; }
+.progress-box {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 12px;
+  padding: 12px 18px;
+  text-align: right;
+}
+.progress-box strong { font-size: 22px; display: block; }
+
+.tracks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.track-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.track-head { margin-bottom: 12px; }
+.track-badge { font-size: 12px; font-weight: 700; color: var(--brand); background: var(--brand-pale); padding: 2px 8px; border-radius: 6px; }
+.track-head h3 { margin: 6px 0 2px; font-size: 16.5px; }
+.track-head p { margin: 0; font-size: 12.5px; color: var(--soft); }
+.track-steps { display: flex; flex-direction: column; gap: 8px; }
+.track-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--subtle-bg);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+.track-step:hover { border-color: var(--brand); background: var(--brand-pale); }
+.track-step-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+  margin-top: 2px;
+}
+.track-step strong { display: block; font-size: 14px; color: var(--ink); }
+.track-step span.why { display: block; font-size: 12.5px; color: var(--soft); font-weight: 400; margin-top: 2px; }
+
+.chapter-selector { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.chapter-pill {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--paper);
+  font-size: 13.5px;
+}
+.chapter-pill.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.mindmap-canvas {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+.mm-chapter-banner {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.mm-chapter-banner h2 { margin: 4px 0; font-size: 21px; }
+.mm-chapter-banner p { margin: 0; color: var(--soft); font-size: 14px; }
+
+/* Horizontal Tree CSS */
+.mm-tree, .mm-children { list-style: none; margin: 0; padding: 0; }
+.mm-node-row { display: flex; align-items: flex-start; gap: 28px; margin: 10px 0; position: relative; }
+.mm-children {
+  padding-left: 22px;
+  border-left: 2px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mm-children > li { position: relative; }
+.mm-children > li::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 24px;
+  width: 20px;
+  height: 2px;
+  background: #cbd5e1;
+}
+.mm-card {
+  width: 310px;
+  flex-shrink: 0;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 14px;
+  cursor: pointer;
+  transition: all .15s ease;
+  position: relative;
+}
+.mm-card:hover { border-color: var(--brand); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15,98,81,.12); }
+.mm-card.is-current { border-color: var(--brand); background: #f2fbf8; }
+.mm-edge {
+  display: inline-block;
+  font-size: 11.5px;
+  color: var(--brand);
+  background: var(--brand-pale);
+  padding: 2px 8px;
+  border-radius: 99px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.mm-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
+.mm-card h4 { margin: 0 0 3px; font-size: 14.5px; line-height: 1.35; color: var(--ink); }
+.mm-card .mm-en { font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+.mm-card .mm-pos { font-size: 12.5px; color: var(--soft); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mm-pages { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+/* ================= VIEW 2: SPLIT STUDY WORKSPACE ================= */
+#studyLayout {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr) 460px;
+  height: calc(100dvh - 58px);
+}
+body.reader #studyLayout { grid-template-columns: 272px minmax(0, 1fr) 430px; }
+#leftNav, #centerStudy, #rightSlidePane { min-width: 0; height: 100%; overflow-y: auto; }
+
+/* Left Hierarchical Sidebar */
+#leftNav {
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  padding: 14px 12px 40px;
+}
+.search-box {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  background: var(--subtle-bg);
+  margin-bottom: 10px;
+}
+.legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+}
+.nav-chapter { margin-bottom: 6px; }
+.nav-chapter > summary {
+  cursor: pointer;
+  padding: 7px 8px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-chapter > summary::-webkit-details-marker { display: none; }
+.nav-chapter > summary:hover { background: var(--subtle-bg); }
+.nav-chapter[open] > summary { color: var(--brand); background: var(--brand-pale); }
+.nav-tree-list { padding: 4px 0 4px 6px; }
+.nav-node-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 5px 7px;
+  border-radius: 7px;
+  font-size: 12.8px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.38;
+  margin: 1px 0;
+}
+.nav-node-btn:hover { background: var(--subtle-bg); color: var(--brand); }
+.nav-node-btn.current { background: var(--brand); color: #fff; font-weight: 650; }
+.nav-node-btn.current .nav-page-hint { color: rgba(255,255,255,.8); }
+.nav-indent {
+  border-left: 1.5px dashed #cbd5e1;
+  margin-left: 9px;
+  padding-left: 8px;
+}
+.nav-page-hint { font-size: 11px; color: var(--muted); margin-left: auto; white-space: nowrap; }
+.done-dot { color: #16a34a; font-weight: 800; }
+.nav-node-btn.current .done-dot { color: #bbf7d0; }
+
+/* Center Concept Deep Dive */
+#centerStudy { padding: 22px clamp(18px, 2.5vw, 38px) 70px; }
+.study-inner { max-width: 840px; margin: 0 auto; }
+
+.mini-tree-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+.mini-tree-box summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--brand); }
+.mini-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.mini-chip {
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--subtle-bg);
+}
+.mini-chip.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.concept-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+}
+.breadcrumb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+.edge-pill {
+  background: var(--blue-pale);
+  color: var(--blue);
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 12px;
+}
+.concept-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+.concept-head h1 { margin: 0 0 4px; font-size: 24px; line-height: 1.28; }
+.concept-head .en-sub { margin: 0; color: var(--muted); font-size: 14px; }
+.master-btn.is-done { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+
+.block-section { margin-bottom: 22px; }
+.block-title {
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--brand);
+  margin: 0 0 9px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.position-box {
+  background: #f0fdfa;
+  border-left: 4px solid var(--teal);
+  padding: 11px 15px;
+  border-radius: 0 10px 10px 0;
+  font-size: 14.5px;
+  margin-bottom: 20px;
+}
+.intuition-list p, .rich-text p { margin: 10px 0; line-height: 1.76; }
+.math-display {
+  margin: 12px 0;
+  padding: 10px 14px;
+  background: var(--subtle-bg);
+  border-radius: 8px;
+  overflow-x: auto;
+  text-align: center;
+}
+
+/* Comparison Table */
+.comp-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.comp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.comp-table th { background: var(--brand-pale); color: var(--brand-dark); padding: 9px 12px; text-align: left; font-weight: 700; border-bottom: 1px solid var(--line); }
+.comp-table td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.comp-table tr:last-child td { border-bottom: 0; }
+.comp-table tr:nth-child(even) td { background: var(--subtle-bg); }
+
+/* Traps & MCQ */
+.traps-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-left: 4px solid var(--amber);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+.traps-box ul { margin: 6px 0 0; padding-left: 18px; }
+.traps-box li { margin: 6px 0; font-size: 14px; }
+
+.mcq-box {
+  background: var(--subtle-bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.mcq-stem { font-weight: 650; margin: 0 0 12px; font-size: 14.5px; }
+.mcq-options { display: flex; flex-direction: column; gap: 7px; }
+.mcq-opt {
+  text-align: left;
+  padding: 9px 13px;
+  font-weight: 500;
+  font-size: 13.8px;
+  background: var(--paper);
+}
+.mcq-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+.mcq-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+.mcq-explain {
+  margin-top: 12px;
+  padding: 11px 14px;
+  background: var(--paper);
+  border-left: 3px solid var(--brand);
+  border-radius: 6px;
+  font-size: 13.5px;
+}
+
+/* Interactive Widget Box */
+.widget-card {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin: 18px 0;
+}
+.widget-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.widget-head strong { color: #0f172a; font-size: 14.5px; }
+.widget-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 8px 0 10px; font-size: 13px; }
+.widget-controls label { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+.widget-svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; display: block; }
+.widget-caption { font-size: 12.8px; color: var(--soft); margin: 8px 0 0; }
+
+/* Saved Notes */
+.note-item {
+  background: #f3f8f5;
+  border-left: 3px solid var(--brand);
+  padding: 8px 12px;
+  border-radius: 0 8px 8px 0;
+  margin: 8px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+}
+.quick-note-form { display: flex; gap: 8px; margin-top: 10px; }
+.quick-note-form input { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 13.5px; }
+
+.nav-prev-next {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* Right Sticky Slide Decoder + Chat */
+#rightSlidePane {
+  background: var(--paper);
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.right-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 12px 0;
+  gap: 6px;
+  background: var(--subtle-bg);
+}
+.right-tabs button {
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  padding: 7px 14px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--soft);
+}
+.right-tabs button.active {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--brand);
+}
+.right-body { flex: 1; overflow-y: auto; padding: 14px; }
+
+.slide-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.page-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+.page-pill { padding: 3px 8px; font-size: 12px; border-radius: 6px; }
+.page-pill.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+.page-pill.in-node { border-color: #94a3b8; }
+
+.slide-frame {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.slide-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+.slide-guide-card {
+  margin-top: 12px;
+  background: var(--subtle-bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.slide-guide-card h4 { margin: 0 0 8px; font-size: 14px; color: var(--brand); }
+.slide-guide-card ul { margin: 0; padding-left: 18px; }
+.slide-guide-card li { margin: 6px 0; font-size: 13.5px; line-height: 1.6; }
+
+/* Chat inside Right Pane */
+.chat-wrap { display: flex; flex-direction: column; height: 100%; gap: 10px; }
+.chat-messages { flex: 1; overflow-y: auto; min-height: 180px; }
+.msg { padding: 10px 12px; border-radius: 10px; background: var(--subtle-bg); margin-bottom: 8px; font-size: 13.5px; }
+.msg.user { background: var(--brand-pale); }
+.msg strong { display: block; font-size: 11.5px; color: var(--brand); margin-bottom: 4px; }
+.quote-banner {
+  font-size: 12.5px;
+  border-left: 3px solid var(--brand);
+  background: var(--brand-pale);
+  padding: 6px 10px;
+  border-radius: 0 6px 6px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.chat-form textarea {
+  width: 100%;
+  min-height: 68px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+/* ================= VIEW 3: SKETCHING LAB ================= */
+.sketch-container { max-width: 1320px; margin: 0 auto; padding: 24px 24px 60px; }
+.sketch-grid { display: flex; flex-direction: column; gap: 18px; margin-top: 18px; }
+.sketch-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 22px;
+  box-shadow: var(--shadow);
+}
+.sketch-card h3 { margin: 4px 0 6px; font-size: 19px; }
+.sketch-prompt {
+  background: var(--blue-pale);
+  color: #1e3a8a;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin: 8px 0 12px;
+}
+.sketch-steps { padding-left: 18px; margin: 8px 0; }
+.sketch-steps li { margin: 6px 0; font-size: 13.8px; }
+.sketch-mistake {
+  background: var(--red-pale);
+  color: #7f1d1d;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+.sketch-img-box {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  background: var(--subtle-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 250px;
+  position: relative;
+}
+.sketch-img-box img { width: 100%; height: auto; border-radius: 6px; }
+.sketch-img-box.masked img { filter: blur(18px); opacity: .18; pointer-events: none; }
+.mask-overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 20px;
+}
+.sketch-img-box.masked .mask-overlay { display: flex; }
+
+/* ================= VIEW 4: A4 CHEAT SHEET ================= */
+.cheat-container { max-width: 1180px; margin: 0 auto; padding: 24px 24px 60px; }
+.cheat-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+.cheat-sheet-paper {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 24px;
+  column-count: 2;
+  column-gap: 22px;
+  box-shadow: var(--shadow);
+}
+.cheat-box {
+  break-inside: avoid;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 12.4px;
+  line-height: 1.52;
+}
+.cheat-box h3 {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  color: var(--brand-dark);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 4px;
+}
+.cheat-box ul { margin: 0; padding-left: 15px; }
+.cheat-box li { margin: 4px 0; }
+
+/* Floating Selection Ask, Jargon Popover & Dialogs */
+#selectionBtn { position: fixed; z-index: 30; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.jargon-term {
+  border-bottom: 1.5px dotted var(--teal);
+  color: inherit;
+  cursor: help;
+  border-radius: 3px;
+  padding: 0 1px;
+  transition: background .12s ease;
+}
+.jargon-term:hover, .jargon-term.active { background: var(--teal-pale); color: var(--brand-dark); }
+#jargonPopover {
+  position: fixed;
+  z-index: 50;
+  max-width: 340px;
+  background: #0f2924;
+  color: #f8fafc;
+  border-radius: 11px;
+  padding: 11px 14px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, .32);
+  font-size: 13px;
+  line-height: 1.55;
+  pointer-events: auto;
+}
+#jargonPopover .jp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+#jargonPopover .jp-title { font-weight: 750; color: #5eead4; font-size: 14px; }
+#jargonPopover .jp-en { font-size: 11.5px; color: #94a3b8; }
+#jargonPopover .jp-analogy { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,.18); color: #fde68a; font-size: 12.4px; }
+dialog#glossaryDialog {
+  width: min(94vw, 880px);
+  max-height: 84dvh;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  background: var(--paper);
+}
+dialog#glossaryDialog::backdrop { background: rgba(15, 23, 42, .55); }
+.glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 12px; max-height: 62dvh; overflow-y: auto; }
+.glossary-item { background: var(--subtle-bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+.glossary-item strong { color: var(--brand-dark); font-size: 14px; }
+.glossary-item .gi-en { font-size: 11.5px; color: var(--muted); display: block; margin-bottom: 4px; }
+.glossary-item .gi-life { color: var(--amber); font-size: 12.2px; margin-top: 5px; }
+dialog#zoomDialog {
+  width: min(96vw, 1180px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--paper);
+}
+dialog#zoomDialog::backdrop { background: rgba(15, 23, 42, .65); }
+dialog#zoomDialog img { width: 100%; max-height: 82dvh; object-fit: contain; margin-top: 8px; }
+
+@media (max-width: 1180px) {
+  #studyLayout { grid-template-columns: 230px minmax(0, 1fr) 370px; }
+  .tracks-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 920px) {
+  #studyLayout { grid-template-columns: minmax(0, 1fr); height: auto; }
+  #leftNav { display: none; }
+  .sketch-card { grid-template-columns: 1fr; }
+  .cheat-sheet-paper { column-count: 1; }
+}
+@media print {
+  header.topbar, .cheat-toolbar, #selectionBtn { display: none !important; }
+  body { background: #fff; font-size: 10.5px; }
+  .view-panel { display: none !important; height: auto; overflow: visible; }
+  #view-cheatsheet { display: block !important; }
+  .cheat-container { max-width: 100%; padding: 0; margin: 0; }
+  .cheat-sheet-paper { border: 0; box-shadow: none; padding: 0; column-count: 2; column-gap: 14px; }
+  .cheat-box { font-size: 10px; line-height: 1.38; padding: 6px 8px; margin-bottom: 7px; border-color: #94a3b8; }
+  .cheat-box h3 { font-size: 11px; margin-bottom: 3px; }
+}
 </style>
 </head>
 <body>
-<header><strong>SDSC5001 · 复习工作台</strong><div class="actions"><span class="status" id="saveStatus" role="status"></span><button id="home" data-home="1" hidden>课程目录</button><button id="export">下载阅读版</button><button id="mobileChat">问答</button></div></header>
-<div id="layout">
-<nav aria-label="章节目录"><label class="eyebrow" for="find">章节目录</label><input id="find" type="search" placeholder="搜索术语、公式、页码"><div id="tree"></div></nav>
-<main id="reading" tabindex="0"><div>
-<div class="intro"><div class="eyebrow" id="introLabel">Lecture 01 · 交互试点</div><h1 id="courseTitle">概率与统计</h1><p class="muted" id="courseEnglish">Probability and Statistics</p><p>沿着目录复习。遇到疑问，选中原句或点「问这一点」。知识点下方会显示你确认保存的复习笔记。</p><div id="courseNotice" class="notice">本页取总复习 PDF 第 2–21 页。PDF 首页所列期末范围为 Lecture 2–9。</div><div class="course-chapters" id="chapterGrid" hidden></div></div>
-<div id="content"></div>
-<details class="coverage" id="coverage"><summary id="coverageTitle">逐页覆盖清单 · PDF 2–21 页</summary><div id="coverageList"></div></details>
-</div></main>
-<aside id="chat" aria-label="学习问答">
-<div class="chat-head"><div><div class="eyebrow">知识点问答</div><h2 id="chatTitle"></h2><p class="muted small" id="chatPage"></p></div><button id="closeChat">收起</button></div>
-<blockquote id="quote" class="active-quote" hidden></blockquote>
-<div id="memory" class="chat-meta small" hidden></div>
-<div id="history" aria-live="polite"></div>
-<div id="draftPanel" class="draft" hidden><p><strong>复习笔记草稿</strong> <span class="muted small">可改可留到下次</span></p><textarea aria-label="复习笔记草稿" id="draft"></textarea><div class="compose-actions"><button id="commitNote" class="primary">保存到知识点</button></div></div>
-<form id="ask"><textarea id="question" aria-label="输入要问的问题" placeholder="这句话哪里没懂？" maxlength="2000" required></textarea><div class="compose-actions"><button class="primary" id="send" type="submit">发送</button><button type="button" id="demo">试一条示例</button><span class="status" id="answerStatus" role="status"></span></div></form>
-</aside>
-</div>
-<button id="selection" class="primary" hidden>问选中的这句话</button>
-<dialog id="source"><div class="dialog-head"><strong id="sourceTitle"></strong><button id="closeSource">关闭课件</button></div><p id="missingSource" hidden>当前工作区没有这页课件图片。页码可以用来回到原课件核对。</p><img id="sourceImage" alt="" hidden></dialog>
+
+<header class="topbar">
+  <div class="brand-wrap">
+    <strong id="appTitle">Study Workbench · 导图复习台</strong>
+    <span class="exam-pill" id="examBadge" hidden></span>
+  </div>
+  <div class="mode-tabs" role="tablist">
+    <button type="button" data-mode="map">🗺️ 思维导图总览</button>
+    <button type="button" data-mode="study" class="active">📖 深度拆解 + 同屏PPT</button>
+    <button type="button" data-mode="sketch" id="tabSketch">✏️ 必考画图特训</button>
+    <button type="button" data-mode="cheatsheet" id="tabCheat">📄 双面A4小抄</button>
+  </div>
+  <div class="top-actions">
+    <span class="status-text" id="saveStatus">本机就绪</span>
+    <button type="button" id="openGlossaryBtn" style="background:var(--teal-pale);border-color:var(--teal);color:var(--brand-dark)">📖 黑话翻译官</button>
+    <button type="button" id="exportBtn">导出离线版</button>
+  </div>
+</header>
+
+<!-- VIEW 1: INTERACTIVE MIND MAP -->
+<section class="view-panel" id="view-map">
+  <div class="map-container">
+    <div class="map-hero">
+      <div>
+        <div style="font-size:12px;font-weight:700;opacity:.85;letter-spacing:.08em">GLOBAL KNOWLEDGE ARCHITECTURE</div>
+        <h1 id="mapHeroTitle">课程结构化思维导图</h1>
+        <p id="mapHeroSub">拒绝零散死记硬背！先看清每个概念属于哪个流派、为了修补谁的缺陷而生，再点击任意节点进入「人话推演 + 同屏原页 PPT 破译」。</p>
+      </div>
+      <div class="progress-box">
+        <span style="font-size:12px;opacity:.85">已吃透核心节点</span>
+        <strong id="masteredCount">0 / 0</strong>
+      </div>
+    </div>
+
+    <div id="masterTracksWrap"></div>
+
+    <h3 style="margin:22px 0 8px;font-size:17px">🌳 分章节思维导图（点击章节切换，点击任意卡片直接进入精学）</h3>
+    <div class="chapter-selector" id="mapChapterTabs"></div>
+    <div class="mindmap-canvas" id="chapterMindMap"></div>
+  </div>
+</section>
+
+<!-- VIEW 2: SPLIT-SCREEN STUDY + SLIDE DECODER -->
+<section class="view-panel active" id="view-study">
+  <div id="studyLayout">
+    <nav id="leftNav" aria-label="知识树目录">
+      <input id="searchInput" class="search-box" type="search" placeholder="🔍 搜概念、公式符号、PDF页码...">
+      <div class="legend-bar">
+        <span>🎯总纲</span><span>⚙️模型</span><span>🚀变体</span><span>📏裁判</span><span>🔧诊断</span>
+      </div>
+      <div id="sidebarTree"></div>
+    </nav>
+
+    <main id="centerStudy" tabindex="0">
+      <div class="study-inner">
+        <details class="mini-tree-box" id="chapterMiniMap">
+          <summary id="miniMapSummary">🗺️ 查看本讲知识树脉络与同门位置</summary>
+          <div class="mini-chain" id="miniMapChain"></div>
+        </details>
+        <div id="conceptContainer"></div>
+      </div>
+    </main>
+
+    <aside id="rightSlidePane" aria-label="同屏课件与助教">
+      <div class="right-tabs">
+        <button type="button" data-rtab="slide" class="active" id="rtabSlideBtn">🖼️ 同屏原页 PPT 破译</button>
+        <button type="button" data-rtab="chat" id="rtabChatBtn">💬 追问助教</button>
+      </div>
+      <div class="right-body" id="rightBodySlide">
+        <div class="slide-toolbar">
+          <strong id="slideLabel" style="font-size:13.5px">PDF 第 1 页</strong>
+          <div style="display:flex;gap:5px">
+            <button type="button" id="prevSlideBtn" title="上一页课件">◀ 上页</button>
+            <button type="button" id="nextSlideBtn" title="下一页课件">下页 ▶</button>
+            <button type="button" id="zoomSlideBtn" title="全屏放大查看">🔍 放大</button>
+          </div>
+        </div>
+        <div class="page-pills" id="nodePagePills"></div>
+        <div id="slideOwnerNotice" style="margin-bottom:8px" hidden></div>
+        <div class="slide-frame">
+          <img id="inlineSlideImg" alt="原页课件">
+          <p id="missingSlideMsg" style="padding:20px;text-align:center;color:var(--muted)" hidden>当前环境未加载该页图片，请核对对应 PDF 页码。</p>
+        </div>
+        <div id="slideGuideBox"></div>
+      </div>
+
+      <div class="right-body" id="rightBodyChat" hidden>
+        <div class="chat-wrap">
+          <div style="font-size:12.5px;color:var(--soft)">
+            当前聚焦：<strong id="chatNodeTitle" style="color:var(--ink)"></strong> · <span id="chatSlideRef"></span>
+          </div>
+          <div id="activeQuoteBar" class="quote-banner" hidden>
+            <span id="activeQuoteText"></span>
+            <button type="button" class="ghost" id="clearQuoteBtn" style="padding:2px 6px">✕</button>
+          </div>
+          <div class="chat-messages" id="chatHistory"></div>
+          <form class="chat-form" id="chatForm">
+            <textarea id="chatInput" placeholder="对着左边讲解或当前这页 PPT 哪一步没看懂？直接用大白话问我..." maxlength="2000" required></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px">
+              <span class="status-text" id="chatStatus"></span>
+              <div style="display:flex;gap:6px">
+                <button type="button" id="demoAskBtn" hidden>试一条示例</button>
+                <button type="submit" class="primary" id="sendAskBtn">发送追问</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- VIEW 3: SKETCHING QUESTIONS LAB -->
+<section class="view-panel" id="view-sketch">
+  <div class="sketch-container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div>
+        <h1 style="margin:0 0 4px;font-size:24px">✏️ 期末必考「手绘作图题 (Sketching Questions)」满分特训</h1>
+        <p style="margin:0;color:var(--soft);font-size:14px">总复习第 1 页明确列出题型含 <strong>Sketching questions</strong>！先点右侧「遮住原图」拿草稿纸默画，再核对横纵轴、形状与关键标注。</p>
+      </div>
+      <button type="button" class="primary" id="toggleAllMasksBtn">🙈 一键全部遮住原图自测</button>
+    </div>
+    <div class="sketch-grid" id="sketchList"></div>
+  </div>
+</section>
+
+<!-- VIEW 4: DOUBLE-SIDED A4 CHEAT SHEET -->
+<section class="view-panel" id="view-cheatsheet">
+  <div class="cheat-container">
+    <div class="cheat-toolbar">
+      <div>
+        <strong style="font-size:17px">📄 闭卷考场救命小抄（双面 A4 浓缩版 + 你的专属笔记）</strong>
+        <p style="margin:3px 0 0;font-size:13px;color:var(--soft)">已按课程核心范围浓缩全部公式、自由度、判别准则与易错符号提示。点击右侧按钮可直接打印或另存为双栏 A4 PDF。</p>
+      </div>
+      <button type="button" class="primary" onclick="window.print()">🖨️ 打印 / 存为双面 A4 PDF</button>
+    </div>
+    <div class="cheat-sheet-paper" id="cheatSheetContent"></div>
+  </div>
+</section>
+
+<button id="selectionBtn" class="primary" hidden>💬 追问选中的这句话</button>
+
+<div id="jargonPopover" hidden></div>
+
+<dialog id="glossaryDialog">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+    <div>
+      <strong style="font-size:17px">📖 专有名词“说人话”翻译官</strong>
+      <span style="font-size:12.5px;color:var(--soft);margin-left:8px">页面里所有带虚线下划线的黑话，鼠标悬停或点击也会直接弹出大白话解释！</span>
+    </div>
+    <button type="button" onclick="document.getElementById('glossaryDialog').close()">关闭</button>
+  </div>
+  <input id="glossarySearch" class="search-box" style="margin:12px 0 0" type="search" placeholder="🔍 搜让你懵圈的黑话（如：协方差、正交、自由度、残差、松弛变量、闭式解、核技巧...）">
+  <div class="glossary-grid" id="glossaryGrid"></div>
+</dialog>
+
+<dialog id="zoomDialog">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <strong id="zoomTitle">原页课件预览</strong>
+    <button type="button" onclick="document.getElementById('zoomDialog').close()">关闭 (Esc)</button>
+  </div>
+  <img id="zoomImg" alt="放大课件">
+</dialog>
+
 <script id="course-data" type="application/json">__COURSE_DATA__</script>
 <script id="export-data" type="application/json">__EXPORT_DATA__</script>
 <script>
-const course = JSON.parse(document.querySelector("#course-data").textContent);
-const exportData = JSON.parse(document.querySelector("#export-data").textContent);
-const reader = location.protocol === "file:" || exportData !== null;
+const course = JSON.parse(document.getElementById("course-data").textContent);
+const exportData = JSON.parse(document.getElementById("export-data").textContent);
+const isReader = exportData !== null;
 const el = id => document.getElementById(id);
-const nodes = Object.fromEntries(course.nodes.map(n => [n.id,n]));
+const nodesById = Object.fromEntries(course.nodes.map(n => [n.id, n]));
 const meta = course.meta || {};
 const chapters = meta.chapters || [];
-const expanded = new Set();
-const hasBeginner = course.nodes.some(n => n.beginner?.length);
-const priorReadingLayout = meta.full ? "full-course-v1" : "lecture-1";
-const currentLayout = hasBeginner ? (meta.full ? "full-course-v2" : "lecture-1-v2") : priorReadingLayout;
-const initialNode = (Object.hasOwn(nodes,meta.initialNode) ? nodes[meta.initialNode] : course.nodes[0]).id;
-const chapterOf = n => n.section.split(".")[0];
-const storeKey = "sdsc5001-l01-study-prototype-v1";
-const clean = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-const quoteHtml = value => clean(value);
-const blank = () => ({node:initialNode, quote:"", scroll:0, chatScroll:0, open:false, rev:0, threads:{}});
-const emptyThread = () => ({messages:[],notes:[],draft:"",input:""});
-let state = blank(), queue = Promise.resolve(), timer, selection, activeRequest, restoring = true;
-let serverEnabled = !reader;
-if (reader) document.body.classList.add("reader");
-function getThread(id, create = false){
-    if(create) state.threads[id] ??= emptyThread();
-    return state.threads[id] || emptyThread();
+const storeKey = "study-workbench-mindmap-v3";
+
+const ROLE_META = {
+  overview:   { icon: "🎯", label: "章节总纲", cls: "role-overview" },
+  family:     { icon: "🏛️", label: "方法流派", cls: "role-family" },
+  method:     { icon: "⚙️", label: "核心模型", cls: "role-method" },
+  variant:    { icon: "🚀", label: "改进变体", cls: "role-variant" },
+  metric:     { icon: "📏", label: "评判裁判", cls: "role-metric" },
+  diagnostic: { icon: "🔧", label: "诊断排雷", cls: "role-diagnostic" }
+};
+
+const initialNodeId = (meta.initialNode && nodesById[meta.initialNode]) ? meta.initialNode : course.nodes[0].id;
+const chapterOfNode = n => (n.section || "1.1").split(".")[0];
+
+function blankState() {
+  return {
+    node: initialNodeId,
+    mode: "study",
+    mapChapter: chapterOfNode(nodesById[initialNodeId]) || (chapters[0]?.id || "1"),
+    slidePage: nodesById[initialNodeId].refs[0],
+    quote: "",
+    scroll: 0,
+    rev: 0,
+    mastered: {},
+    mcqPicked: {},
+    threads: {}
+  };
 }
-function status(message){el("saveStatus").textContent = message;}
-function saveLocal(){
-    try {localStorage.setItem(storeKey,JSON.stringify(state)); return true;}catch{return false;}
+const emptyThread = () => ({ messages: [], notes: [], draft: "", input: "" });
+
+let state = blankState();
+let serverEnabled = !isReader && location.protocol.startsWith("http");
+let saveTimer = null, syncQueue = Promise.resolve(), activeAsk = null, pendingSelection = null, allMasked = false;
+
+if (isReader) document.body.classList.add("reader");
+
+function esc(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 }
-function save(instant = false){
-    if(reader) return queue;
-    state.rev = Math.max(Date.now(),state.rev + 1);
-    const local = saveLocal();
-    clearTimeout(timer);
-    if(!instant){
-        if(local) status("已保存在本机");
-        timer = setTimeout(() => sync(),250);
-        return queue;
+
+/* Math + Rich Markdown Formatter (KaTeX + Offline Fallback) */
+function fallbackMath(tex) {
+  let s = esc(tex);
+  const repl = [
+    [/\\hat\{([^}]+)\}/g, "$1&#770;"], [/\\tilde\{([^}]+)\}/g, "$1&#771;"], [/\\bar\{([^}]+)\}/g, "$1&#772;"],
+    [/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)"],
+    [/\\alpha/g,"α"],[/\\beta/g,"β"],[/\\gamma/g,"γ"],[/\\delta/g,"δ"],[/\\epsilon/g,"ε"],[/\\varepsilon/g,"ε"],
+    [/\\theta/g,"θ"],[/\\lambda/g,"λ"],[/\\mu/g,"μ"],[/\\nu/g,"ν"],[/\\xi/g,"ξ"],[/\\pi/g,"π"],[/\\rho/g,"ρ"],
+    [/\\sigma/g,"σ"],[/\\Sigma/g,"Σ"],[/\\phi/g,"ϕ"],[/\\chi/g,"χ"],[/\\sum/g,"∑"],[/\\prod/g,"∏"],[/\\int/g,"∫"],
+    [/\\le/g,"≤"],[/\\leq/g,"≤"],[/\\ge/g,"≥"],[/\\geq/g,"≥"],[/\\neq/g,"≠"],[/\\ne/g,"≠"],[/\\approx/g,"≈"],
+    [/\\sim/g,"∼"],[/\\to/g,"→"],[/\\rightarrow/g,"→"],[/\\Rightarrow/g,"⇒"],[/\\iff/g,"⇔"],[/\\infty/g,"∞"],
+    [/\\pm/g,"±"],[/\\times/g,"×"],[/\\cdot/g,"·"],[/\\sqrt\{([^}]+)\}/g,"√($1)"],[/\\in/g,"∈"],[/\\ll/g,"≪"],
+    [/\\text\{([^}]+)\}/g,"$1"],[/\\mathbf\{([^}]+)\}/g,"<b>$1</b>"],[/\\|/g,"‖"],
+    [/_\{([^}]+)\}/g,"<sub>$1</sub>"],[/_([a-zA-Z0-9])/g,"<sub>$1</sub>"],
+    [/\^\{([^}]+)\}/g,"<sup>$1</sup>"],[/\^([a-zA-Z0-9+\-*])/g,"<sup>$1</sup>"]
+  ];
+  for (const [r, v] of repl) s = s.replace(r, v);
+  return `<span class="math-fallback" style="font-family:Cambria Math,Georgia,serif">${s}</span>`;
+}
+
+function renderTeX(tex, displayMode) {
+  if (window.katex) {
+    try { return window.katex.renderToString(tex, { displayMode, throwOnError: false }); } catch {}
+  }
+  return displayMode ? `<div class="math-display">${fallbackMath(tex)}</div>` : fallbackMath(tex);
+}
+
+/* Plain-Chinese Jargon-Buster Glossary (high-frequency stats & ML terms) */
+const GLOSSARY = [
+  { keys: ["残差平方和", "RSS", "SSE"], name: "残差平方和 (RSS / SSE)", en: "Residual Sum of Squares", plain: "把每个样本“猜错的误差”平方后全部加起来。越小说明模型在训练集上贴得越紧。", life: "生活类比：全班每人估重猜错的斤数平方后加总，算总扣分。" },
+  { keys: ["残差", "Residual"], name: "残差 (Residual)", en: "e_i = y_i - ŷ_i", plain: "真实值减去模型预测值，也就是“这一条数据模型到底猜偏了多少”。", life: "生活类比：实际房价 500 万，模型猜 480 万，残差就是 +20 万。" },
+  { keys: ["协方差矩阵", "协方差"], name: "协方差 / 协方差矩阵 (Σ)", en: "Covariance Matrix", plain: "描述一群多维数据点“胖瘦和倾斜方向”的体检表：两个变量是一起涨（正）、一涨一跌（负）还是各走各的（0）。", life: "生活类比：身高和体重一起涨（正协方差），散点团斜着拉成橄榄球。" },
+  { keys: ["正交"], name: "正交 (Orthogonal)", en: "Perpendicular / Uncorrelated", plain: "两条坐标轴/两个特征完全垂直（90°），彼此独立不沾光、没有任何信息重叠。", life: "生活类比：东西方向和南北方向完全正交，往东走多远都不会改变你的南北位置。" },
+  { keys: ["自由度"], name: "自由度 (Degrees of Freedom)", en: "df = 样本数 - 消耗的约束/参数个数", plain: "数据里真正能自由变化、不受限制的独立信息个数。每用数据先算 1 个参数（如均值或斜率），就少 1 个自由度。", life: "生活类比：3 个数平均分定死是 10（总和 30），前两个你随便挑，第 3 个被迫定死，所以自由度 = 3-1 = 2。" },
+  { keys: ["多重共线性", "共线性"], name: "多重共线性 (Multicollinearity)", en: "High correlation among predictors", plain: "好几个自变量说的其实是同一件事（高度相关），导致模型分不清功劳该算谁的，系数乱跳、方差暴涨。", life: "生活类比：同时把“身高(厘米)”和“身高(英寸)”放进回归，俩变量内讧打架。" },
+  { keys: ["异方差"], name: "异方差 (Heteroscedasticity)", en: "Non-constant error variance", plain: "预测值越大，误差波动范围也跟着越张越大（残差图呈喇叭口），违背了误差波动处处相等的假设。", life: "生活类比：猜穷人月消费误差也就几百块，猜亿万富翁月消费误差动辄几十万。" },
+  { keys: ["自相关", "序列相关"], name: "自相关 / 误差相关", en: "Autocorrelation / Error Dependence", plain: "相邻两个时刻的误差互相“串通”——今天高估了，明天大概率继续高估（残差图呈连串波浪）。", life: "生活类比：股市连涨几天或连跌几天，昨天的波动拖累着今天。" },
+  { keys: ["过拟合", "Overfitting"], name: "过拟合 (Overfitting)", en: "Memorizing training noise", plain: "模型太复杂，把训练集里的随机噪点当成规律死记硬背下来；刷原题 100 分，换新考卷直接不及格。", life: "生活类比：背熟了模拟卷答案选项 ABCD，真考场换了数字就抓瞎。" },
+  { keys: ["欠拟合", "Underfitting"], name: "欠拟合 (Underfitting)", en: "Model too simple", plain: "模型太死板简单（比如拿直尺硬拟合抛物线），连训练集里的基本规律都没学明白。", life: "生活类比：不管什么题都一律蒙 C，平时和考试分都很低。" },
+  { keys: ["偏差", "Bias"], name: "偏差 (Bias)", en: "Systematic approximation error", plain: "模型因为假设太简单、太死板，导致预测结果的平均水平系统性地偏离真相。", life: "生活类比：准星歪了的步枪，打 10 枪全聚在靶心左上方——稳，但全打偏了。" },
+  { keys: ["方差", "Variance"], name: "方差 (Variance)", en: "Sensitivity to training sample", plain: "换一小批训练数据重新训练，模型预测结果跟着剧烈抖动的程度。模型越复杂，方差越大。", life: "生活类比：手抖的射手，10 枪天女散花东一枪西一枪。" },
+  { keys: ["稀疏解", "稀疏性", "稀疏"], name: "稀疏性 / 稀疏解 (Sparsity)", en: "Most coefficients are exact 0", plain: "100 个候选特征里，只有少数几个系数非零、绝大多数被压成精确的 0（自动剔除废变量）。", life: "生活类比：衣柜里 100 件衣服，只留最常穿的 5 件，其余全扔掉。" },
+  { keys: ["正则化", "收缩"], name: "正则化 / 收缩 (Regularization / Shrinkage)", en: "Adding penalty λJ(β) to loss", plain: "在最小化误差时故意加一道“复杂度罚款项”，逼着模型把系数压小，牺牲一点训练分来防止过拟合。", life: "生活类比：给爱炫技的选手绑上沙袋，不许为了贴合噪点把曲线弯成麻花。" },
+  { keys: ["闭式解", "解析解"], name: "闭式解 / 解析解 (Closed-form)", en: "Explicit direct formula", plain: "有现成的数学公式，把数据代进去一步就能直接算出精确答案，不用电脑一轮轮猜着迭代逼近。", life: "生活类比：一元二次方程直接套求根公式一步出答案（Ridge 有闭式解，LASSO 没有）。" },
+  { keys: ["高杠杆点", "高杠杆"], name: "高杠杆点 (High Leverage Point)", en: "Outlying X observation", plain: "横坐标 X 远远脱离大部队中心的样本点。像杠杆最远端挂重物，轻轻一偏就能把整条回归线翘歪！", life: "生活类比：全班同学月收入 3 千–1 万，突然混进一个马斯克（X 极远），整条趋势线全被他拽跑。" },
+  { keys: ["离群点", "Outlier"], name: "离群点 (Outlier)", en: "Outlying Y observation", plain: "纵坐标 Y 远远偏离模型预测值的怪异点（注意区分：X 远叫高杠杆，Y 远叫离群点）。", life: "生活类比：明明只复习了 1 小时却考了 99 分的异常成绩点。" },
+  { keys: ["无偏"], name: "无偏估计 (Unbiased)", en: "E(θ̂) = θ", plain: "重复抽样算无数次，估计值的长期平均值刚好等于真实参数（不系统性偏高或偏低）。", life: "生活类比：秤虽然每次有一点点抖动，但不会故意缺斤少两。" },
+  { keys: ["极大似然", "MLE"], name: "极大似然估计 (MLE)", en: "Maximum Likelihood Estimation", plain: "看着已经发生的样本数据（固定不动），反推哪个参数值能让这批数据“最有可能发生”。", life: "生活类比：抛 10 次硬币出了 8 次正面，反推这枚硬币正面概率最可能是 0.8。" },
+  { keys: ["似然函数", "似然"], name: "似然函数 (Likelihood)", en: "L(θ|x) = ∏ f(x_i|θ)", plain: "把所有观测样本出现的概率乘起来，但把未知参数 θ 当成自变量——衡量“在参数 θ 下，这批数据有多合理”。", life: "生活类比：侦探给每个嫌疑人（参数 θ）打“作案合理度评分”。" },
+  { keys: ["先验"], name: "先验概率 (Prior)", en: "P(B) or π_k", plain: "在还没看到当前样本证据之前，凭历史常识或总体占比估计的初始概率。", life: "生活类比：还没做体检前，普通人群里患某罕见病的默认基础比例 0.1%。" },
+  { keys: ["后验"], name: "后验概率 (Posterior)", en: "P(B|A)", plain: "结合了新看到的证据/特征 X 之后，更新得到的最终判断概率。", life: "生活类比：看到体检阳性报告后，重新算出的真正患病概率。" },
+  { keys: ["分位数", "Q-Q"], name: "分位数 / Q-Q 图", en: "Quantile-Quantile Plot", plain: "把数据从小到大排好队，看第 10%、50%、90% 位置的数是多少；Q-Q 图把样本分位数和标准正态理论分位数配对画点，贴着直线就说明符合正态分布。", life: "生活类比：把班里从矮到高排队的身高，跟全国同龄人标准身高表逐个对齐。" },
+  { keys: ["优势比", "Odds Ratio"], name: "优势比 (Odds Ratio = e^β)", en: "Ratio of odds when X_j + 1", plain: "先懂“优势 Odds = 发生概率 ÷ 不发生概率”；优势比是特征 X 每增加 1 单位，优势变成了原来的几倍！", life: "生活类比：吸烟使肺癌优势比 OR=3，意思是吸烟让“得病:不得病”的胜率翻了 3 倍。" },
+  { keys: ["生成式"], name: "生成式模型 (Generative)", en: "LDA / QDA / Naïve Bayes", plain: "先摸清每一类数据各自长什么分布（先验 π_k × 类内密度 f_k(X)），再用贝叶斯公式反推属于哪类的概率。", life: "生活类比：先彻底学会猫长啥样、狗长啥样，看到新动物再比对它更像哪个模板。" },
+  { keys: ["判别式"], name: "判别式模型 (Discriminative)", en: "Logistic Regression / SVM", plain: "不管每类数据内部怎么分布，直接盯着“怎么把两类分开”或直接拟合条件概率 P(Y=k|X)。", life: "生活类比：不用画完整的猫狗解剖图，只记住“尖耳朵竖着是猫，耷拉大耳朵是狗”这条分界线。" },
+  { keys: ["条件独立", "类内特征独立"], name: "类内条件独立", en: "Within-class independence (Naïve Bayes)", plain: "在已经知道类别的前提下（比如已知都是垃圾邮件），假设各个特征之间互不影响，直接把概率相乘。", life: "生活类比：假设垃圾邮件里出现“中奖”和出现“点击链接”是独立发生的。" },
+  { keys: ["掩盖问题", "Masking"], name: "掩盖问题 (Masking)", en: "Linear regression hides middle class", plain: "3 个以上类别排成一列时，拿线性回归硬做分类会把夹在中间的那一类完全吞掉，谁都不判给它。", life: "生活类比：红、蓝、绿三群人排一排，拿一把直尺一刀切，中间蓝衣人全被误划给了红或绿。" },
+  { keys: ["有监督"], name: "有监督 (Supervised)", en: "Uses response label Y", plain: "训练/构造特征时，带着标准答案（响应变量 Y）一起学，比如回归、分类、PLS。", life: "生活类比：刷题时每道题后面都附带标准答案对照着改错。" },
+  { keys: ["无监督"], name: "无监督 (Unsupervised)", en: "Uses only X, ignores Y", plain: "完全不看答案 Y，只盯着特征 X 自身的结构找规律（如聚类、PCA 降维）。", life: "生活类比：给你一堆没贴标签的水果，让你光看形状颜色自己分类打包。" },
+  { keys: ["基函数"], name: "基函数 (Basis Functions)", en: "Fixed nonlinear transforms b_k(x)", plain: "提前定好的一组变形工具（如 x², x³, 分段开关），把原变量 x 变形成多个新列，套回线性回归就能画出曲线！", life: "生活类比：把各种形状的积木块（基函数）按不同权重拼起来，搭出任意弯度的曲线。" },
+  { keys: ["截断幂"], name: "截断幂基函数 (x-ξ)_+^d", en: "Truncated Power Basis", plain: "一个“过站才开机”的数学开关：在节点 ξ 左边恒等于 0（关机），跨过节点 ξ 之后才启动变成 (x-ξ)^d，用来让曲线平滑拐弯！", life: "生活类比：阶梯电价——200 度以内按基础价算，超过 200 度的部分才额外加收高价。" },
+  { keys: ["样条", "Spline"], name: "样条 (Spline)", en: "Smooth piecewise polynomial", plain: "把 X 轴切成几段，每段只用简单的低次（通常 3 次）多项式，但在接缝处强制曲线和斜率/弯度平滑衔接不跳变。", life: "生活类比：木匠弯一条细木条穿过几个钉子（节点），自然弯出最光滑的弧线。" },
+  { keys: ["节点", "Knot"], name: "节点 (Knot)", en: "Junction point ξ_k of a spline", plain: "分段样条里把左右两段多项式拼接在一起的“接缝坐标点”。节点越多曲线越灵活。", life: "生活类比：把几段铁轨焊接在一起的焊缝点。" },
+  { keys: ["插值"], name: "插值 (Interpolate)", en: "Passes through every training point", plain: "曲线一分不差地严格穿过每一个训练数据点（训练误差为 0），通常意味着严重过拟合！", life: "生活类比：连连看把所有噪点全串起来，画成锯齿状心电图。" },
+  { keys: ["非参数"], name: "非参数方法 (Nonparametric)", en: "No fixed formula shape assumed", plain: "不提前硬性假设数据一定服从直线或正态公式，而是直接让数据自己长出形状（如决策树 CART、局部回归）。", life: "生活类比：不套固定模具，直接顺着数据本身的地形捏泥巴。" },
+  { keys: ["不纯度", "Impurity"], name: "不纯度 (Impurity G(t))", en: "Gini / Entropy / Misclassification", plain: "衡量决策树一个盒子里“混杂程度”的指标：全是同一类时为 0（最纯），各占一半时最大（最乱）。", life: "生活类比：一筐全是红苹果不纯度=0；半筐红苹果半筐绿梨子不纯度最高。" },
+  { keys: ["Bootstrap"], name: "Bootstrap（自助抽样）", en: "Sampling with replacement", plain: "从 n 个样本里“抽一个记下来再放回去”重复抽 n 次，造出一份既有重复又有空缺的新训练集。", life: "生活类比：从袋子里摸球看一眼颜色再扔回袋子搅匀继续摸，反复造出 B 份平行考卷。" },
+  { keys: ["去相关", "Decorrelate"], name: "去相关 (Decorrelating Trees)", en: "Random subset of features per split", plain: "防止强特征垄断所有树的第一刀，随机森林每次分裂只抽 √p 个特征，逼每棵树看不同角度，避免大家犯一模一样的错。", life: "生活类比：找 100 个不同领域的专家会诊，比找 100 个只会抄同一个人答案的复读机准得多。" },
+  { keys: ["超平面", "Hyperplane"], name: "超平面 (Hyperplane)", en: "β₀ + xᵀβ = 0", plain: "高维空间里的“平直切刀”：二维里就是一条直线，三维里是一张平板，用来把两类点劈成左右两半。", life: "生活类比：在桌面上画一条直粉笔线把红豆和绿豆隔开。" },
+  { keys: ["间隔", "Margin"], name: "间隔 (Margin M)", en: "Distance to nearest point = 1/‖β‖", plain: "决策超平面到离它最近的训练点之间的“安全缓冲带宽度”。SVM 追求把这条楚河汉界挖得越宽越好！", life: "生活类比：马路中间画的隔离带越宽，车稍微偏一点也不容易撞到对面车道。" },
+  { keys: ["支持向量"], name: "支持向量 (Support Vectors)", en: "Points on or inside margin", plain: "正好压在间隔虚线上（或越界）的那几个最关键训练点。整条分界线完全由它们几个“撑”起来，远处的点怎么挪都不影响边界！", life: "生活类比：撑起帐篷的几根关键承重柱，帐篷外面远处放多少行李都不影响帐篷形状。" },
+  { keys: ["松弛变量"], name: "松弛变量 (Slack Variable ξ_i)", en: "Allowed violation distance of point i", plain: "软间隔 SVM 里给越界样本开的“宽容额度”：ξ=0 守规矩；0<ξ≤1 踩进隔离带但没过中线（仍分对）；ξ>1 跨过中线分错了！", life: "生活类比：考试允许迟到宽容条——0 没迟到，0~1 踩点进门还能考，>1 直接算缺考。" },
+  { keys: ["核技巧", "核函数", "Kernel"], name: "核技巧 / 核函数 (Kernel Trick)", en: "K(x, x') = ⟨h(x), h(x')⟩", plain: "不用费劲把低维点真的升到超高维（甚至无穷维）去算坐标，直接用一个低维相似度公式 K(x,x') 一步偷懒算出高维内积！", life: "生活类比：不用把两张二维照片真打印成 3D 模型再量贴合度，直接用快捷公式就算出它们在 3D 里的相似度。" },
+  { keys: ["对偶"], name: "对偶形式 (Dual Formulation)", en: "Optimization via α_i & inner products", plain: "把原优化问题换个等价角度重写（变量从 β 换成样本权重 α_i），神奇地让数据只以两两内积出现，从而开启核技巧！", life: "生活类比：同一道几何题换用坐标系算，突然发现消掉了最难算的中间步骤。" },
+  { keys: ["投影矩阵"], name: "投影矩阵 / 帽子矩阵 (H)", en: "H = X(XᵀX)⁻¹Xᵀ", plain: "把真实值向量 y 乘上它就变成预测值 ŷ = Hy（像给 y 戴上帽子），几何上相当于把 y 垂直投影到特征平面上。", life: "生活类比：正午太阳把空中的棍子 y 垂直投射到地面上的影子 ŷ。" },
+  { keys: ["泛化"], name: "泛化能力 (Generalization)", en: "Performance on unseen test data", plain: "模型面对训练时从未见过的新数据时的真实实战表现（对应测试误差）。", life: "生活类比：刷完题库后，上真实考场做全新陌生题的得分能力。" }
+];
+
+const JARGON_MAP = {};
+const JARGON_KEYS = [];
+for (const item of GLOSSARY) {
+  for (const k of item.keys) {
+    JARGON_MAP[k] = item;
+    JARGON_KEYS.push(k);
+  }
+}
+JARGON_KEYS.sort((a, b) => b.length - a.length);
+const JARGON_RE = new RegExp("(" + JARGON_KEYS.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
+
+function annotateJargon(html) {
+  return html.split(/(<[^>]+>|\u0000M\d+\u0000)/g).map(part => {
+    if (!part || part.startsWith("<") || part.startsWith("\u0000")) return part;
+    return part.replace(JARGON_RE, m => `<span class="jargon-term" tabindex="0" data-jargon="${esc(m)}">${m}</span>`);
+  }).join("");
+}
+
+function fmt(raw, withJargon = true) {
+  if (!raw) return "";
+  const mathTokens = [];
+  let text = String(raw)
+    .replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => { mathTokens.push({ m: m.trim(), d: true }); return `\u0000M${mathTokens.length - 1}\u0000`; })
+    .replace(/\$([^\n$]+?)\$/g, (_, m) => { mathTokens.push({ m: m.trim(), d: false }); return `\u0000M${mathTokens.length - 1}\u0000`; });
+  text = esc(text)
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code style='background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.92em'>$1</code>")
+    .replace(/\n/g, "<br>");
+  if (withJargon) text = annotateJargon(text);
+  return text.replace(/\u0000M(\d+)\u0000/g, (_, idx) => {
+    const item = mathTokens[Number(idx)];
+    return item.d ? `<div class="math-display">${renderTeX(item.m, true)}</div>` : renderTeX(item.m, false);
+  });
+}
+
+function showJargonPopover(target) {
+  const key = target.dataset.jargon;
+  const item = JARGON_MAP[key];
+  if (!item) return;
+  const pop = el("jargonPopover");
+  pop.innerHTML = `<div class="jp-head"><span class="jp-title">🗣️ ${esc(item.name)}</span><span class="jp-en">${esc(item.en)}</span></div>
+    <div>${esc(item.plain)}</div>
+    <div class="jp-analogy">💡 ${esc(item.life)}</div>`;
+  pop.hidden = false;
+  const rect = target.getBoundingClientRect();
+  const pw = pop.offsetWidth || 320, ph = pop.offsetHeight || 110;
+  let left = Math.max(12, Math.min(rect.left, window.innerWidth - pw - 12));
+  let top = rect.bottom + 8;
+  if (top + ph > window.innerHeight - 10) top = Math.max(10, rect.top - ph - 8);
+  pop.style.left = left + "px";
+  pop.style.top = top + "px";
+}
+
+function renderGlossaryDialog(query = "") {
+  const q = query.trim().toLowerCase();
+  const list = GLOSSARY.filter(item => !q || [item.name, item.en, item.plain, item.life, ...item.keys].join(" ").toLowerCase().includes(q));
+  el("glossaryGrid").innerHTML = list.map(item => `
+    <div class="glossary-item">
+      <strong>${esc(item.name)}</strong>
+      <span class="gi-en">${esc(item.en)}</span>
+      <div>${esc(item.plain)}</div>
+      <div class="gi-life">💡 ${esc(item.life)}</div>
+    </div>`).join("") || `<p style="color:var(--muted)">没有找到匹配词条，可以直接在右侧「追问助教」里问我！</p>`;
+}
+
+window.__katexReady = () => renderAll();
+
+function getThread(id, create = false) {
+  if (create) state.threads[id] ??= emptyThread();
+  return state.threads[id] || emptyThread();
+}
+
+function slideUrl(page) {
+  if (course.images && course.images[page]) return course.images[page];
+  return `page-build/p${String(page).padStart(2, "0")}.jpg`;
+}
+
+function saveState(instant = false) {
+  if (isReader) return syncQueue;
+  state.rev = Math.max(Date.now(), (state.rev || 0) + 1);
+  try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch {}
+  clearTimeout(saveTimer);
+  if (!instant) {
+    el("saveStatus").textContent = "已存本机";
+    saveTimer = setTimeout(() => syncDisk(), 300);
+    return syncQueue;
+  }
+  return syncDisk();
+}
+
+function syncDisk(keepalive = false) {
+  if (!serverEnabled) return syncQueue;
+  const payload = {
+    rev: state.rev,
+    node: state.node,
+    scroll: state.scroll || 0,
+    quote: state.quote || "",
+    mastered: state.mastered || {},
+    mcqPicked: state.mcqPicked || {},
+    threads: state.threads || {}
+  };
+  const body = JSON.stringify(payload);
+  if (keepalive) {
+    if (body.length < 55000) fetch("/api/state", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
+    return syncQueue;
+  }
+  syncQueue = syncQueue.catch(() => {}).then(async () => {
+    const res = await fetch("/api/state", { method: "POST", headers: { "Content-Type": "application/json" }, body });
+    if (!res.ok) throw Error();
+    el("saveStatus").textContent = "已同步本机记录";
+  }).catch(() => { el("saveStatus").textContent = "仅保存在浏览器"; });
+  return syncQueue;
+}
+
+/* Build Hierarchical Tree per Chapter */
+function getChapterNodes(chId) {
+  return chapters.length ? course.nodes.filter(n => chapterOfNode(n) === chId) : course.nodes;
+}
+
+function buildHierarchy(nodeList) {
+  const inSet = new Set(nodeList.map(n => n.id));
+  const childrenMap = {};
+  const roots = [];
+  for (const n of nodeList) {
+    if (n.parent && inSet.has(n.parent)) {
+      (childrenMap[n.parent] ??= []).push(n);
+    } else {
+      roots.push(n);
     }
-    return sync();
+  }
+  return { roots, childrenMap };
 }
-function sync(keepalive = false){
-    if(!serverEnabled) return queue;
-    const body = JSON.stringify(state);
-    if(keepalive){
-        if(body.length < 54000) fetch("/api/state",{method:"POST",headers:{"Content-Type":"application/json"},body,keepalive:true}).catch(()=>{});
-        return queue;
+
+function roleBadgeHtml(role) {
+  const info = ROLE_META[role || "method"] || ROLE_META.method;
+  return `<span class="role-badge ${info.cls}">${info.icon} ${info.label}</span>`;
+}
+
+/* ================= RENDER VIEW 1: MIND MAP ================= */
+function renderMindMapView() {
+  const examNodes = course.nodes.filter(n => chapterOfNode(n) !== "1");
+  const targetPool = examNodes.length ? examNodes : course.nodes;
+  const doneCount = targetPool.filter(n => state.mastered?.[n.id]).length;
+  el("masteredCount").textContent = `${doneCount} / ${targetPool.length}`;
+
+  if (meta.masterTracks?.length) {
+    el("masterTracksWrap").innerHTML = `<h3 style="margin:6px 0 10px;font-size:17px">🧭 全课四维进化总谱（一眼看懂 8 讲怎么串成一条线）</h3>
+      <div class="tracks-grid">` + meta.masterTracks.map(t => `
+      <div class="track-card">
+        <div class="track-head">
+          <span class="track-badge">${esc(t.badge)}</span>
+          <h3>${esc(t.title)}</h3>
+          <p>${esc(t.subtitle)}</p>
+        </div>
+        <div class="track-steps">
+          ${t.steps.map(s => `
+            <button type="button" class="track-step" data-open-node="${esc(s.node)}">
+              <span class="track-step-tag">${esc(s.tag)}</span>
+              <div>
+                <strong>${esc(s.name)}</strong>
+                <span class="why">${esc(s.why)}</span>
+              </div>
+            </button>`).join("")}
+        </div>
+      </div>`).join("") + `</div>`;
+  } else {
+    el("masterTracksWrap").innerHTML = "";
+  }
+
+  const orderedCh = chapters.length
+    ? chapters.filter(c => c.id !== "1").concat(chapters.filter(c => c.id === "1"))
+    : [{ id: "1", label: "Lecture 01", title: "概率与统计", en: "Probability and Statistics", span: "2–21", focus: "统计推断与假设检验基础" }];
+
+  if (!orderedCh.some(c => c.id === state.mapChapter)) state.mapChapter = orderedCh[0].id;
+
+  el("mapChapterTabs").innerHTML = orderedCh.map(c => `
+    <button type="button" class="chapter-pill ${c.id === state.mapChapter ? "active" : ""}" data-map-ch="${esc(c.id)}">
+      ${esc(c.label)} · ${esc(c.title)} ${c.id === "1" ? "<span style='opacity:.75;font-size:11px'>(先修)</span>" : ""}
+    </button>`).join("");
+
+  const activeCh = orderedCh.find(c => c.id === state.mapChapter) || orderedCh[0];
+  const chNodes = getChapterNodes(activeCh.id);
+  const { roots, childrenMap } = buildHierarchy(chNodes);
+
+  function renderBranch(node) {
+    const kids = childrenMap[node.id] || [];
+    const done = state.mastered?.[node.id];
+    const card = `
+      <div class="mm-card ${node.id === state.node ? "is-current" : ""}" data-open-node="${esc(node.id)}">
+        ${node.edgeLabel ? `<div class="mm-edge">↳ ${esc(node.edgeLabel)}</div>` : ""}
+        <div class="mm-card-top">
+          ${roleBadgeHtml(node.role)}
+          <span class="mm-pages">${done ? "✅ " : ""}PDF ${node.refs[0]}${node.refs.length > 1 ? "–" + node.refs.at(-1) : ""}页</span>
+        </div>
+        <h4>${esc(node.title)}</h4>
+        <p class="mm-en">${esc(node.en)}</p>
+        <p class="mm-pos">${esc(node.position || node.point || "")}</p>
+      </div>`;
+    if (!kids.length) return `<li><div class="mm-node-row">${card}</div></li>`;
+    return `<li><div class="mm-node-row">${card}<ul class="mm-children">${kids.map(renderBranch).join("")}</ul></div></li>`;
+  }
+
+  el("chapterMindMap").innerHTML = `
+    <div class="mm-chapter-banner">
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--brand)">${esc(activeCh.label)} · 总复习 PDF 第 ${esc(activeCh.span)} 页</div>
+        <h2>${esc(activeCh.title)} <span style="font-weight:400;font-size:15px;color:var(--muted)">${esc(activeCh.en)}</span></h2>
+        <p>${esc(activeCh.focus)}</p>
+      </div>
+      <button type="button" class="primary" data-open-node="${esc(chNodes[0].id)}">开始精学本章 ▶</button>
+    </div>
+    <ul class="mm-tree">${roots.map(renderBranch).join("")}</ul>`;
+}
+
+/* ================= RENDER SIDEBAR TREE ================= */
+function renderSidebar() {
+  const q = el("searchInput").value.trim().toLowerCase();
+  const pageMatch = /^(?:pdf\s*|p\s*)?(\d+)\s*页?$/.exec(q);
+  const matchNode = n => {
+    if (!q) return true;
+    if (pageMatch) return n.refs.includes(Number(pageMatch[1]));
+    const hay = [n.title, n.en, n.position, n.zh, n.terms, n.point, ...(n.intuition || []), ...(n.traps || [])].join(" ").toLowerCase();
+    return hay.includes(q);
+  };
+
+  const orderedCh = chapters.length
+    ? chapters.filter(c => c.id !== "1").concat(chapters.filter(c => c.id === "1"))
+    : [{ id: "1", label: "Lecture 01", title: "概率与统计" }];
+
+  const currentChId = chapterOfNode(nodesById[state.node]);
+
+  const html = orderedCh.map(ch => {
+    const chNodes = getChapterNodes(ch.id);
+    if (q) {
+      const hits = chNodes.filter(matchNode);
+      if (!hits.length) return "";
+      return `<details class="nav-chapter" open>
+        <summary><span>${esc(ch.label)} · ${esc(ch.title)}</span></summary>
+        <div class="nav-tree-list">
+          ${hits.map(n => navBtnHtml(n)).join("")}
+        </div>
+      </details>`;
     }
-    queue = queue.catch(()=>{}).then(async () => {
-        const response = await fetch("/api/state",{method:"POST",headers:{"Content-Type":"application/json"},body});
-        if(!response.ok) throw Error("保存失败");
-        status("已保存在本机");
-    }).catch(() => status("本机文件暂未同步"));
-    return queue;
-}
-function renderTree(query = ""){
-    const q = query.toLowerCase().trim();
-    const page = /^(?:pdf\s*)?(\d+)\s*页?$/.exec(q);
-    const matches = n => !q || (page ? n.refs.includes(Number(page[1])) :
-        [n.title,n.en,n.zh,n.terms,n.question,n.answer,n.point,...(n.beginner || [])].join(" ").toLowerCase().includes(q));
-    const groups = selected => selected.map(([id,title]) => {
-        const items = course.nodes.filter(n=>n.section===id && matches(n));
-        if(!items.length) return "";
-        return '<h3>'+clean(id+" "+title)+'</h3>'+items.map(n=>'<button type="button" class="'+(n.id===state.node?'current':'')+'" data-jump="'+n.id+'">'+clean(n.title)+'</button>').join("");
-    }).join("");
-    const tree = chapters.length?chapters.map(ch=>{
-        const entries=groups(course.groups.filter(([id])=>id.split(".")[0]===ch.id));
-        if(!entries)return "";
-        const open=q || expanded.has(ch.id) || chapterOf(nodes[state.node])===ch.id;
-        return '<details class="chapter-menu" data-menu="'+clean(ch.id)+'" '+(open?'open':'')+'><summary>'+clean(ch.label+' · '+ch.title)+'</summary><div>'+entries+'</div></details>';
-    }).join(""):groups(course.groups);
-    el("tree").innerHTML=tree+(q && !course.nodes.some(matches)?'<p class="small">没有找到对应知识点。</p>':'')+'<button class="coverage-btn" data-coverage="1">逐页覆盖清单</button>';
-}
-function renderContent(){
-    const groups = selection=>selection.map(([id,title])=>'<h2 class="section-title"><span>'+clean(id)+'</span>'+clean(title)+'</h2>'+course.nodes.filter(n=>n.section===id).map(n=>
-        '<article id="item-'+n.id+'" data-node="'+n.id+'"><div class="node-top"><div><h3>'+clean(n.title)+'</h3><p class="en-title" lang="en">'+clean(n.en)+'</p></div><button class="ask-btn" data-ask="'+n.id+'">问这一点</button></div>'+
-        (n.beginner?.length?'<section class="beginner" aria-labelledby="beginner-'+n.id+'"><h4 id="beginner-'+n.id+'">零基础讲解</h4>'+n.beginner.map(p=>'<p>'+clean(p)+'</p>').join("")+'</section>':'')+
-        '<div class="zh">'+(n.beginner?.length?'<h4 class="course-explanation-title">课件知识点</h4>':'')+n.zh.split("\n").map((p,i)=>'<p data-paragraph="'+i+'">'+clean(p)+'</p>').join("")+'</div>'+
-        '<div class="english"><h4>英文考点与表达</h4><p class="term">'+clean(n.terms)+'</p><p><span class="muted small">练习题干：</span><span lang="en">'+clean(n.question)+'</span></p><details><summary>查看英文示范答法</summary><p lang="en">'+clean(n.answer)+'</p></details></div>'+
-        (meta.full?'<p class="point"><strong>考前提醒：</strong>'+clean(n.point)+'</p>':'')+
-        (n.related?.length?'<div class="small muted">关联知识点 '+n.related.map(key=>'<button class="card-link" data-jump="'+key+'">'+clean(nodes[key].title)+'</button>').join("")+'</div>':'')+
-        '<div class="notes" id="notes-'+n.id+'"></div><div class="refs" aria-label="来源">'+n.refs.map(refButton).join("")+'</div></article>'
-    ).join("")).join("");
-    el("content").innerHTML=chapters.length?chapters.map(ch=>
-      '<div class="lecture-header" id="lecture-'+clean(ch.id)+'"><div class="eyebrow">'+clean(ch.label+' · PDF '+ch.span)+'</div><h2>'+clean(ch.title)+'</h2><p lang="en" class="muted">'+clean(ch.en)+'</p><p>'+clean(ch.focus)+'</p>'+refButton(ch.start)+'</div>'+
-      groups(course.groups.filter(([id])=>id.split(".")[0]===ch.id))
-    ).join(""):groups(course.groups);
-    el("coverageList").innerHTML='<table><thead><tr><th>原页</th><th>内容</th><th>知识点归属</th></tr></thead><tbody>'+Object.entries(course.pages).map(([p,[label,slide,ids]])=>
-      '<tr><td>'+refButton(p)+'</td><td>'+clean(label)+' <span class="muted">· 幻灯片 '+clean(slide)+'</span></td><td>'+ (ids.length?ids.map(id=>'<button class="subtle" data-jump="'+id+'">'+clean(nodes[id].title)+'</button>').join(""):'章节封面')+'</td></tr>').join("")+'</tbody></table>';
-    course.nodes.forEach(n=>renderNotes(n.id));
-}
-function setCourseHeader(){
-    if(!meta.full)return;
-    document.title=meta.title;
-    el("introLabel").textContent=course.nodes.length+" 个知识点 · "+meta.sourcePageCount+" 页逐页索引";
-    el("courseTitle").textContent=meta.title;
-    el("courseEnglish").textContent=meta.en;
-    el("courseNotice").textContent=meta.notice;
-    el("coverageTitle").textContent="逐页覆盖清单 · PDF 1–"+meta.sourcePageCount+" 页";
-    el("home").hidden=false;
-    el("chapterGrid").hidden=false;
-    const order=chapters.filter(ch=>ch.id!=="1").concat(chapters.filter(ch=>ch.id==="1"));
-    el("chapterGrid").innerHTML=order.map(ch=>'<button data-lecture="'+clean(ch.id)+'">'+clean(ch.label+' · '+ch.title)+'<span>'+clean(ch.id==="1"?"先修回顾":"PDF "+ch.span+" 页")+'</span></button>').join("");
-}
-function refButton(p){return '<button class="source-ref" type="button" data-page="'+p+'">PDF '+p+' 页</button>';}
-function renderNotes(id){
-    const box = el("notes-"+id);
-    if(!box) return;
-    box.innerHTML=getThread(id).notes.map(note=>'<div class="saved-note"><strong class="small">我的复习笔记</strong>'+
-        (note.quote?'<p class="small muted">关联原句：'+clean(note.quote)+'</p>':'')+'<p>'+clean(note.text)+'</p></div>').join("");
-}
-function renderActive(){
-    document.querySelectorAll("article").forEach(a=>a.classList.toggle("is-active",a.dataset.node===state.node));
-    renderTree(el("find").value);
-}
-function renderChat({historyEnd=false}={}){
-    const n=nodes[state.node], t=getThread(n.id);
-    el("chatTitle").textContent=n.title;
-    const chapter=chapters.find(ch=>ch.id===chapterOf(n));
-    el("chatPage").textContent=(chapter?.label||"Lecture 01")+" · PDF "+n.refs.join("、")+" 页";
-    el("quote").textContent=state.quote;
-    el("quote").hidden=!state.quote;
-    el("memory").hidden=!t.notes.length;
-    el("memory").innerHTML=t.notes.length?'<details><summary>已保存 '+t.notes.length+' 条复习笔记</summary>'+t.notes.map(x=>'<p>'+clean(x.text)+'</p>').join("")+'</details>':"";
-    el("history").innerHTML=t.messages.length?t.messages.map(m=>
-       '<div class="msg '+(m.role==="user"?"user":"")+'"><strong>'+clean(m.role==="user"?"我":(m.mode==="sample"?"体验示例":m.mode==="offline"?"课件导读":"复习助手"))+'</strong>'+
-       (m.quote?'<p class="muted small">选句：'+quoteHtml(m.quote)+'</p>':'')+clean(m.text)+
-       (m.memory?'<details><summary>用到的旧笔记</summary>'+clean(m.memory)+'</details>':'')+'</div>'
-    ).join(""):'<p class="muted help">问题会留在当前知识点，下次回来可以接着问。</p>';
-    el("draftPanel").hidden=!t.draft;
-    if(el("draft").value!==t.draft) el("draft").value=t.draft;
-    if(el("question").value!==t.input) el("question").value=t.input;
-    const busy=activeRequest===n.id;
-    el("send").disabled=busy; el("demo").disabled=busy;
-    el("answerStatus").textContent=busy?"正在等答复…":"";
-    if(historyEnd) el("history").scrollTop=el("history").scrollHeight;
-}
-function choose(id,{ask=false,quote="",jump=false}={}){
-    if(!nodes[id])return;
-    const changed = state.node!==id;
-    state.node=id;
-    if(changed||ask)state.quote=quote;
-    if(ask){state.open=true;document.body.classList.add("chat-open");}
-    renderActive();
-    if(!reader)renderChat({historyEnd:changed});
-    if(jump){
-        el("item-"+id).scrollIntoView({block:"start"});
-        state.scroll=el("reading").scrollTop;
-    }
-    if(ask)el("question").focus({preventScroll:true});
-    save(true);
-}
-function zoomPage(number){
-    const [title,slide]=course.pages[number];
-    const image=course.images[number];
-    el("sourceTitle").textContent="PDF "+number+" 页 · "+(slide==="—"?"":"幻灯片 "+slide+" · ")+title;
-    el("missingSource").hidden=!!image;el("sourceImage").hidden=!image;
-    if(image){el("sourceImage").src=image;el("sourceImage").alt=title;}
-    el("source").showModal();
-}
-function applyAnswer(id,text,draft,mode,memory="",quote=""){
-    const t=getThread(id,true);
-    t.messages.push({role:"assistant",text,mode,memory});
-    if(!t.draft){
-        t.draft=draft;
-        t.draftQuote=quote;
-    }else{
-        const addition=draft.trim();
-        if(addition&&!t.draft.includes(addition)) t.draft += "\n\n"+addition;
-    }
-    save(true);
-}
-function demo(){
-    const id="p-value", t=getThread(id,true);
-    choose(id,{ask:true,quote:"至少和观测值一样极端",jump:true});
-    const prior=t.notes.at(-1)?.text || "";
-    const q = prior?"昨天弄懂了 at least as extreme。那 X=7 时应该从哪里开始加？":"at least as extreme 里包含观察到的值吗？";
-    const response = prior?"接着你上次的笔记：右尾观测值是 7 时，从 7 开始加，所以是 P(X≥7 | H₀) = P(X=7 | H₀)+P(X=8 | H₀)。原图写 X>7，只计了 8。可对照 PDF 19–20 页。":"包含。右尾检验时，观察到 7，和 7 一样极端就是 7 本身，更极端是 8。这时写 P(X≥7 | H₀)。先辨认英文 at least，再决定求和起点。见 PDF 19 页。";
-    t.messages.push({role:"user",text:q,quote:state.quote});
-    applyAnswer(id,response,"易错点：at least as extreme 包含等号。右尾观测为 7，写 P(X≥7 | H₀)。下次看到离散题，先圈出 at least，再判断尾部。来源：PDF 19–20 页。","sample",prior,state.quote);
-    renderChat({historyEnd:true});
-}
-async function sendQuestion(event){
-    event.preventDefault();
-    if(activeRequest)return;
-    const id=state.node, n=nodes[id], t=getThread(id,true), text=el("question").value.trim();
-    if(!text)return;
-    const history=t.messages.filter(m=>m.mode!=="sample").slice(-8);
-    const previous=t.notes.slice(-4).map(m=>m.text), quote=state.quote;
-    t.messages.push({role:"user",text,quote});
-    t.input="";
-    activeRequest=id;
-    save(true);
-    renderChat({historyEnd:true});
-    let error="";
-    try{
-        const response=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,quote,text,history,previous})});
-        if(!response.ok) throw Error("答复暂时不可用，问题已保存。");
-        const result=await response.json();
-        applyAnswer(id,result.reply,result.draft,result.mode,result.usedMemory?previous.join("\n\n"):"",quote);
-        if(result.mode==="offline") error="实时问答暂不可用，已显示课件导读。";
-    }catch(e){error=e.message||"答复暂时不可用，问题已保存。";}
-    finally{
-        activeRequest=null;
-        renderChat({historyEnd:true});
-        if(state.node===id)el("answerStatus").textContent=error;
-    }
-}
-function attachEvents(){
-    document.addEventListener("click",event=>{
-        const btn=event.target.closest("button");
-        if(!btn)return;
-        if(btn.dataset.jump) choose(btn.dataset.jump,{jump:true});
-        if(btn.dataset.ask) choose(btn.dataset.ask,{ask:true});
-        if(btn.dataset.page) zoomPage(btn.dataset.page);
-        if(btn.dataset.home) el("reading").scrollTop=0;
-        if(btn.dataset.lecture){
-            const id=btn.dataset.lecture, first=course.nodes.find(n=>chapterOf(n)===id);
-            if(first) choose(first.id);
-            el("lecture-"+id)?.scrollIntoView({block:"start"});
-        }
-        if(btn.dataset.coverage){el("coverage").open=true;el("coverage").scrollIntoView({block:"start"});}
-    });
-    el("tree").addEventListener("toggle",event=>{
-        const id=event.target.dataset.menu;
-        if(!id||el("find").value.trim())return;
-        if(event.target.open)expanded.add(id);else expanded.delete(id);
-    },true);
-    el("find").addEventListener("input",()=>renderTree(el("find").value));
-    el("closeSource").addEventListener("click",()=>el("source").close());
-    el("reading").addEventListener("scroll",()=>{
-        if(restoring||reader)return;
-        state.scroll=el("reading").scrollTop;
-        save();
-    },{passive:true});
-    if(reader) return;
-    el("mobileChat").onclick=()=>choose(state.node,{ask:true,quote:state.quote});
-    el("closeChat").onclick=()=>{state.open=false;document.body.classList.remove("chat-open");save(true);};
-    el("reading").addEventListener("pointerup",()=>{
-        const range=window.getSelection(), text=range?.toString().trim();
-        const start=range?.anchorNode?.parentElement?.closest("article");
-        const end=range?.focusNode?.parentElement?.closest("article");
-        if(!text||!start||start!==end||!range.rangeCount){el("selection").hidden=true;return;}
-        const rect=range.getRangeAt(0).getBoundingClientRect();
-        selection={id:start.dataset.node,quote:text.slice(0,500)};
-        const button=el("selection");button.style.top=Math.min(window.innerHeight-53,rect.bottom+6)+"px";
-        button.style.left=Math.max(8,Math.min(rect.left,window.innerWidth-153))+"px";button.hidden=false;
-    });
-    el("selection").addEventListener("pointerdown",e=>e.preventDefault());
-    el("selection").onclick=()=>{
-        if(selection) choose(selection.id,{ask:true,quote:selection.quote});
-        window.getSelection()?.removeAllRanges();
-        el("selection").hidden=true;
+    const { roots, childrenMap } = buildHierarchy(chNodes);
+    const renderNavNode = (n, depth) => {
+      const kids = childrenMap[n.id] || [];
+      return navBtnHtml(n) + (kids.length ? `<div class="nav-indent">${kids.map(k => renderNavNode(k, depth + 1)).join("")}</div>` : "");
     };
-    el("question").addEventListener("input",()=>{getThread(state.node,true).input=el("question").value;save();});
-    el("draft").addEventListener("input",()=>{getThread(state.node,true).draft=el("draft").value;save();});
-    el("commitNote").onclick=()=>{
-        const id=state.node, t=getThread(id,true), text=t.draft.trim();
-        if(!text)return;
-        if(!t.notes.some(x=>x.text===text && x.quote===t.draftQuote)) t.notes.push({text,quote:t.draftQuote||"",time:new Date().toISOString()});
-        t.draft="";t.draftQuote="";renderNotes(id);renderChat();save(true);
+    const doneCnt = chNodes.filter(n => state.mastered?.[n.id]).length;
+    const isOpen = ch.id === currentChId;
+    return `<details class="nav-chapter" data-ch="${esc(ch.id)}" ${isOpen ? "open" : ""}>
+      <summary>
+        <span>${esc(ch.label.replace("Lecture ", "L"))} · ${esc(ch.title)}</span>
+        <span style="font-size:11px;opacity:.75">${doneCnt}/${chNodes.length}</span>
+      </summary>
+      <div class="nav-tree-list">${roots.map(r => renderNavNode(r, 0)).join("")}</div>
+    </details>`;
+  }).join("");
+
+  el("sidebarTree").innerHTML = html || `<p style="font-size:13px;color:var(--muted);padding:10px">未找到匹配的知识点或页码。</p>`;
+}
+
+function navBtnHtml(n) {
+  const icon = (ROLE_META[n.role || "method"] || ROLE_META.method).icon;
+  const done = state.mastered?.[n.id] ? `<span class="done-dot">✓</span>` : "";
+  return `<button type="button" class="nav-node-btn ${n.id === state.node ? "current" : ""}" data-select-node="${esc(n.id)}">
+    <span>${icon}</span>
+    <span>${esc(n.title)} ${done}</span>
+    <span class="nav-page-hint">p.${n.refs[0]}</span>
+  </button>`;
+}
+
+/* ================= RENDER CENTER CONCEPT DEEP DIVE ================= */
+function getAncestors(node) {
+  const chain = [];
+  let cur = node, guard = 0;
+  while (cur && cur.parent && nodesById[cur.parent] && guard++ < 8) {
+    cur = nodesById[cur.parent];
+    chain.unshift(cur);
+  }
+  return chain;
+}
+
+function renderCenterStudy() {
+  const n = nodesById[state.node];
+  const chId = chapterOfNode(n);
+  const ch = chapters.find(c => c.id === chId);
+  const chNodes = getChapterNodes(chId);
+
+  el("miniMapSummary").textContent = `🗺️ ${ch ? ch.label + " · " + ch.title : "本讲"} — 知识脉络导航（共 ${chNodes.length} 个核心节点，点此展开同章结构）`;
+  el("miniMapChain").innerHTML = chNodes.map(item => {
+    const icon = (ROLE_META[item.role || "method"] || ROLE_META.method).icon;
+    return `<button type="button" class="mini-chip ${item.id === n.id ? "active" : ""}" data-select-node="${esc(item.id)}">${icon} ${esc(item.title)}</button>`;
+  }).join("") + `<button type="button" class="ghost" style="font-size:12px" data-jump-map="${esc(chId)}">打开整章树状大图 ↗</button>`;
+
+  const ancestors = getAncestors(n);
+  const breadcrumb = [
+    ch ? `<button type="button" class="ghost" style="padding:2px 6px" data-jump-map="${esc(ch.id)}">${esc(ch.label)} · ${esc(ch.title)}</button>` : "",
+    ...ancestors.map(a => `<span>›</span> <button type="button" class="ghost" style="padding:2px 6px" data-select-node="${esc(a.id)}">${esc(a.title)}</button>`),
+    `<span>›</span> <strong>${esc(n.title)}</strong>`
+  ].filter(Boolean).join(" ");
+
+  const intuitionBlocks = n.intuition?.length ? n.intuition : (n.beginner?.length ? [...n.beginner, n.zh] : [n.zh]);
+  const isDone = !!state.mastered?.[n.id];
+
+  let compHtml = "";
+  if (n.comparison && n.comparison.headers?.length) {
+    compHtml = `<section class="block-section">
+      <h3 class="block-title">📊 ${esc(n.comparison.title || "同门概念横向对比表（单选题高频必考）")}</h3>
+      <div class="comp-wrap">
+        <table class="comp-table">
+          <thead><tr>${n.comparison.headers.map(h => `<th>${fmt(h)}</th>`).join("")}</tr></thead>
+          <tbody>${(n.comparison.rows || []).map(r => `<tr>${r.map(c => `<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table>
+      </div>
+    </section>`;
+  }
+
+  let trapsHtml = "";
+  const trapsList = n.traps?.length ? n.traps : (n.point ? [n.point] : []);
+  if (trapsList.length) {
+    trapsHtml = `<section class="block-section">
+      <div class="traps-box">
+        <h3 class="block-title" style="color:var(--amber);margin-bottom:4px">⚠️ 考场必抓暗雷 & 课件细节提醒</h3>
+        <ul>${trapsList.map(t => `<li>${fmt(t)}</li>`).join("")}</ul>
+      </div>
+    </section>`;
+  }
+
+  let mcqHtml = "";
+  if (n.mcq && n.mcq.options?.length) {
+    const picked = state.mcqPicked?.[n.id];
+    const answered = picked !== undefined;
+    mcqHtml = `<section class="block-section">
+      <h3 class="block-title">🎯 期末闭卷单选题实战自测</h3>
+      <div class="mcq-box">
+        <p class="mcq-stem">${fmt(n.mcq.stem)}</p>
+        <div class="mcq-options">
+          ${n.mcq.options.map((opt, idx) => {
+            let cls = "mcq-opt";
+            if (answered) {
+              if (idx === n.mcq.answer) cls += " correct";
+              else if (idx === picked) cls += " wrong";
+            }
+            return `<button type="button" class="${cls}" data-mcq="${idx}">${fmt(opt)}</button>`;
+          }).join("")}
+        </div>
+        ${answered ? `<div class="mcq-explain"><strong>${picked === n.mcq.answer ? "✅ 回答正确！" : "❌ 掉进坑里啦！"}</strong> ${fmt(n.mcq.explain)}</div>` : ""}
+      </div>
+    </section>`;
+  } else if (n.question) {
+    mcqHtml = `<section class="block-section">
+      <h3 class="block-title">🎯 英文考点自测</h3>
+      <div class="mcq-box">
+        <p class="mcq-stem">${fmt(n.question)}</p>
+        <details><summary style="cursor:pointer;color:var(--brand);font-weight:600">点击核对标准答法</summary><p style="margin:8px 0 0">${fmt(n.answer)}</p></details>
+      </div>
+    </section>`;
+  }
+
+  const idx = course.nodes.findIndex(x => x.id === n.id);
+  const prevNode = idx > 0 ? course.nodes[idx - 1] : null;
+  const nextNode = idx < course.nodes.length - 1 ? course.nodes[idx + 1] : null;
+  const notes = getThread(n.id).notes || [];
+
+  el("conceptContainer").innerHTML = `
+    <article class="concept-card" data-node="${esc(n.id)}">
+      <div class="breadcrumb-bar">
+        ${roleBadgeHtml(n.role)}
+        ${breadcrumb}
+        ${n.edgeLabel ? `<span class="edge-pill">⚡ 演进原因：${esc(n.edgeLabel)}</span>` : ""}
+      </div>
+
+      <div class="concept-head">
+        <div>
+          <h1>${esc(n.title)}</h1>
+          <p class="en-sub">${esc(n.en)} · 对应总复习 PDF 第 ${n.refs.join("、")} 页</p>
+        </div>
+        <button type="button" class="master-btn ${isDone ? "is-done" : ""}" id="toggleMasterBtn">
+          ${isDone ? "✅ 已吃透" : "☐ 标记已吃透"}
+        </button>
+      </div>
+
+      ${n.position ? `<div class="position-box"><strong>📍 族谱坐标：</strong>${fmt(n.position)}</div>` : ""}
+
+      <section class="block-section">
+        <h3 class="block-title">💡 大白话底层直觉 & 极简手算推演</h3>
+        <div class="intuition-list">
+          ${intuitionBlocks.map(p => `<p>${fmt(p)}</p>`).join("")}
+        </div>
+      </section>
+
+      ${n.widget ? `<div id="widgetMount" data-widget="${esc(n.widget)}"></div>` : ""}
+
+      ${compHtml}
+      ${trapsHtml}
+      ${mcqHtml}
+
+      ${n.terms ? `<details style="margin-bottom:18px;font-size:13.5px;color:var(--soft)"><summary style="cursor:pointer;font-weight:650">🔤 展开本节中英核心术语对照</summary><p style="margin:8px 0 0">${fmt(n.terms)}</p></details>` : ""}
+
+      <section class="block-section" style="margin-bottom:0">
+        <h3 class="block-title">📝 我的本节重点 / 小抄备忘（保存后自动汇入双面 A4 小抄页）</h3>
+        <div id="nodeNotesList">
+          ${notes.map((nt, i) => `
+            <div class="note-item">
+              <div>${nt.quote ? `<div style="font-size:11.5px;color:var(--muted)">原句：${esc(nt.quote)}</div>` : ""}${fmt(nt.text)}</div>
+              ${isReader ? "" : `<button type="button" class="ghost" data-del-note="${i}" title="删除">✕</button>`}
+            </div>`).join("")}
+        </div>
+        ${isReader ? "" : `
+        <form class="quick-note-form" id="quickNoteForm">
+          <input type="text" id="quickNoteInput" placeholder="随手记一句你刚悟出来的结论或易错公式（会自动加入双面A4打印小抄）...">
+          <button type="submit" class="primary">+ 记入小抄</button>
+        </form>`}
+      </section>
+
+      <div class="nav-prev-next">
+        ${prevNode ? `<button type="button" data-select-node="${esc(prevNode.id)}">◀ 上一节：${esc(prevNode.title)}</button>` : `<span></span>`}
+        ${nextNode ? `<button type="button" class="primary" data-select-node="${esc(nextNode.id)}">下一节：${esc(nextNode.title)} ▶</button>` : `<span></span>`}
+      </div>
+    </article>`;
+
+  if (n.widget) mountWidget(n.widget);
+}
+
+/* ================= 5 INTERACTIVE VISUAL SANDBOX WIDGETS ================= */
+function mountWidget(type) {
+  const box = el("widgetMount");
+  if (!box) return;
+
+  if (type === "bias-variance") {
+    box.innerHTML = `<div class="widget-card">
+      <div class="widget-head">
+        <strong>🎛️ 交互沙盘：拉动模型复杂度，观察训练误差 vs 测试误差 U 型分解（对应 PDF p.37–38）</strong>
+      </div>
+      <div class="widget-controls">
+        <label>模型复杂度 (Flexibility)：<input type="range" id="bvSlider" min="1" max="100" value="42"> <span id="bvLabel">适中（最优甜点区）</span></label>
+      </div>
+      <svg id="bvSvg" class="widget-svg" viewBox="0 0 560 220"></svg>
+      <p class="widget-caption" id="bvCaption"></p>
+    </div>`;
+    const draw = () => {
+      const c = Number(el("bvSlider").value) / 100;
+      const bias2 = x => 115 * Math.pow(1 - x, 2.2) + 8;
+      const vari  = x => 110 * Math.pow(x, 2.7) + 4;
+      const noise = 26;
+      const testE = x => bias2(x) + vari(x) + noise;
+      const trainE = x => Math.max(4, 132 * Math.pow(1 - x, 1.65) - 6 * x);
+      const pts = fn => Array.from({length: 50}, (_, i) => {
+        const x = i / 49;
+        return `${45 + x * 490},${200 - fn(x)}`;
+      }).join(" ");
+      const cx = 45 + c * 490;
+      el("bvSvg").innerHTML = `
+        <line x1="45" y1="15" x2="45" y2="200" stroke="#94a3b8"/>
+        <line x1="45" y1="200" x2="540" y2="200" stroke="#94a3b8"/>
+        <line x1="45" y1="${200 - noise}" x2="540" y2="${200 - noise}" stroke="#9333ea" stroke-dasharray="4 4"/>
+        <polyline fill="none" stroke="#0ea5e9" stroke-width="2.5" points="${pts(trainE)}"/>
+        <polyline fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 3" points="${pts(bias2)}"/>
+        <polyline fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="3 3" points="${pts(vari)}"/>
+        <polyline fill="none" stroke="#dc2626" stroke-width="3" points="${pts(testE)}"/>
+        <line x1="${cx}" y1="18" x2="${cx}" y2="200" stroke="#0f172a" stroke-dasharray="2 2"/>
+        <circle cx="${cx}" cy="${200 - testE(c)}" r="5" fill="#dc2626"/>
+        <circle cx="${cx}" cy="${200 - trainE(c)}" r="4.5" fill="#0ea5e9"/>
+        <text x="52" y="28" font-size="11" fill="#dc2626" font-weight="700">— Test Error (U型总测试误差)</text>
+        <text x="235" y="28" font-size="11" fill="#0ea5e9" font-weight="700">— Training Error (单调下降)</text>
+        <text x="395" y="28" font-size="11" fill="#ea580c">-- Bias²</text>
+        <text x="455" y="28" font-size="11" fill="#16a34a">-- Variance</text>
+        <text x="465" y="${196 - noise}" font-size="10.5" fill="#9333ea">不可约噪声 σ²</text>
+        <text x="48" y="215" font-size="11" fill="#475569">Low Complexity (大λ / 大span s / 大预算C)</text>
+        <text x="345" y="215" font-size="11" fill="#475569">High Complexity (λ→0 / 高次多项式 / 深树)</text>`;
+      const regime = c < 0.32 ? "⬅️ 欠拟合区（High Bias, Low Variance）" : (c > 0.56 ? "➡️ 过拟合区（Low Bias, High Variance）" : "✅ 黄金平衡区（测试误差接近谷底！）");
+      el("bvLabel").textContent = regime;
+      el("bvCaption").innerHTML = `当前状态：<strong>Bias² = ${(bias2(c)/10).toFixed(1)}</strong>，<strong>Variance = ${(vari(c)/10).toFixed(1)}</strong>，<strong>训练误差 = ${(trainE(c)/10).toFixed(1)}</strong>，<strong>测试误差 = ${(testE(c)/10).toFixed(1)}</strong>。注意：往右拉训练误差永远变小，但超过谷底后方差暴涨会把测试误差顶上去！`;
     };
-    el("export").onclick=async()=>{await save(true);location.href="/export";};
-    el("history").addEventListener("scroll",()=>{state.chatScroll=el("history").scrollTop;save();},{passive:true});
-    el("ask").addEventListener("submit",sendQuestion);
-    el("demo").hidden=!Object.hasOwn(nodes,"p-value");
-    el("demo").addEventListener("click",demo);
-    window.addEventListener("pagehide",()=>{saveLocal();sync(true);});
+    el("bvSlider").oninput = draw;
+    draw();
+  }
+
+  if (type === "dummy-interaction") {
+    box.innerHTML = `<div class="widget-card">
+      <div class="widget-head"><strong>🎛️ 交互沙盘：只加 Dummy（平行线）vs 加交互项 X₁X₂（非平行相交线）· PDF p.70–72</strong></div>
+      <div class="widget-controls">
+        <label>截距差 β₂ (M₁ - M₂)：<input type="range" id="diB2" min="-40" max="60" value="35"></label>
+        <label><input type="checkbox" id="diHasInter"> 开启交互项 β₃X₁X₂</label>
+        <label id="diB3Wrap" style="opacity:.4">斜率差 β₃：<input type="range" id="diB3" min="-25" max="25" value="-18" disabled></label>
+      </div>
+      <svg id="diSvg" class="widget-svg" viewBox="0 0 540 205"></svg>
+      <p class="widget-caption" id="diCap"></p>
+    </div>`;
+    const draw = () => {
+      const b2 = Number(el("diB2").value);
+      const on = el("diHasInter").checked;
+      el("diB3").disabled = !on;
+      el("diB3Wrap").style.opacity = on ? "1" : ".4";
+      const b3 = on ? Number(el("diB3").value) : 0;
+      const yM2 = x => 155 - 16 * x;
+      const yM1 = x => 155 - b2 - (16 + b3) * x;
+      el("diSvg").innerHTML = `
+        <line x1="50" y1="15" x2="50" y2="180" stroke="#94a3b8"/><line x1="50" y1="180" x2="510" y2="180" stroke="#94a3b8"/>
+        <line x1="50" y1="${yM2(0)}" x2="490" y2="${yM2(4.2)}" stroke="#2563eb" stroke-width="3"/>
+        <line x1="50" y1="${yM1(0)}" x2="490" y2="${yM1(4.2)}" stroke="#dc2626" stroke-width="3"/>
+        <text x="355" y="${Math.max(24, Math.min(174, yM2(3.2) + 16))}" font-size="12" fill="#2563eb" font-weight="700">Level M₂ (X₂=0): β₀ + β₁X₁</text>
+        <text x="315" y="${Math.max(24, Math.min(174, yM1(2.8) - 8))}" font-size="12" fill="#dc2626" font-weight="700">Level M₁ (X₂=1): (β₀+β₂) + (β₁${on ? "+β₃" : ""})X₁</text>
+        <text x="255" y="198" font-size="11.5" fill="#475569">定量预测变量 X₁</text>`;
+      el("diCap").innerHTML = on
+        ? `<strong>含交互效应（Nonparallel lines，p.72）</strong>：两组不仅起点截距差了 $\\beta_2$，连随 $X_1$ 增长的<strong>斜率也差了 $\\beta_3$</strong>，两条线不再平行！`
+        : `<strong>仅含虚拟变量（Parallel lines，p.71）</strong>：无论 $X_1$ 取多少，红线与蓝线<strong>斜率完全相同（平行）</strong>，竖直间距恒为 $\\beta_2$。`;
+    };
+    el("diB2").oninput = el("diHasInter").onchange = el("diB3").oninput = draw;
+    draw();
+  }
+
+  if (type === "lasso-ridge") {
+    box.innerHTML = `<div class="widget-card">
+      <div class="widget-head"><strong>🎛️ 交互沙盘：为什么 LASSO(左·菱形) 能把系数压成精确 0，而 Ridge(右·圆) 不能？（PDF p.88 必考画图！）</strong></div>
+      <div class="widget-controls">
+        <label>约束预算大小 s (越小=惩罚λ越重)：<input type="range" id="lrBudget" min="22" max="72" value="44"></label>
+      </div>
+      <svg id="lrSvg" class="widget-svg" viewBox="0 0 560 225"></svg>
+      <p class="widget-caption">观察红点（最优解）：椭圆等高线从 $\\hat{\\beta}$ 向外鼓胀找第一个碰到的青色点。左图菱形<strong>尖角正好戳在纵轴上</strong>，一碰就是 <strong>$\\beta_1 = 0$（直接踢掉变量 1！）</strong>；右图圆弧处处光滑，切点 $\\beta_1 > 0, \\beta_2 > 0$ 永远不等于 0。</p>
+    </div>`;
+    const draw = () => {
+      const s = Number(el("lrBudget").value);
+      const lcx = 135, rcx = 415, cy = 148;
+      const olsDx = 46, olsDy = -92;
+      // Touch contour radius scaled to hit top corner (0, -s) on left and circle surface on right
+      const distCorner = Math.hypot(olsDx, olsDy - (-s));
+      const ang = Math.atan2(cy + olsDy - cy, rcx + olsDx - rcx);
+      const rxTouch = rcx + s * Math.cos(-1.12), ryTouch = cy + s * Math.sin(-1.12);
+      el("lrSvg").innerHTML = `
+        <!-- Left LASSO -->
+        <line x1="35" y1="${cy}" x2="245" y2="${cy}" stroke="#64748b"/><line x1="${lcx}" y1="20" x2="${lcx}" y2="212" stroke="#64748b"/>
+        <polygon points="${lcx},${cy-s} ${lcx+s},${cy} ${lcx},${cy+s} ${lcx-s},${cy}" fill="#67e8f9" fill-opacity="0.55" stroke="#0891b2" stroke-width="2"/>
+        <ellipse cx="${lcx+olsDx}" cy="${cy+olsDy}" rx="${distCorner*0.55}" ry="${distCorner*0.3}" transform="rotate(-38 ${lcx+olsDx} ${cy+olsDy})" fill="none" stroke="#fca5a5" stroke-width="1.3"/>
+        <ellipse cx="${lcx+olsDx}" cy="${cy+olsDy}" rx="${distCorner}" ry="${distCorner*0.55}" transform="rotate(-38 ${lcx+olsDx} ${cy+olsDy})" fill="none" stroke="#ef4444" stroke-width="1.8"/>
+        <circle cx="${lcx+olsDx}" cy="${cy+olsDy}" r="3.5" fill="#0f172a"/><text x="${lcx+olsDx+6}" y="${cy+olsDy+4}" font-size="11">β̂ (OLS)</text>
+        <circle cx="${lcx}" cy="${cy-s}" r="5.5" fill="#dc2626"/>
+        <text x="52" y="24" font-size="12.5" font-weight="700" fill="#0f172a">LASSO: |β₁| + |β₂| ≤ s</text>
+        <text x="${lcx+8}" y="${cy-s+4}" font-size="11.5" font-weight="700" fill="#dc2626">切于尖角 → β₁ = 0！(稀疏)</text>
+        <text x="232" y="${cy+14}" font-size="11">β₁</text><text x="${lcx-16}" y="30" font-size="11">β₂</text>
+
+        <!-- Right Ridge -->
+        <line x1="315" y1="${cy}" x2="525" y2="${cy}" stroke="#64748b"/><line x1="${rcx}" y1="20" x2="${rcx}" y2="212" stroke="#64748b"/>
+        <circle cx="${rcx}" cy="${cy}" r="${s}" fill="#67e8f9" fill-opacity="0.55" stroke="#0891b2" stroke-width="2"/>
+        <ellipse cx="${rcx+olsDx}" cy="${cy+olsDy}" rx="${distCorner*0.52}" ry="${distCorner*0.28}" transform="rotate(-38 ${rcx+olsDx} ${cy+olsDy})" fill="none" stroke="#fca5a5" stroke-width="1.3"/>
+        <ellipse cx="${rcx+olsDx}" cy="${cy+olsDy}" rx="${distCorner*0.95}" ry="${distCorner*0.52}" transform="rotate(-38 ${rcx+olsDx} ${cy+olsDy})" fill="none" stroke="#ef4444" stroke-width="1.8"/>
+        <circle cx="${rcx+olsDx}" cy="${cy+olsDy}" r="3.5" fill="#0f172a"/><text x="${rcx+olsDx+6}" y="${cy+olsDy+4}" font-size="11">β̂ (OLS)</text>
+        <circle cx="${rxTouch}" cy="${ryTouch}" r="5.5" fill="#dc2626"/>
+        <text x="342" y="24" font-size="12.5" font-weight="700" fill="#0f172a">Ridge: β₁² + β₂² ≤ s</text>
+        <text x="${rxTouch+7}" y="${ryTouch}" font-size="11.5" font-weight="700" fill="#dc2626">β₁≠0, β₂≠0 (只缩小不归零)</text>
+        <text x="512" y="${cy+14}" font-size="11">β₁</text><text x="${rcx-16}" y="30" font-size="11">β₂</text>`;
+    };
+    el("lrBudget").oninput = draw;
+    draw();
+  }
+
+  if (type === "spline-boundary") {
+    box.innerHTML = `<div class="widget-card">
+      <div class="widget-head"><strong>🎛️ 交互对比：普通三次样条（边界置信带乱甩）vs 自然三次样条（边界外强制变直线）· PDF p.131</strong></div>
+      <div class="widget-controls">
+        <label><input type="checkbox" id="spShowCubic" checked> 显示普通 Cubic Spline（蓝·边界喇叭口）</label>
+        <label><input type="checkbox" id="spShowNat" checked> 显示 Natural Cubic Spline（红·边界线性稳定）</label>
+      </div>
+      <svg id="spSvg" class="widget-svg" viewBox="0 0 560 205"></svg>
+    </div>`;
+    const draw = () => {
+      const showC = el("spShowCubic").checked, showN = el("spShowNat").checked;
+      const base = x => 128 - 42 * Math.sin((x - 0.1) * 2.7);
+      const cubicY = x => x < 0.2 ? base(0.2) + 190 * Math.pow(0.2 - x, 2) : (x > 0.8 ? base(0.8) - 210 * Math.pow(x - 0.8, 2) : base(x));
+      const cubicBand = x => x < 0.2 ? 12 + 220 * Math.pow(0.2 - x, 1.5) : (x > 0.8 ? 12 + 240 * Math.pow(x - 0.8, 1.5) : 12);
+      const natY = x => x < 0.2 ? base(0.2) + 95 * (0.2 - x) : (x > 0.8 ? base(0.8) + 65 * (x - 0.8) : base(x));
+      const natBand = x => (x < 0.2 || x > 0.8) ? 14 + 35 * (x < 0.2 ? 0.2 - x : x - 0.8) : 11;
+      const linePts = fn => Array.from({length: 60}, (_, i) => { const x = i/59; return `${40 + x*490},${fn(x)}`; }).join(" ");
+      el("spSvg").innerHTML = `
+        <rect x="40" y="15" width="98" height="170" fill="#fef3c7" fill-opacity="0.45"/>
+        <rect x="432" y="15" width="98" height="170" fill="#fef3c7" fill-opacity="0.45"/>
+        <line x1="138" y1="15" x2="138" y2="185" stroke="#64748b" stroke-dasharray="4 4"/>
+        <line x1="285" y1="15" x2="285" y2="185" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+        <line x1="432" y1="15" x2="432" y2="185" stroke="#64748b" stroke-dasharray="4 4"/>
+        <text x="52" y="30" font-size="10.5" fill="#b45309">左边界外 (&lt;ξ₁)</text>
+        <text x="440" y="30" font-size="10.5" fill="#b45309">右边界外 (&gt;ξ₃)</text>
+        ${showC ? `
+          <polyline fill="none" stroke="#2563eb" stroke-width="2.4" points="${linePts(cubicY)}"/>
+          <polyline fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4 3" points="${linePts(x => cubicY(x) - cubicBand(x))}"/>
+          <polyline fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4 3" points="${linePts(x => cubicY(x) + cubicBand(x))}"/>` : ""}
+        ${showN ? `
+          <polyline fill="none" stroke="#dc2626" stroke-width="2.8" points="${linePts(natY)}"/>
+          <polyline fill="none" stroke="#f87171" stroke-width="1.5" stroke-dasharray="3 2" points="${linePts(x => natY(x) - natBand(x))}"/>
+          <polyline fill="none" stroke="#f87171" stroke-width="1.5" stroke-dasharray="3 2" points="${linePts(x => natY(x) + natBand(x))}"/>` : ""}
+        <text x="128" y="198" font-size="11" fill="#334155">最小节点 ξ₁</text>
+        <text x="275" y="198" font-size="11" fill="#334155">内部节点 ξ₂</text>
+        <text x="420" y="198" font-size="11" fill="#334155">最大节点 ξ₃</text>`;
+    };
+    el("spShowCubic").onchange = el("spShowNat").onchange = draw;
+    draw();
+  }
+
+  if (type === "svm-slack") {
+    box.innerHTML = `<div class="widget-card">
+      <div class="widget-head"><strong>🎛️ 交互排雷：ISLR 预算 C (∑ξᵢ ≤ C) 与三类松弛变量 ξᵢ 实时判读</strong></div>
+      <div class="widget-controls">
+        <label>违例总预算 C (注意课件定义！)：<input type="range" id="svmCSlider" min="0" max="100" value="38"> <span id="svmCLabel"></span></label>
+      </div>
+      <svg id="svmSvg" class="widget-svg" viewBox="0 0 560 220"></svg>
+      <p class="widget-caption" id="svmCap"></p>
+    </div>`;
+    const samplePts = [
+      {x: 95, y: 48, cls: 1}, {x: 150, y: 42, cls: 1}, {x: 225, y: 55, cls: 1},
+      {x: 195, y: 88, cls: 1}, {x: 295, y: 98, cls: 1}, {x: 345, y: 132, cls: 1},
+      {x: 135, y: 175, cls: -1}, {x: 215, y: 182, cls: -1}, {x: 395, y: 175, cls: -1},
+      {x: 265, y: 132, cls: -1}, {x: 380, y: 118, cls: -1}, {x: 235, y: 78, cls: -1}
+    ];
+    const draw = () => {
+      const cVal = Number(el("svmCSlider").value);
+      const marginHalf = 14 + cVal * 0.48; // Larger budget C => wider margin!
+      const midY = 112;
+      let cnt0 = 0, cntMid = 0, cntMis = 0;
+      const ptsSvg = samplePts.map(p => {
+        // signed distance toward own side: cls=1 wants y < midY, cls=-1 wants y > midY
+        const signed = p.cls === 1 ? (midY - p.y) : (p.y - midY);
+        const xi = Math.max(0, 1 - signed / marginHalf);
+        let tag = "ξ=0", ring = "";
+        if (xi === 0) { cnt0++; }
+        else if (xi <= 1) { cntMid++; tag = `0<ξ≤1 (仍对!)`; ring = `<circle cx="${p.x}" cy="${p.y}" r="9" fill="none" stroke="#f59e0b" stroke-width="2"/>`; }
+        else { cntMis++; tag = `ξ>1 (分错!)`; ring = `<circle cx="${p.x}" cy="${p.y}" r="10" fill="none" stroke="#dc2626" stroke-width="2.5"/>`; }
+        const color = p.cls === 1 ? "#2563eb" : "#16a34a";
+        return `${ring}<circle cx="${p.x}" cy="${p.y}" r="5" fill="${color}"/>
+          ${xi > 0 ? `<text x="${p.x + 11}" y="${p.y + 4}" font-size="10.5" font-weight="700" fill="${xi > 1 ? '#dc2626' : '#b45309'}">${tag}</text>` : ""}`;
+      }).join("");
+
+      el("svmSvg").innerHTML = `
+        <rect x="30" y="${midY - marginHalf}" width="500" height="${marginHalf * 2}" fill="#f1f5f9"/>
+        <line x1="30" y1="${midY - marginHalf}" x2="530" y2="${midY - marginHalf}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <line x1="30" y1="${midY}" x2="530" y2="${midY}" stroke="#0f172a" stroke-width="2.6"/>
+        <line x1="30" y1="${midY + marginHalf}" x2="530" y2="${midY + marginHalf}" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <text x="415" y="${midY - marginHalf - 5}" font-size="11" fill="#475569">上间隔边界 f(x) = +1</text>
+        <text x="415" y="${midY - 6}" font-size="11.5" font-weight="700" fill="#0f172a">超平面 f(x) = 0</text>
+        <text x="415" y="${midY + marginHalf + 14}" font-size="11" fill="#475569">下间隔边界 f(x) = -1</text>
+        ${ptsSvg}`;
+
+      el("svmCLabel").textContent = cVal === 0 ? "C = 0（最严苛·零容忍窄间隔）" : (cVal < 45 ? `小 C = ${cVal}（低偏差 · 高方差）` : `大 C = ${cVal}（宽容宽间隔 · 高偏差 · 低方差）`);
+      el("svmCap").innerHTML = `⚠️ <strong>紧扣 ISLR 预算定义</strong>：预算 $C$ 调大时，允许更多点钻进隔离带，隔离带变宽！当前图中：<strong>$\\xi_i=0$（界外安全）有 ${cnt0} 个</strong>；<strong>$0<\\xi_i\\le 1$（越过虚线但没越实线，依然分对！）有 ${cntMid} 个</strong>；<strong>$\\xi_i>1$（越过实线分错）有 ${cntMis} 个</strong>（后两类加压线点统称支持向量）。`;
+    };
+    el("svmCSlider").oninput = draw;
+    draw();
+  }
 }
-function migrateReadingPosition(priorLayout){
-    const reading = el("reading");
-    if(priorLayout!==priorReadingLayout || !hasBeginner){
-        el("item-"+state.node)?.scrollIntoView({block:"start"});
-        return;
+
+/* ================= RENDER RIGHT PANE: SLIDE DECODER + TUTOR ================= */
+function renderRightPane() {
+  const n = nodesById[state.node];
+  if (!state.slidePage || !course.pages[state.slidePage]) state.slidePage = n.refs[0];
+  const p = Number(state.slidePage);
+  const pageInfo = course.pages[p] || ["课件页", "—", []];
+  const [label, slideNo, ownerIds] = pageInfo;
+
+  el("slideLabel").textContent = `总复习 PDF 第 ${p} 页` + (slideNo && slideNo !== "—" ? `（原讲义 p.${slideNo}）· ${label}` : ` · ${label}`);
+
+  // Pills for current node's pages
+  el("nodePagePills").innerHTML = n.refs.map(refP => `
+    <button type="button" class="page-pill ${refP === p ? "active" : "in-node"}" data-goto-page="${refP}">
+      PDF ${refP} 页
+    </button>`).join("");
+
+  // If user flipped outside current node's refs, offer 1-click jump to that slide's node
+  if (ownerIds?.length && !n.refs.includes(p)) {
+    const targetNode = nodesById[ownerIds[0]];
+    if (targetNode) {
+      el("slideOwnerNotice").hidden = false;
+      el("slideOwnerNotice").innerHTML = `<div class="notice" style="background:var(--amber-pale);padding:7px 10px;border-radius:8px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center">
+        <span>当前翻到了「${esc(targetNode.title)}」的课件页</span>
+        <button type="button" class="primary" style="padding:3px 9px;font-size:12px" data-select-node="${esc(targetNode.id)}">同步切到该节讲解</button>
+      </div>`;
+    } else el("slideOwnerNotice").hidden = true;
+  } else {
+    el("slideOwnerNotice").hidden = true;
+  }
+
+  const img = el("inlineSlideImg");
+  const missing = el("missingSlideMsg");
+  img.hidden = false;
+  missing.hidden = true;
+  img.onerror = () => { img.hidden = true; missing.hidden = false; };
+  img.src = slideUrl(p);
+  img.alt = label;
+
+  const totalPages = Object.keys(course.pages).length;
+  const pageNums = Object.keys(course.pages).map(Number).sort((a,b) => a - b);
+  el("prevSlideBtn").disabled = p <= pageNums[0];
+  el("nextSlideBtn").disabled = p >= pageNums.at(-1);
+
+  // Find slideGuide entry across current node or owner node
+  let guide = (n.slideGuide || []).find(g => Number(g.page) === p);
+  if (!guide && ownerIds?.length) {
+    for (const oid of ownerIds) {
+      guide = (nodesById[oid]?.slideGuide || []).find(g => Number(g.page) === p);
+      if (guide) break;
     }
-    // Recover the old reading block before adding the new explanations above it.
-    const position = element => element.getBoundingClientRect().top-reading.getBoundingClientRect().top+reading.scrollTop;
-    reading.classList.add("before-beginner");
-    let anchor = reading.querySelector(".intro"), offset = position(anchor);
-    for(const block of reading.querySelectorAll(".lecture-header, .section-title, article, .zh p, .english, .point, .notes:not(:empty), .refs, .coverage")){
-        const top = position(block);
-        if(top>state.scroll)break;
-        anchor=block;
-        offset=top;
-    }
-    reading.classList.remove("before-beginner");
-    reading.scrollTop=state.scroll+position(anchor)-offset;
+  }
+  const biLines = (meta.pageBilingual && meta.pageBilingual[String(p)]) || [];
+  const rawHtml = biLines.length ? `
+    <details class="slide-guide-card" open style="margin-top:10px;background:#fff">
+      <summary style="cursor:pointer;font-size:13.5px;font-weight:700;color:var(--ink)">📄 本页课件中英双语逐条对照（共 ${biLines.length} 条 · 可划词追问，防 AI 漏细节）</summary>
+      <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+        ${biLines.map(([enLine, zhLine]) => `
+          <div style="padding:7px 9px;border-radius:7px;background:var(--subtle-bg);border-left:2.5px solid #cbd5e1">
+            <div style="font-size:12.5px;color:var(--ink);line-height:1.5;font-weight:500" lang="en">${annotateJargon(esc(enLine))}</div>
+            <div style="font-size:12.8px;color:var(--brand-dark);line-height:1.55;margin-top:3px">${annotateJargon(esc(zhLine))}</div>
+          </div>`).join("")}
+      </div>
+    </details>` : "";
+
+  if (guide) {
+    el("slideGuideBox").innerHTML = `
+      <div class="slide-guide-card">
+        <h4>🎯 本页 PPT 逐点破译：${esc(guide.headline || label)}</h4>
+        <ul>${(guide.points || []).map(pt => `<li>${fmt(pt)}</li>`).join("")}</ul>
+      </div>` + rawHtml;
+  } else {
+    el("slideGuideBox").innerHTML = `
+      <div class="slide-guide-card">
+        <h4>🎯 本页对照提示：${esc(label)}</h4>
+        <p style="margin:0;font-size:13.5px;color:var(--soft)">${fmt(n.point || n.zh || "")}</p>
+      </div>` + rawHtml;
+  }
+
+  // Chat tab state
+  if (isReader) {
+    el("rtabChatBtn").hidden = true;
+    return;
+  }
+  const t = getThread(n.id);
+  el("chatNodeTitle").textContent = n.title;
+  el("chatSlideRef").textContent = `当前看着 PDF 第 ${p} 页`;
+  el("activeQuoteBar").hidden = !state.quote;
+  el("activeQuoteText").textContent = `已选原句：“${state.quote}”`;
+  el("demoAskBtn").hidden = !Object.hasOwn(nodesById, "p-value");
+
+  el("chatHistory").innerHTML = t.messages.length ? t.messages.map((m, idx) => `
+    <div class="msg ${m.role === "user" ? "user" : ""}">
+      <strong>${m.role === "user" ? "🙋 我" : "🧑‍🏫 金牌助教"}</strong>
+      ${m.quote ? `<div style="font-size:12px;color:var(--muted);margin-bottom:4px">针对选句：${esc(m.quote)}</div>` : ""}
+      <div>${fmt(m.text)}</div>
+      ${m.role === "assistant" && m.draft ? `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span style="font-size:12px;color:var(--soft)">💡 提炼口诀：${fmt(m.draft)}</span>
+        <button type="button" data-save-msg-draft="${idx}" style="font-size:11.5px;padding:3px 8px">+ 收入小抄</button>
+      </div>` : ""}
+    </div>`).join("") : `<p style="font-size:13px;color:var(--muted);padding:8px 2px">哪里卡壳了？比如“这个公式分母为什么减 2？”、“这页图横轴代表啥？”，随时直接发问。</p>`;
+
+  const busy = activeAsk === n.id;
+  el("sendAskBtn").disabled = busy;
+  el("chatStatus").textContent = busy ? "助教正在推演（约需数秒）..." : "";
 }
-async function start(){
-    setCourseHeader();
-    let migrate=false;
-    if(reader){
-        state={...blank(),...(exportData||{})};
-        el("export").hidden=true;el("mobileChat").hidden=true;
-        document.querySelector(".intro>p:nth-of-type(2)").textContent="按知识点复习，也可打开原课件核对。此阅读版保留导出时已确认的笔记。";
-        status("阅读版");
-    }else{
-        let local, disk;
-        try{local=JSON.parse(localStorage.getItem(storeKey));}catch{}
-        try{disk=await (await fetch("/api/state")).json();}catch{serverEnabled=false;}
-        state={...blank(),...((local?.rev||0)>(disk?.rev||0)?local:disk||local)};
-        if(!nodes[state.node])state.node=blank().node;
-        migrate=!!(state.rev && state.layout!==currentLayout && (meta.full || state.layout===priorReadingLayout));
-        document.body.classList.toggle("chat-open",state.open);
-        status(state.rev?"本机记录已恢复":"本机复习");
-    }
-    const priorLayout = state.layout;
-    state.layout=currentLayout;
-    renderContent();renderActive();if(!reader)renderChat();attachEvents();
-    requestAnimationFrame(()=>{
-        if(migrate){
-            migrateReadingPosition(priorLayout);
-            state.scroll=el("reading").scrollTop;
-            save(true);
-        }else el("reading").scrollTop=state.scroll||0;
-        el("history").scrollTop=state.chatScroll||0;
-        requestAnimationFrame(()=>{restoring=false;});
-    });
+
+/* ================= RENDER VIEW 3: SKETCHING LAB ================= */
+function renderSketchView() {
+  const sketches = meta.sketches || [];
+  if (!sketches.length) {
+    el("tabSketch").hidden = true;
+    return;
+  }
+  el("sketchList").innerHTML = sketches.map(sk => `
+    <div class="sketch-card">
+      <div>
+        <span class="role-badge role-variant">${esc(sk.lecture)} · 总复习 PDF 第 ${sk.page} 页</span>
+        <h3>${fmt(sk.title)}</h3>
+        <div style="font-size:12.5px;color:var(--muted)">${esc(sk.en)}</div>
+        <div class="sketch-prompt"><strong>📝 典型考题问法：</strong>${fmt(sk.whenAsked)}</div>
+        <p style="margin:6px 0;font-size:13.8px"><strong>📏 坐标轴必标：</strong>${fmt(sk.axes)}</p>
+        <strong style="font-size:13.8px;color:var(--brand)">✅ 手绘满分踩分要素：</strong>
+        <ul class="sketch-steps">${sk.mustDraw.map(s => `<li>${fmt(s)}</li>`).join("")}</ul>
+        <div class="sketch-mistake"><strong>🚫 阅卷扣分死穴：</strong>${fmt(sk.fatalMistakes)}</div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button type="button" data-open-node="${esc(sk.node)}" data-target-page="${sk.page}">📖 跳回该知识点详解</button>
+          <button type="button" data-toggle-mask="${esc(sk.id)}">🙈 遮住/显示原图默画</button>
+        </div>
+      </div>
+      <div class="sketch-img-box ${allMasked ? "masked" : ""}" id="mask-${esc(sk.id)}">
+        <img src="${slideUrl(sk.page)}" alt="${esc(sk.title)}" loading="lazy">
+        <div class="mask-overlay">
+          <strong style="font-size:16px">🙈 原图已遮挡 · 请在草稿纸上手绘自测</strong>
+          <span style="font-size:13px;color:var(--soft)">画好坐标轴、曲线趋势和关键标注后再揭晓核对！</span>
+          <button type="button" class="primary" data-toggle-mask="${esc(sk.id)}">👀 揭晓原图核对</button>
+        </div>
+      </div>
+    </div>`).join("");
 }
-start();
+
+/* ================= RENDER VIEW 4: CHEAT SHEET ================= */
+function renderCheatSheet() {
+  const sections = meta.cheatsheet || [];
+  const personalNotes = [];
+  for (const n of course.nodes) {
+    const notes = getThread(n.id).notes || [];
+    for (const nt of notes) personalNotes.push({ title: n.title, page: n.refs[0], text: nt.text });
+  }
+
+  let html = sections.map(sec => `
+    <div class="cheat-box">
+      <h3>${esc(sec.title)}</h3>
+      <ul>${sec.items.map(it => `<li>${fmt(it)}</li>`).join("")}</ul>
+    </div>`).join("");
+
+  if (personalNotes.length) {
+    html += `<div class="cheat-box" style="border-color:var(--brand)">
+      <h3>⭐ 我的专属重点与错题备忘（共 ${personalNotes.length} 条）</h3>
+      <ul>${personalNotes.map(p => `<li><strong>[${esc(p.title)} · p.${p.page}]</strong> ${fmt(p.text)}</li>`).join("")}</ul>
+    </div>`;
+  }
+
+  if (!html) {
+    html = course.nodes.map(n => `
+      <div class="cheat-box">
+        <h3>${esc(n.title)} (p.${n.refs.join(",")})</h3>
+        <p style="margin:0">${fmt(n.point || n.zh)}</p>
+      </div>`).join("");
+  }
+  el("cheatSheetContent").innerHTML = html;
+}
+
+/* ================= MODE & NAVIGATION ACTIONS ================= */
+function setMode(mode) {
+  state.mode = mode;
+  document.querySelectorAll(".mode-tabs button").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+  document.querySelectorAll(".view-panel").forEach(v => v.classList.toggle("active", v.id === `view-${mode}`));
+  if (mode === "map") renderMindMapView();
+  if (mode === "sketch") renderSketchView();
+  if (mode === "cheatsheet") renderCheatSheet();
+  saveState();
+}
+
+function selectNode(id, { page = null, switchStudy = true, openAsk = false, quote = "" } = {}) {
+  if (!nodesById[id]) return;
+  const changed = state.node !== id;
+  state.node = id;
+  state.mapChapter = chapterOfNode(nodesById[id]);
+  state.slidePage = page || nodesById[id].refs[0];
+  if (changed || openAsk) state.quote = quote;
+  if (switchStudy && state.mode !== "study") setMode("study");
+  renderSidebar();
+  renderCenterStudy();
+  renderRightPane();
+  if (changed) el("centerStudy").scrollTop = 0;
+  if (openAsk && !isReader) {
+    switchRightTab("chat");
+    el("chatInput").focus();
+  }
+  saveState(true);
+}
+
+function switchRightTab(tab) {
+  el("rtabSlideBtn").classList.toggle("active", tab === "slide");
+  el("rtabChatBtn").classList.toggle("active", tab === "chat");
+  el("rightBodySlide").hidden = tab !== "slide";
+  el("rightBodyChat").hidden = tab !== "chat";
+}
+
+function renderAll() {
+  if (meta.title) {
+    document.title = meta.title;
+    el("appTitle").textContent = meta.title;
+    el("mapHeroTitle").textContent = meta.title;
+  }
+  if (meta.notice) {
+    el("examBadge").textContent = meta.notice;
+    el("examBadge").hidden = false;
+  }
+  if (!meta.sketches?.length) el("tabSketch").hidden = true;
+  renderSidebar();
+  renderCenterStudy();
+  renderRightPane();
+  if (state.mode === "map") renderMindMapView();
+  if (state.mode === "sketch") renderSketchView();
+  if (state.mode === "cheatsheet") renderCheatSheet();
+}
+
+/* ================= EVENT LISTENERS ================= */
+function bindEvents() {
+  document.querySelector(".mode-tabs").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-mode]");
+    if (btn) setMode(btn.dataset.mode);
+  });
+
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-select-node],[data-open-node],[data-map-ch],[data-jump-map],[data-goto-page],[data-mcq],[data-del-note],[data-toggle-mask],[data-save-msg-draft]");
+    if (!btn) return;
+    if (btn.dataset.selectNode) {
+      selectNode(btn.dataset.selectNode);
+    } else if (btn.dataset.openNode) {
+      selectNode(btn.dataset.openNode, { page: btn.dataset.targetPage ? Number(btn.dataset.targetPage) : null, switchStudy: true });
+    } else if (btn.dataset.mapCh) {
+      state.mapChapter = btn.dataset.mapCh;
+      renderMindMapView();
+      saveState();
+    } else if (btn.dataset.jumpMap) {
+      state.mapChapter = btn.dataset.jumpMap;
+      setMode("map");
+    } else if (btn.dataset.gotoPage) {
+      state.slidePage = Number(btn.dataset.gotoPage);
+      switchRightTab("slide");
+      renderRightPane();
+      saveState();
+    } else if (btn.dataset.mcq !== undefined) {
+      state.mcqPicked[state.node] = Number(btn.dataset.mcq);
+      renderCenterStudy();
+      saveState(true);
+    } else if (btn.dataset.delNote !== undefined) {
+      const t = getThread(state.node, true);
+      t.notes.splice(Number(btn.dataset.delNote), 1);
+      renderCenterStudy();
+      saveState(true);
+    } else if (btn.dataset.toggleMask) {
+      el("mask-" + btn.dataset.toggleMask)?.classList.toggle("masked");
+    } else if (btn.dataset.saveMsgDraft !== undefined) {
+      const t = getThread(state.node, true);
+      const msg = t.messages[Number(btn.dataset.saveMsgDraft)];
+      if (msg?.draft && !t.notes.some(x => x.text === msg.draft)) {
+        t.notes.push({ text: msg.draft, quote: "", time: new Date().toISOString() });
+        renderCenterStudy();
+        saveState(true);
+      }
+    }
+  });
+
+  document.addEventListener("click", e => {
+    if (e.target.id === "toggleMasterBtn") {
+      state.mastered[state.node] = !state.mastered[state.node];
+      renderSidebar();
+      renderCenterStudy();
+      saveState(true);
+    }
+  });
+
+  document.addEventListener("submit", e => {
+    if (e.target.id === "quickNoteForm") {
+      e.preventDefault();
+      const input = el("quickNoteInput");
+      const val = input.value.trim();
+      if (!val) return;
+      const t = getThread(state.node, true);
+      t.notes.push({ text: val, quote: "", time: new Date().toISOString() });
+      input.value = "";
+      renderCenterStudy();
+      saveState(true);
+    }
+  });
+
+  el("searchInput").addEventListener("input", renderSidebar);
+
+  el("rtabSlideBtn").onclick = () => switchRightTab("slide");
+  el("rtabChatBtn").onclick = () => switchRightTab("chat");
+
+  const stepSlide = delta => {
+    const pageNums = Object.keys(course.pages).map(Number).sort((a,b) => a - b);
+    const curIdx = pageNums.indexOf(Number(state.slidePage));
+    const next = pageNums[curIdx + delta];
+    if (next !== undefined) {
+      state.slidePage = next;
+      renderRightPane();
+      saveState();
+    }
+  };
+  el("prevSlideBtn").onclick = () => stepSlide(-1);
+  el("nextSlideBtn").onclick = () => stepSlide(1);
+
+  const openZoom = () => {
+    const p = Number(state.slidePage);
+    const [label] = course.pages[p] || [""];
+    el("zoomTitle").textContent = `总复习 PDF 第 ${p} 页 · ${label}`;
+    el("zoomImg").src = slideUrl(p);
+    el("zoomDialog").showModal();
+  };
+  el("zoomSlideBtn").onclick = openZoom;
+  el("inlineSlideImg").onclick = openZoom;
+
+  let hidePopTimer = null;
+  document.addEventListener("pointerover", e => {
+    const t = e.target.closest(".jargon-term");
+    if (t) { clearTimeout(hidePopTimer); showJargonPopover(t); }
+  });
+  document.addEventListener("pointerout", e => {
+    const t = e.target.closest(".jargon-term");
+    if (t) { hidePopTimer = setTimeout(() => { if (!el("jargonPopover").matches(":hover")) el("jargonPopover").hidden = true; }, 220); }
+  });
+  el("jargonPopover").addEventListener("pointerleave", () => { el("jargonPopover").hidden = true; });
+  document.addEventListener("click", e => {
+    const t = e.target.closest(".jargon-term");
+    if (t) { e.stopPropagation(); clearTimeout(hidePopTimer); showJargonPopover(t); return; }
+    if (!e.target.closest("#jargonPopover")) el("jargonPopover").hidden = true;
+  });
+  el("openGlossaryBtn").onclick = () => { renderGlossaryDialog(el("glossarySearch").value); el("glossaryDialog").showModal(); };
+  el("glossarySearch").addEventListener("input", () => renderGlossaryDialog(el("glossarySearch").value));
+
+  el("toggleAllMasksBtn").onclick = () => {
+    allMasked = !allMasked;
+    el("toggleAllMasksBtn").textContent = allMasked ? "👀 一键显示全部原图" : "🙈 一键全部遮住原图自测";
+    renderSketchView();
+  };
+
+  if (isReader) {
+    el("exportBtn").hidden = true;
+    return;
+  }
+
+  el("exportBtn").onclick = async () => {
+    await saveState(true);
+    location.href = "/export";
+  };
+
+  // Text selection -> Ask Tutor (both center study and right slide text!)
+  const onSelectText = () => {
+    const sel = window.getSelection(), txt = sel?.toString().trim();
+    if (!txt || !sel.rangeCount) { el("selectionBtn").hidden = true; return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    pendingSelection = txt.slice(0, 400);
+    const btn = el("selectionBtn");
+    btn.style.top = Math.min(window.innerHeight - 48, rect.bottom + 8) + "px";
+    btn.style.left = Math.max(12, Math.min(rect.left, window.innerWidth - 180)) + "px";
+    btn.hidden = false;
+  };
+  el("centerStudy").addEventListener("pointerup", onSelectText);
+  el("rightBodySlide").addEventListener("pointerup", onSelectText);
+  el("selectionBtn").addEventListener("pointerdown", e => e.preventDefault());
+  el("selectionBtn").onclick = () => {
+    if (pendingSelection) {
+      state.quote = pendingSelection;
+      switchRightTab("chat");
+      renderRightPane();
+      el("chatInput").focus();
+    }
+    window.getSelection()?.removeAllRanges();
+    el("selectionBtn").hidden = true;
+  };
+  el("clearQuoteBtn").onclick = () => { state.quote = ""; renderRightPane(); saveState(); };
+
+  el("chatForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (activeAsk) return;
+    const id = state.node, t = getThread(id, true), questionText = el("chatInput").value.trim();
+    if (!questionText) return;
+    const quote = state.quote, slidePage = state.slidePage;
+    const history = t.messages.slice(-8).map(m => ({ role: m.role, text: m.text }));
+    const previous = (t.notes || []).slice(-4).map(x => x.text);
+    t.messages.push({ role: "user", text: questionText, quote });
+    el("chatInput").value = "";
+    activeAsk = id;
+    renderRightPane();
+    saveState(true);
+    try {
+      const res = await fetch("/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, quote, slidePage, text: questionText, history, previous })
+      });
+      if (!res.ok) throw Error("助教暂时离线，请稍后重试");
+      const data = await res.json();
+      t.messages.push({ role: "assistant", text: data.reply, draft: data.draft || "", mode: data.mode });
+    } catch (err) {
+      t.messages.push({ role: "assistant", text: "实时问答连接失败，已保留你的问题。可先对照右侧本页破译。", draft: "" });
+    } finally {
+      activeAsk = null;
+      renderRightPane();
+      el("chatHistory").scrollTop = el("chatHistory").scrollHeight;
+      saveState(true);
+    }
+  });
+
+  window.addEventListener("pagehide", () => syncDisk(true));
+}
+
+async function init() {
+  if (isReader) {
+    state = { ...blankState(), ...(exportData || {}) };
+    el("saveStatus").textContent = "离线阅读版";
+  } else {
+    let local = null, disk = null;
+    try { local = JSON.parse(localStorage.getItem(storeKey)); } catch {}
+    if (serverEnabled) {
+      try { disk = await (await fetch("/api/state")).json(); } catch { serverEnabled = false; }
+    }
+    const chosen = (local?.rev || 0) > (disk?.rev || 0) ? local : (disk || local);
+    state = { ...blankState(), ...(chosen || {}) };
+    if (!nodesById[state.node]) {
+      state.node = initialNodeId;
+      state.slidePage = nodesById[initialNodeId].refs[0];
+    }
+    el("saveStatus").textContent = state.rev ? "记录已恢复" : "本机就绪";
+  }
+  bindEvents();
+  renderAll();
+  setMode(state.mode || "study");
+}
+init();
 </script>
 </body>
 </html>
