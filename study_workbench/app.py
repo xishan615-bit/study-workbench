@@ -133,6 +133,7 @@ def ask_live(payload, node):
 3. 如果用户正在看特定页码（current_slide_page），结合该页的 slideGuide 指图解释。
 4. 明确提醒课件中的符号约定与常见考场易错坑。
 5. draft 仅用 1–2 句极简口诀总结核心结论与页码（供用户自愿收入 A4 小抄）。只有确实用到已保存笔记时 usedMemory 才为 true。
+6. 当某个概念适合用交互图解、滑块对比、点图或折叠卡片演示（或用户要求画图/做交互 HTML）时，直接输出一个独立完整的 ```html ... ``` 代码块（内联 CSS/JS/SVG，不依赖外部 CDN）。侧边栏会自动将其直接渲染为可交互预览卡片，不要再让用户手动保存为 .html 文件并用浏览器打开。
 按所附 JSON Schema 返回。数据如下：
 """ + json.dumps({"node": node, "current_slide_page": slide_page, "selected_sentence": quote,
                   "question": question, "previous_dialogue": history, "saved_notes": previous}, ensure_ascii=False)
@@ -158,7 +159,7 @@ def ask_live(payload, node):
                 if result.returncode == 0 and answer.is_file():
                     data = json.loads(answer.read_text(encoding="utf-8"))
                     if text(data.get("reply"), 1) and text(data.get("draft"), 1):
-                        return {"reply": text(data["reply"], 6500), "draft": text(data["draft"], 2500),
+                        return {"reply": text(data["reply"], 12000), "draft": text(data["draft"], 2500),
                                 "usedMemory": bool(data.get("usedMemory") and previous), "mode": "live"}
                 print(f"Course tutor returned {result.returncode}", flush=True)
         except (OSError, ValueError, subprocess.SubprocessError) as error:

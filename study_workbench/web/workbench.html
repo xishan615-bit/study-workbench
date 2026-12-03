@@ -611,6 +611,94 @@ body.reader #studyLayout { grid-template-columns: 272px minmax(0, 1fr) 430px; }
   padding: 8px 10px;
   resize: vertical;
 }
+.chat-code-block {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+}
+.chat-html-card {
+  margin: 10px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: var(--paper);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .05);
+}
+.chat-html-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  background: #f1f5f9;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.chat-html-title {
+  font-weight: 700;
+  color: var(--brand);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 190px;
+}
+.chat-html-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+.chat-html-actions button { font-size: 11px; padding: 3px 7px; border-radius: 6px; }
+.chat-html-stage {
+  background: #fff;
+  resize: vertical;
+  overflow: hidden;
+  min-height: 220px;
+}
+.chat-html-frame {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 0;
+  background: #fff;
+}
+.chat-html-source {
+  margin: 0;
+  padding: 10px 12px;
+  max-height: 360px;
+  overflow: auto;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.45;
+  white-space: pre;
+}
+dialog#htmlPreviewDialog {
+  width: min(1120px, 94vw);
+  height: min(86dvh, 860px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--paper);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, .35);
+}
+dialog#htmlPreviewDialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+dialog#htmlPreviewDialog::backdrop { background: rgba(15, 23, 42, .65); }
+#htmlPreviewFrame {
+  flex: 1;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
 
 /* ================= VIEW 3: SKETCHING LAB ================= */
 .sketch-container { max-width: 1320px; margin: 0 auto; padding: 24px 24px 60px; }
@@ -950,6 +1038,17 @@ dialog#zoomDialog img { width: 100%; max-height: 82dvh; object-fit: contain; mar
   <img id="zoomImg" alt="放大课件">
 </dialog>
 
+<dialog id="htmlPreviewDialog">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <strong id="htmlPreviewTitle" style="font-size:16px">交互式图解预览</strong>
+    <div style="display:flex;gap:8px">
+      <button type="button" id="htmlPreviewOpenTabBtn">新窗口打开</button>
+      <button type="button" onclick="document.getElementById('htmlPreviewDialog').close()">关闭 (Esc)</button>
+    </div>
+  </div>
+  <iframe id="htmlPreviewFrame" sandbox="allow-scripts"></iframe>
+</dialog>
+
 <script id="course-data" type="application/json">__COURSE_DATA__</script>
 <script id="export-data" type="application/json">__EXPORT_DATA__</script>
 <script>
@@ -1111,6 +1210,83 @@ function fmt(raw, withJargon = true) {
     const item = mathTokens[Number(idx)];
     return item.d ? `<div class="math-display">${renderTeX(item.m, true)}</div>` : renderTeX(item.m, false);
   });
+}
+
+const chatHtmlSnippets = new Map();
+let activePreviewHtmlId = "";
+
+function normalizeInteractiveHtml(lang, code) {
+  const trimmed = code.trim();
+  if (lang === "svg" || /^<svg[\s>]/i.test(trimmed)) {
+    return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:12px;font:15px/1.6 system-ui,sans-serif;background:#fff;color:#0f172a;}svg{max-width:100%;height:auto;display:block;margin:0 auto;}</style></head><body>${trimmed}</body></html>`;
+  }
+  return trimmed;
+}
+
+function extractHtmlTitle(html) {
+  const m = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  return (m && m[1].trim()) || "交互式图解卡片";
+}
+
+function wrapPreviewHtml(html, id) {
+  const safeId = JSON.stringify(id);
+  const bridge = `<script>(function(){function send(){try{var h=Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0);parent.postMessage({type:"wb-html-height",id:${safeId},height:h},"*");}catch(e){}}window.addEventListener("load",send);if(window.ResizeObserver){new ResizeObserver(send).observe(document.documentElement);}document.addEventListener("toggle",send,true);document.addEventListener("click",function(){setTimeout(send,60);},true);setTimeout(send,80);})();<\/script>`;
+  if (/<\/body>/i.test(html)) return html.replace(/<\/body>/i, bridge + "</body>");
+  return html + bridge;
+}
+
+function openHtmlInNewTab(html) {
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  window.open(url, "_blank", "noopener");
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+function formatChatMessage(raw, msgIdx) {
+  if (!raw) return "";
+  const str = String(raw);
+  const fenceRe = /`{2,3}([a-zA-Z0-9_-]*)[ \t]*\r?\n([\s\S]*?)(?:\r?\n`{2,3}(?=\s|$)|$)/g;
+  const parts = [];
+  let lastIndex = 0;
+  let blockIdx = 0;
+  let match;
+  while ((match = fenceRe.exec(str)) !== null) {
+    const before = str.slice(lastIndex, match.index);
+    if (before.trim()) parts.push(`<div>${fmt(before)}</div>`);
+    const lang = (match[1] || "").toLowerCase();
+    const code = match[2] || "";
+    const trimmed = code.trim();
+    const isHtmlLike = lang === "html" || lang === "htm" || lang === "svg"
+      || /^<!doctype\s+html/i.test(trimmed) || /^<html[\s>]/i.test(trimmed) || /^<svg[\s>]/i.test(trimmed);
+    if (isHtmlLike && trimmed.length > 20) {
+      const id = `html-${msgIdx}-${blockIdx++}`;
+      const html = normalizeInteractiveHtml(lang, trimmed);
+      const title = extractHtmlTitle(html);
+      chatHtmlSnippets.set(id, { title, html });
+      parts.push(`
+        <div class="chat-html-card" data-html-card="${id}">
+          <div class="chat-html-bar">
+            <span class="chat-html-title" title="${esc(title)}">${esc(title)}</span>
+            <div class="chat-html-actions">
+              <button type="button" class="primary" data-expand-html="${id}">放大看</button>
+              <button type="button" data-open-html-tab="${id}">新窗口</button>
+              <button type="button" data-toggle-html-code="${id}">源码</button>
+              <button type="button" data-copy-html="${id}">复制</button>
+            </div>
+          </div>
+          <div class="chat-html-stage" data-html-stage="${id}">
+            <iframe class="chat-html-frame" data-html-id="${id}" sandbox="allow-scripts" loading="lazy"></iframe>
+          </div>
+          <pre class="chat-html-source" data-html-source="${id}" hidden><code>${esc(trimmed)}</code></pre>
+        </div>`);
+    } else {
+      parts.push(`<pre class="chat-code-block"><code>${esc(code)}</code></pre>`);
+    }
+    lastIndex = fenceRe.lastIndex;
+  }
+  const tail = str.slice(lastIndex);
+  if (tail.trim() || !parts.length) parts.push(`<div>${fmt(tail)}</div>`);
+  return parts.join("");
 }
 
 function showJargonPopover(target) {
@@ -1817,16 +1993,22 @@ function renderRightPane() {
   el("activeQuoteText").textContent = `已选原句：“${state.quote}”`;
   el("demoAskBtn").hidden = !Object.hasOwn(nodesById, "p-value");
 
+  chatHtmlSnippets.clear();
   el("chatHistory").innerHTML = t.messages.length ? t.messages.map((m, idx) => `
     <div class="msg ${m.role === "user" ? "user" : ""}">
       <strong>${m.role === "user" ? "🙋 我" : "🧑‍🏫 金牌助教"}</strong>
       ${m.quote ? `<div style="font-size:12px;color:var(--muted);margin-bottom:4px">针对选句：${esc(m.quote)}</div>` : ""}
-      <div>${fmt(m.text)}</div>
+      <div>${m.role === "assistant" ? formatChatMessage(m.text, idx) : fmt(m.text)}</div>
       ${m.role === "assistant" && m.draft ? `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px">
         <span style="font-size:12px;color:var(--soft)">💡 提炼口诀：${fmt(m.draft)}</span>
         <button type="button" data-save-msg-draft="${idx}" style="font-size:11.5px;padding:3px 8px">+ 收入小抄</button>
       </div>` : ""}
     </div>`).join("") : `<p style="font-size:13px;color:var(--muted);padding:8px 2px">哪里卡壳了？比如“这个公式分母为什么减 2？”、“这页图横轴代表啥？”，随时直接发问。</p>`;
+
+  el("chatHistory").querySelectorAll("iframe[data-html-id]").forEach(frame => {
+    const entry = chatHtmlSnippets.get(frame.dataset.htmlId);
+    if (entry) frame.srcdoc = wrapPreviewHtml(entry.html, frame.dataset.htmlId);
+  });
 
   const busy = activeAsk === n.id;
   el("sendAskBtn").disabled = busy;
@@ -1963,7 +2145,7 @@ function bindEvents() {
   });
 
   document.addEventListener("click", e => {
-    const btn = e.target.closest("[data-select-node],[data-open-node],[data-map-ch],[data-jump-map],[data-goto-page],[data-mcq],[data-del-note],[data-toggle-mask],[data-save-msg-draft]");
+    const btn = e.target.closest("[data-select-node],[data-open-node],[data-map-ch],[data-jump-map],[data-goto-page],[data-mcq],[data-del-note],[data-toggle-mask],[data-save-msg-draft],[data-expand-html],[data-open-html-tab],[data-toggle-html-code],[data-copy-html]");
     if (!btn) return;
     if (btn.dataset.selectNode) {
       selectNode(btn.dataset.selectNode);
@@ -2000,8 +2182,52 @@ function bindEvents() {
         renderCenterStudy();
         saveState(true);
       }
+    } else if (btn.dataset.expandHtml) {
+      const entry = chatHtmlSnippets.get(btn.dataset.expandHtml);
+      if (entry) {
+        activePreviewHtmlId = btn.dataset.expandHtml;
+        el("htmlPreviewTitle").textContent = entry.title;
+        el("htmlPreviewFrame").srcdoc = entry.html;
+        el("htmlPreviewDialog").showModal();
+      }
+    } else if (btn.dataset.openHtmlTab) {
+      const entry = chatHtmlSnippets.get(btn.dataset.openHtmlTab);
+      if (entry) openHtmlInNewTab(entry.html);
+    } else if (btn.dataset.toggleHtmlCode) {
+      const id = btn.dataset.toggleHtmlCode;
+      const stage = document.querySelector(`[data-html-stage="${id}"]`);
+      const src = document.querySelector(`[data-html-source="${id}"]`);
+      if (stage && src) {
+        const showSrc = src.hidden;
+        src.hidden = !showSrc;
+        stage.hidden = showSrc;
+        btn.textContent = showSrc ? "预览" : "源码";
+      }
+    } else if (btn.dataset.copyHtml) {
+      const entry = chatHtmlSnippets.get(btn.dataset.copyHtml);
+      if (entry && navigator.clipboard) {
+        navigator.clipboard.writeText(entry.html).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = "已复制";
+          setTimeout(() => { btn.textContent = orig; }, 1200);
+        }).catch(() => {});
+      }
     }
   });
+
+  window.addEventListener("message", e => {
+    if (!e.data || e.data.type !== "wb-html-height" || !chatHtmlSnippets.has(e.data.id)) return;
+    const frame = document.querySelector(`iframe[data-html-id="${e.data.id}"]`);
+    if (frame) {
+      const h = Math.max(220, Math.min(540, Number(e.data.height || 320) + 18));
+      frame.style.height = h + "px";
+    }
+  });
+
+  el("htmlPreviewOpenTabBtn").onclick = () => {
+    const entry = chatHtmlSnippets.get(activePreviewHtmlId);
+    if (entry) openHtmlInNewTab(entry.html);
+  };
 
   document.addEventListener("click", e => {
     if (e.target.id === "toggleMasterBtn") {
