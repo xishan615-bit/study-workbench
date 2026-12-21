@@ -1,13 +1,29 @@
 import json
 from pathlib import Path
 import re
-import tempfile
+import shutil
+import uuid
 import threading
 import unittest
 from contextlib import contextmanager
 from http.client import HTTPConnection
 
 from study_workbench.app import STATE_NAME, WorkbenchServer
+
+
+BASE = Path(__file__).resolve().parent.parent / "_work" / "test-runs"
+
+
+@contextmanager
+def workspace_dir():
+    """Sandbox-friendly stand-in for TemporaryDirectory (new dirs under the repo)."""
+    BASE.mkdir(parents=True, exist_ok=True)
+    path = BASE / uuid.uuid4().hex[:10]
+    path.mkdir()
+    try:
+        yield path
+    finally:
+        shutil.rmtree(path, ignore_errors=True)
 
 
 @contextmanager
@@ -38,8 +54,7 @@ def request(port, method, path, payload=None):
 
 class WorkbenchTests(unittest.TestCase):
     def test_reopens_last_position_draft_and_conversation_from_disk(self):
-        with tempfile.TemporaryDirectory() as directory:
-            workspace = Path(directory)
+        with workspace_dir() as workspace:
             current = {
                 "node": "p-value",
                 "scroll": 742,
@@ -63,8 +78,7 @@ class WorkbenchTests(unittest.TestCase):
             self.assertEqual(json.loads(state), current)
 
     def test_exports_confirmed_notes_without_dialogue_or_drafts(self):
-        with tempfile.TemporaryDirectory() as directory:
-            workspace = Path(directory)
+        with workspace_dir() as workspace:
             state = {
                 "rev": 1, "node": "p-value",
                 "threads": {
@@ -109,8 +123,7 @@ class WorkbenchTests(unittest.TestCase):
                 }],
             },
         }
-        with tempfile.TemporaryDirectory() as directory:
-            workspace = Path(directory)
+        with workspace_dir() as workspace:
             (workspace / "course.local.json").write_text(json.dumps(catalog), encoding="utf-8")
             with running_workbench(workspace) as port:
                 for route in ("/", "/export"):
@@ -127,8 +140,7 @@ class WorkbenchTests(unittest.TestCase):
             observed.append(context)
             return {"reply": "包括观察值。", "draft": "至少一样极端：包含等号。", "usedMemory": True, "mode": "live"}
 
-        with tempfile.TemporaryDirectory() as directory:
-            with running_workbench(Path(directory), tutor) as port:
+        with workspace_dir() as workspace, running_workbench(workspace, tutor) as port:
                 status, reply = request(port, "POST", "/api/ask", {
                     "id": "p-value",
                     "quote": "at least as extreme",

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+  :root{
+    --ink:#0f172a; --soft:#64748b; --line:#e2e8f0; --bg:#f6f8fb; --card:#fff;
+    --brand:#2563eb; --brand2:#0ea5e9; --amber:#f59e0b; --rose:#e11d48; --green:#059669;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.75 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  a{color:var(--brand);text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px 80px}
+  /* hero */
+  .hero{background:linear-gradient(135deg,#1e3a8a,#2563eb 45%,#0ea5e9);color:#fff;padding:46px 22px 40px}
+  .hero-in{max-width:1180px;margin:0 auto}
+  .kicker{font-size:12.5px;letter-spacing:.18em;opacity:.85;font-weight:700}
+  .hero h1{margin:10px 0 8px;font-size:34px;line-height:1.25}
+  .hero p{margin:0;font-size:15.5px;opacity:.92;max-width:760px}
+  .hero .meta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:4px 10px;border-radius:999px}
+  /* layout */
+  .grid{display:grid;grid-template-columns:210px 1fr;gap:34px;margin-top:34px;align-items:start}
+  nav.toc{position:sticky;top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;font-size:13.2px}
+  nav.toc strong{display:block;font-size:12px;letter-spacing:.08em;color:var(--soft);margin:0 6px 8px}
+  nav.toc a{display:block;padding:5px 8px;border-radius:8px;color:#334155}
+  nav.toc a:hover{background:#eff6ff;color:var(--brand)}
+  nav.toc a.sub{padding-left:20px;font-size:12.4px;color:var(--soft)}
+  /* sections */
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:22px}
+  h2{font-size:23px;margin:0 0 6px;line-height:1.3}
+  h2 .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;
+          background:var(--brand);color:#fff;font-size:16px;margin-right:11px;vertical-align:2px}
+  h3{font-size:17px;margin:24px 0 8px}
+  p{margin:9px 0}
+  ul,ol{padding-left:22px;margin:8px 0}
+  li{margin:6px 0}
+  .lead{font-size:16.5px;color:#1e293b}
+  .soft{color:var(--soft)}
+  .pg{font-size:11.5px;color:var(--brand);background:#eff6ff;border:1px solid #dbeafe;border-radius:6px;padding:1px 6px;white-space:nowrap}
+  /* callouts */
+  .note{border-left:4px solid var(--brand2);background:#f0f9ff;padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:14.6px}
+  .warn{border-left:4px solid var(--rose);background:#fff1f2;padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:14.6px}
+  .key{border-left:4px solid var(--amber);background:#fffbeb;padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:14.6px;font-weight:600}
+  .one{display:inline-block;background:#0f172a;color:#fff;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:700;margin-right:6px}
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px;margin:14px 0}
+  .card{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fbfdff}
+  .card .ic{font-size:21px}
+  .card b{display:block;margin:5px 0 3px;font-size:14.5px}
+  .card small{color:var(--soft);font-size:12.6px;line-height:1.55;display:block}
+  .phase{display:flex;gap:10px;align-items:center;font-size:12px;font-weight:800;color:var(--soft);margin:18px 0 6px;letter-spacing:.05em}
+  .phase:after{content:"";flex:1;height:1px;background:var(--line)}
+  /* tables */
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  th{font-size:12.5px;color:var(--soft);background:#f8fafc}
+  tr:last-child td{border-bottom:0}
+  code,kbd{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;padding:1px 6px;font-size:13px;font-family:Consolas,Menlo,monospace}
+  /* svg figures */
+  figure{margin:16px 0;background:#fbfdff;border:1px solid var(--line);border-radius:12px;padding:12px}
+  figure svg{width:100%;height:auto;display:block}
+  figcaption{font-size:12.5px;color:var(--soft);margin-top:8px;text-align:center}
+  /* quiz */
+  details{border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:8px 0;background:#fbfdff}
+  summary{cursor:pointer;font-weight:700;font-size:14.5px}
+  details[open]{background:#fff}
+  /* checklist */
+  .checklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;margin:12px 0}
+  .checklist label{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13.8px;background:#fbfdff;cursor:pointer}
+  .checklist input{margin-top:4px}
+  #progress{font-weight:800;color:var(--brand)}
+  /* print */
+  @media print{
+    body{background:#fff}
+    .hero{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 10px}
+    .hero .meta span{background:#eee;color:#000}
+    nav.toc{display:none}
+    .grid{display:block}
+    section{border:0;padding:0 0 14px;break-inside:avoid}
+    details{break-inside:avoid}
+  }
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    nav.toc{position:static;display:none}
+  }
+.ra{font-family:"Cambria Math","Latin Modern Math",Cambria,Georgia,"Times New Roman",serif;font-size:1.03em;white-space:nowrap;letter-spacing:.2px}
+.ra sub{font-size:.64em;vertical-align:-.26em;line-height:0}
+sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}
+sub{bottom:-.22em}
+sup{top:-.4em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker">{{KICKER}}</div>
+    <h1>{{H1}}</h1>
+    <p>{{LEAD}}</p>
+    <div class="meta">{{META}}</div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="grid">
+
+<nav class="toc">
+  <strong>目录</strong>
+{{TOC}}
+</nav>
+
+<main>
+{{SECTIONS}}
+
+{{FOOTER}}
+
+</main>
+</div>
+</div>
+
+<script>
+(function(){
+  var boxes = document.querySelectorAll('#checklist input');
+  var out = document.getElementById('progress');
+  function update(){
+    var n = 0;
+    boxes.forEach(function(b){ if(b.checked) n++; });
+    out.textContent = n + ' / ' + boxes.length;
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', update); });
+  update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "source": {"pdf": "lecture01.pdf", "pages": 3},
+  "kicker": "EXAMPLE · Lecture 1",
+  "title": "Example Deck",
+  "h1": "One PDF, one standalone page",
+  "lead": "This is a minimal deck data file. Replace every section with your own content and the builder will render a self-contained HTML page.",
+  "meta": ["3 pages", "2 sections", "no external links"],
+  "sections": [
+    {
+      "id": "map",
+      "toc": "0 · map",
+      "html": "<section id=\"map\"><h2><span class=\"num\">0</span>What this lecture is about</h2><p class=\"lead\">List 8 to 12 knowledge points: name, one line on what problem it solves, and the page number. Only items that can be asked as an exam question.</p><table><thead><tr><th>Point</th><th>Problem it solves</th><th>Page</th></tr></thead><tbody><tr><td>Example point</td><td>Replaces a vague summary with a concrete claim</td><td>p.1</td></tr></tbody></table><div class=\"key\">Slogan: one sentence you can recall under exam pressure.</div></section>"
+    },
+    {
+      "id": "exam",
+      "toc": "1 · exam",
+      "html": "<section id=\"exam\"><h2><span class=\"num\">1</span>Exam points</h2><p class=\"lead\">List 8 to 12 rows: point, typical wording, what earns marks, page.</p><table><thead><tr><th>Point</th><th>Typical question</th><th>Marking points</th><th>Page</th></tr></thead><tbody><tr><td>Example point</td><td>How is X defined?</td><td>State the condition and one counter-example</td><td>p.2</td></tr></tbody></table><details><summary>Self test</summary><p>Write down the definition from memory, then check the page.</p></details></section>"
+    }
+  ],
+  "footer": ""
+}

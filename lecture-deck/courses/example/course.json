@@ -1,0 +1,16 @@
+{
+  "name": "example",
+  "title": "Example Course · 本章精讲",
+  "subtitle": "one PDF in, one standalone HTML out",
+  "source_dir": "C:\\path\\to\\your\\pdfs",
+  "decks": [
+    {
+      "chapter": 1,
+      "label": "Lecture 1",
+      "topic": "Example",
+      "pdf": "lecture01.pdf",
+      "data": "decks/lec01.json",
+      "out": "Lecture-1-Example.html"
+    }
+  ]
+}

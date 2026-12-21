@@ -1,4 +1,7 @@
 /page-build/
+/*.html
+/lecture-deck/_text/
+/lecture-deck/courses/*/*.html
 /概率与统计-复习.html
 /课程总复习.html
 /*-总复习.html

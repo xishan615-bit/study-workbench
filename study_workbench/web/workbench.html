@@ -810,6 +810,8 @@ dialog#htmlPreviewDialog::backdrop { background: rgba(15, 23, 42, .65); }
   transition: background .12s ease;
 }
 .jargon-term:hover, .jargon-term.active { background: var(--teal-pale); color: var(--brand-dark); }
+.mcq-box .jargon-term { background: #e0f2fe; color: #0369a1; border-bottom: 1.5px dashed #0284c7; padding: 0 3px; border-radius: 3px; font-weight: 600; }
+.mcq-box .jargon-term:hover { background: #bae6fd; color: #0c4a6e; }
 #jargonPopover {
   position: fixed;
   z-index: 50;
@@ -871,6 +873,35 @@ dialog#zoomDialog img { width: 100%; max-height: 82dvh; object-fit: contain; mar
   .cheat-box { font-size: 10px; line-height: 1.38; padding: 6px 8px; margin-bottom: 7px; border-color: #94a3b8; }
   .cheat-box h3 { font-size: 11px; margin-bottom: 3px; }
 }
+.guide-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.guide-card h3{margin:0 0 10px;font-size:15px;color:var(--brand-dark)}
+.guide-hero{background:linear-gradient(135deg,#eef2ff,#f8fafc);border:1px solid #dbeafe;border-radius:14px;padding:20px 22px;margin-bottom:16px}
+.guide-hero h1{margin:8px 0;font-size:25px;line-height:1.35}
+.guide-hero p{margin:0;font-size:15px;line-height:1.75;color:#1e293b}
+.guide-q{font-weight:700;color:var(--brand-dark);margin:12px 0 2px;font-size:14px}
+.guide-a{margin:0 0 6px;font-size:14px;line-height:1.75;color:#334155}
+.guide-pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.85;overflow-x:auto;white-space:pre-wrap;margin:0}
+.guide-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.guide-table th,.guide-table td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.guide-table th{font-size:12px;color:var(--soft);font-weight:600}
+.lesson-h{font-size:15.5px;margin:18px 0 6px;color:var(--brand);border-left:3px solid var(--brand);padding-left:9px}
+.lesson-num{display:inline-block;background:var(--brand);color:#fff;border-radius:6px;padding:0 7px;margin-right:7px;font-size:12.5px}
+.kmap{display:flex;flex-direction:column;gap:12px}
+.kmap-group{display:flex;gap:12px;align-items:flex-start}
+.kmap-label{flex:0 0 88px;font-size:11.5px;font-weight:800;color:var(--soft);padding-top:12px}
+.kmap-cards{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.kcard{display:flex;gap:9px;background:var(--subtle-bg,#f8fafc);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.kicon{font-size:19px;line-height:1.25}
+.kname{font-size:13.5px;font-weight:700;color:var(--ink)}
+.kone{font-size:12.3px;color:var(--soft);line-height:1.5;margin:2px 0 3px}
+.kpage{font-size:11px;color:var(--brand);font-weight:700}
+.timeline{position:relative;margin:8px 0 0;padding-left:36px}
+.timeline:before{content:"";position:absolute;left:13px;top:6px;bottom:8px;width:2px;background:linear-gradient(#c7d2fe,#e2e8f0)}
+.titem{position:relative;margin:0 0 16px}
+.tnum{position:absolute;left:-36px;top:0;width:27px;height:27px;border-radius:50%;background:#fff;border:2px solid var(--brand);display:flex;align-items:center;justify-content:center;font-size:13px}
+.tbody h4{margin:0 0 5px;font-size:15px;color:var(--ink)}
+.tcode{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.65;margin:6px 0;overflow-x:auto;white-space:pre-wrap}
+.tkey{font-size:12.8px;color:var(--brand-dark);background:var(--teal-pale,#eff6ff);border-left:3px solid var(--brand);padding:5px 9px;border-radius:0 6px 6px 0;margin-top:6px}
 </style>
 </head>
 <body>
@@ -881,6 +912,8 @@ dialog#zoomDialog img { width: 100%; max-height: 82dvh; object-fit: contain; mar
     <span class="exam-pill" id="examBadge" hidden></span>
   </div>
   <div class="mode-tabs" role="tablist">
+    <button type="button" data-mode="lecture" id="tabLecture">📚 本章精讲</button>
+    <button type="button" data-mode="guide" id="tabGuide">🧭 先看导读</button>
     <button type="button" data-mode="map">🗺️ 思维导图总览</button>
     <button type="button" data-mode="study" class="active">📖 深度拆解 + 同屏PPT</button>
     <button type="button" data-mode="sketch" id="tabSketch">✏️ 必考画图特训</button>
@@ -888,10 +921,26 @@ dialog#zoomDialog img { width: 100%; max-height: 82dvh; object-fit: contain; mar
   </div>
   <div class="top-actions">
     <span class="status-text" id="saveStatus">本机就绪</span>
-    <button type="button" id="openGlossaryBtn" style="background:var(--teal-pale);border-color:var(--teal);color:var(--brand-dark)">📖 黑话翻译官</button>
+    <button type="button" id="openGlossaryBtn" style="background:var(--teal-pale);border-color:var(--teal);color:var(--brand-dark)">黑话翻译官</button>
     <button type="button" id="exportBtn">导出离线版</button>
   </div>
 </header>
+
+<!-- VIEW L: CHAPTER LECTURE (identify -> teach -> exam) -->
+<section class="view-panel" id="view-lecture">
+  <div style="max-width:1100px;margin:0 auto;padding:22px 26px 70px">
+    <div id="lectureNav" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"></div>
+    <div id="lectureContent"></div>
+  </div>
+</section>
+
+<!-- VIEW 0: GUIDED READING (why first, then how) -->
+<section class="view-panel" id="view-guide">
+  <div style="max-width:1100px;margin:0 auto;padding:22px 26px 70px">
+    <div id="guideNav" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"></div>
+    <div id="guideContent"></div>
+  </div>
+</section>
 
 <!-- VIEW 1: INTERACTIVE MIND MAP -->
 <section class="view-panel" id="view-map">
@@ -1026,7 +1075,7 @@ dialog#zoomDialog img { width: 100%; max-height: 82dvh; object-fit: contain; mar
     </div>
     <button type="button" onclick="document.getElementById('glossaryDialog').close()">关闭</button>
   </div>
-  <input id="glossarySearch" class="search-box" style="margin:12px 0 0" type="search" placeholder="🔍 搜让你懵圈的黑话（如：协方差、正交、自由度、残差、松弛变量、闭式解、核技巧...）">
+  <input id="glossarySearch" class="search-box" style="margin:12px 0 0" type="search" placeholder="🔍 搜让你懵圈的黑话（如：函数依赖、属性闭包、BCNF、无损分解、聚簇索引、优先级图、可串行化...）">
   <div class="glossary-grid" id="glossaryGrid"></div>
 </dialog>
 
@@ -1126,8 +1175,8 @@ function renderTeX(tex, displayMode) {
   return displayMode ? `<div class="math-display">${fallbackMath(tex)}</div>` : fallbackMath(tex);
 }
 
-/* Plain-Chinese Jargon-Buster Glossary (high-frequency stats & ML terms) */
-const GLOSSARY = [
+/* Legacy stats glossary kept only for reference (unused in this database course) */
+const GLOSSARY_LEGACY = [
   { keys: ["残差平方和", "RSS", "SSE"], name: "残差平方和 (RSS / SSE)", en: "Residual Sum of Squares", plain: "把每个样本“猜错的误差”平方后全部加起来。越小说明模型在训练集上贴得越紧。", life: "生活类比：全班每人估重猜错的斤数平方后加总，算总扣分。" },
   { keys: ["残差", "Residual"], name: "残差 (Residual)", en: "e_i = y_i - ŷ_i", plain: "真实值减去模型预测值，也就是“这一条数据模型到底猜偏了多少”。", life: "生活类比：实际房价 500 万，模型猜 480 万，残差就是 +20 万。" },
   { keys: ["协方差矩阵", "协方差"], name: "协方差 / 协方差矩阵 (Σ)", en: "Covariance Matrix", plain: "描述一群多维数据点“胖瘦和倾斜方向”的体检表：两个变量是一起涨（正）、一涨一跌（负）还是各走各的（0）。", life: "生活类比：身高和体重一起涨（正协方差），散点团斜着拉成橄榄球。" },
@@ -1177,16 +1226,35 @@ const GLOSSARY = [
   { keys: ["泛化"], name: "泛化能力 (Generalization)", en: "Performance on unseen test data", plain: "模型面对训练时从未见过的新数据时的真实实战表现（对应测试误差）。", life: "生活类比：刷完题库后，上真实考场做全新陌生题的得分能力。" }
 ];
 
+/* Database course glossary comes from meta.glossary below */
+const GLOSSARY = [];
+if (Array.isArray(meta.glossary) && meta.glossary.length) {
+  const customGlossary = meta.glossary.map(entry => {
+    if (Array.isArray(entry)) {
+      const [enTerm, zhName, plain, life] = entry;
+      const keys = [enTerm, zhName].filter(Boolean);
+      return { keys, name: zhName ? `${zhName} (${enTerm})` : enTerm, en: enTerm, plain: plain || "", life: life || "" };
+    }
+    return entry;
+  }).filter(item => item && Array.isArray(item.keys) && item.keys.length);
+  GLOSSARY.unshift(...customGlossary);
+}
+
 const JARGON_MAP = {};
 const JARGON_KEYS = [];
 for (const item of GLOSSARY) {
   for (const k of item.keys) {
+    const lk = k.toLowerCase();
+    if (!JARGON_MAP[lk]) JARGON_MAP[lk] = item;
     JARGON_MAP[k] = item;
     JARGON_KEYS.push(k);
   }
 }
-JARGON_KEYS.sort((a, b) => b.length - a.length);
-const JARGON_RE = new RegExp("(" + JARGON_KEYS.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
+const UNIQUE_JARGON_KEYS = Array.from(new Set(JARGON_KEYS)).sort((a, b) => b.length - a.length);
+const JARGON_RE = new RegExp("(" + UNIQUE_JARGON_KEYS.map(k => {
+  const escK = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return /^[A-Za-z0-9]/.test(k) && /[A-Za-z0-9]$/.test(k) ? `\\b${escK}\\b` : escK;
+}).join("|") + ")", "gi");
 
 function annotateJargon(html) {
   return html.split(/(<[^>]+>|\u0000M\d+\u0000)/g).map(part => {
@@ -1195,12 +1263,65 @@ function annotateJargon(html) {
   }).join("");
 }
 
+function splitMathSegments(str) {
+  const out = [];
+  let buf = "", i = 0, n = str.length;
+  const flush = () => { if (buf) { out.push({ type: "text", val: buf }); buf = ""; } };
+  while (i < n) {
+    if (str[i] === "\\" && str[i + 1] === "$") {
+      buf += "$";
+      i += 2;
+      continue;
+    }
+    if (str[i] === "$" && str[i + 1] === "$") {
+      let j = i + 2;
+      while (j < n - 1 && !(str[j] === "$" && str[j + 1] === "$" && str[j - 1] !== "\\")) j++;
+      if (j < n - 1) {
+        flush();
+        out.push({ type: "display", val: str.slice(i + 2, j).trim() });
+        i = j + 2;
+        continue;
+      }
+    }
+    if (str[i] === "$") {
+      const rest = str.slice(i);
+      const curMatch = rest.match(/^\$\d+(?:,\d{3})*(?:\.\d+)?[MkKBb]?(?=$|[^A-Za-z0-9.,=+\-*/^_\\{}%])/);
+      if (curMatch) {
+        const after = rest.slice(curMatch[0].length);
+        const looksLikeMathStart = /^\s*(?:\\|[=<>+\-*/^_]|\d)/.test(after);
+        if (!looksLikeMathStart) {
+          buf += curMatch[0];
+          i += curMatch[0].length;
+          continue;
+        }
+      }
+      let j = i + 1;
+      while (j < n && str[j] !== "\n") {
+        if (str[j] === "\\" && str[j + 1] === "$") { j += 2; continue; }
+        if (str[j] === "$") break;
+        j++;
+      }
+      if (j < n && str[j] === "$" && j > i + 1) {
+        flush();
+        out.push({ type: "inline", val: str.slice(i + 1, j).trim() });
+        i = j + 1;
+        continue;
+      }
+    }
+    buf += str[i++];
+  }
+  flush();
+  return out;
+}
+
 function fmt(raw, withJargon = true) {
   if (!raw) return "";
   const mathTokens = [];
-  let text = String(raw)
-    .replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => { mathTokens.push({ m: m.trim(), d: true }); return `\u0000M${mathTokens.length - 1}\u0000`; })
-    .replace(/\$([^\n$]+?)\$/g, (_, m) => { mathTokens.push({ m: m.trim(), d: false }); return `\u0000M${mathTokens.length - 1}\u0000`; });
+  let text = splitMathSegments(String(raw)).map(seg => {
+    if (seg.type === "text") return seg.val;
+    mathTokens.push({ m: seg.val, d: seg.type === "display" });
+    return `\u0000M${mathTokens.length - 1}\u0000`;
+  }).join("");
   text = esc(text)
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/`([^`]+)`/g, "<code style='background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.92em'>$1</code>")
@@ -1290,8 +1411,8 @@ function formatChatMessage(raw, msgIdx) {
 }
 
 function showJargonPopover(target) {
-  const key = target.dataset.jargon;
-  const item = JARGON_MAP[key];
+  const key = target.dataset.jargon || "";
+  const item = JARGON_MAP[key] || JARGON_MAP[key.toLowerCase()];
   if (!item) return;
   const pop = el("jargonPopover");
   pop.innerHTML = `<div class="jp-head"><span class="jp-title">🗣️ ${esc(item.name)}</span><span class="jp-en">${esc(item.en)}</span></div>
@@ -1394,13 +1515,14 @@ function roleBadgeHtml(role) {
 
 /* ================= RENDER VIEW 1: MIND MAP ================= */
 function renderMindMapView() {
-  const examNodes = course.nodes.filter(n => chapterOfNode(n) !== "1");
+  const examNodes = meta.includeChapter1 ? course.nodes : course.nodes.filter(n => chapterOfNode(n) !== "1");
   const targetPool = examNodes.length ? examNodes : course.nodes;
   const doneCount = targetPool.filter(n => state.mastered?.[n.id]).length;
   el("masteredCount").textContent = `${doneCount} / ${targetPool.length}`;
 
   if (meta.masterTracks?.length) {
-    el("masterTracksWrap").innerHTML = `<h3 style="margin:6px 0 10px;font-size:17px">🧭 全课四维进化总谱（一眼看懂 8 讲怎么串成一条线）</h3>
+    const trackTitle = meta.masterTracksTitle || "全课四维进化总谱（一眼看懂 8 讲怎么串成一条线）";
+    el("masterTracksWrap").innerHTML = `<h3 style="margin:6px 0 10px;font-size:17px">${esc(trackTitle)}</h3>
       <div class="tracks-grid">` + meta.masterTracks.map(t => `
       <div class="track-card">
         <div class="track-head">
@@ -1424,7 +1546,7 @@ function renderMindMapView() {
   }
 
   const orderedCh = chapters.length
-    ? chapters.filter(c => c.id !== "1").concat(chapters.filter(c => c.id === "1"))
+    ? (meta.includeChapter1 ? chapters.slice() : chapters.filter(c => c.id !== "1").concat(chapters.filter(c => c.id === "1")))
     : [{ id: "1", label: "Lecture 01", title: "概率与统计", en: "Probability and Statistics", span: "2–21", focus: "统计推断与假设检验基础" }];
 
   if (!orderedCh.some(c => c.id === state.mapChapter)) state.mapChapter = orderedCh[0].id;
@@ -1556,7 +1678,11 @@ function renderCenterStudy() {
     `<span>›</span> <strong>${esc(n.title)}</strong>`
   ].filter(Boolean).join(" ");
 
-  const intuitionBlocks = n.intuition?.length ? n.intuition : (n.beginner?.length ? [...n.beginner, n.zh] : [n.zh]);
+  const intuitionBlocks = Array.isArray(n.intuition) && n.intuition.length
+    ? n.intuition
+    : (typeof n.intuition === "string" && n.intuition.trim()
+      ? n.intuition.split(/\n{2,}|\n/).map(s => s.trim()).filter(Boolean)
+      : (n.beginner?.length ? [...n.beginner, n.zh] : [n.zh]));
   const isDone = !!state.mastered?.[n.id];
 
   let compHtml = "";
@@ -1588,7 +1714,7 @@ function renderCenterStudy() {
     const picked = state.mcqPicked?.[n.id];
     const answered = picked !== undefined;
     mcqHtml = `<section class="block-section">
-      <h3 class="block-title">🎯 期末闭卷单选题实战自测</h3>
+      <h3 class="block-title">全英期末实战自测（悬停高亮专业词看中文释义）</h3>
       <div class="mcq-box">
         <p class="mcq-stem">${fmt(n.mcq.stem)}</p>
         <div class="mcq-options">
@@ -1683,6 +1809,54 @@ function renderCenterStudy() {
 function mountWidget(type) {
   const box = el("widgetMount");
   if (!box) return;
+
+  if (type === "index-cost") {
+    box.innerHTML = `<div class="widget-card">
+      <div class="widget-head"><strong>🎛️ 交互沙盘：扇出 F 决定 B+ 树的高度，也决定一次等值查询要几次 I/O（对应 p.493–494 的实战参数）</strong></div>
+      <div class="widget-controls">
+        <label>记录数：<input type="range" id="icRows" min="3" max="7" step="0.1" value="6"> <span id="icRowsVal"></span></label>
+        <label>扇出 F：<input type="range" id="icFan" min="10" max="500" step="10" value="100"> <span id="icFanVal"></span></label>
+        <label>装载率：<input type="range" id="icFill" min="30" max="100" step="1" value="67"> <span id="icFillVal"></span></label>
+      </div>
+      <svg id="icSvg" class="widget-svg" viewBox="0 0 560 200"></svg>
+      <p class="widget-caption" id="icCap"></p>
+    </div>`;
+    const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : (n >= 1e3 ? (n / 1e3).toFixed(1) + "k" : String(Math.round(n)));
+    const draw = () => {
+      const rows = Math.pow(10, Number(el("icRows").value));
+      const fan = Number(el("icFan").value);
+      const fill = Number(el("icFill").value) / 100;
+      const effFan = Math.max(2, fan * fill);
+      const entriesPerLeaf = Math.max(2, (fan - 1) * fill);
+      const leafPages = Math.ceil(rows / entriesPerLeaf);
+      let level = leafPages, height = 1;
+      while (level > 1) { level = Math.ceil(level / effFan); height += 1; }
+      const dataPages = Math.ceil(rows / 50);
+      const table = [
+        { name: "B+树等值搜索", v: height, col: "#16a34a" },
+        { name: "堆文件全表扫描", v: dataPages, col: "#dc2626" },
+        { name: "堆文件等值平均", v: dataPages / 2, col: "#f59e0b" }
+      ];
+      const maxLog = Math.log10(Math.max(...table.map(d => d.v))) + 0.25;
+      const bars = table.map((d, i) => {
+        const x = 60 + i * 165;
+        const h = Math.max(6, Math.log10(d.v + 1) / maxLog * 130);
+        return `<rect x="${x}" y="${158 - h}" width="100" height="${h}" rx="4" fill="${d.col}" fill-opacity="0.85"/>
+          <text x="${x + 50}" y="${152 - h}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">${d.v >= 100 ? Math.round(d.v) : d.v.toFixed(1)} 次 I/O</text>
+          <text x="${x + 50}" y="176" text-anchor="middle" font-size="11" fill="#475569">${d.name}</text>`;
+      }).join("");
+      el("icSvg").innerHTML = `<line x1="35" y1="158" x2="540" y2="158" stroke="#94a3b8"/>
+        <text x="35" y="20" font-size="10.5" fill="#94a3b8">I/O 次数（对数刻度）</text>${bars}`;
+      el("icRowsVal").textContent = fmt(rows) + " 条";
+      el("icFanVal").textContent = fan;
+      el("icFillVal").textContent = Math.round(fill * 100) + "%";
+      el("icCap").innerHTML = `当前：叶子页 ≈ <strong>${Math.round(leafPages)}</strong>，树高 <strong>${height}</strong> 层 ⇒ 一次等值查询约 <strong>${height} 次 I/O</strong>；
+        同一份数据用堆文件全表扫描要 <strong>${Math.round(dataPages)}</strong> 次 I/O，加速约 <strong>${(dataPages / Math.max(1, height)).toFixed(0)}×</strong>。
+        把扇出从 100 拉到 300：树高不变但叶子层变薄；把记录数拉到 10M：树高才慢悠悠涨 1 层——这正是 B+ 树「矮胖」的威力。`;
+    };
+    ["icRows", "icFan", "icFill"].forEach(id => { el(id).oninput = draw; });
+    draw();
+  }
 
   if (type === "bias-variance") {
     box.innerHTML = `<div class="widget-card">
@@ -1901,6 +2075,455 @@ function mountWidget(type) {
     el("svmCSlider").oninput = draw;
     draw();
   }
+
+  if (type === "cnn-1d") {
+    const seq = [2, 1, 3, 0, 2];
+    const ker = [2, 1];
+    box.innerHTML = `<div class="widget-card">
+      <div class="widget-head">
+        <strong>交互沙盘：1D CNN 滑动卷积手算演示（官方样题 3 同款数据：Input [2,1,3,0,2]，Kernel [2,1]，Stride=1，No Padding）</strong>
+      </div>
+      <div class="widget-controls">
+        <label>窗口位置 (Step)：<input type="range" id="cnnPosSlider" min="0" max="3" step="1" value="0"> <span id="cnnPosLabel">第 1 步</span></label>
+      </div>
+      <svg id="cnnSvg" class="widget-svg" viewBox="0 0 560 205"></svg>
+      <p class="widget-caption" id="cnnCaption"></p>
+    </div>`;
+    const draw = () => {
+      const pos = Number(el("cnnPosSlider").value);
+      const outputs = [0, 1, 2, 3].map(i => seq[i] * ker[0] + seq[i + 1] * ker[1]);
+      const curVal = outputs[pos];
+      el("cnnPosLabel").textContent = `位置 ${pos + 1} / 4`;
+      const inBoxes = seq.map((v, i) => {
+        const active = i === pos || i === pos + 1;
+        const x = 60 + i * 86;
+        return `<rect x="${x}" y="26" width="66" height="44" rx="8" fill="${active ? '#dbeafe' : '#f8fafc'}" stroke="${active ? '#2563eb' : '#cbd5e1'}" stroke-width="${active ? 2.5 : 1.5}"/>
+          <text x="${x + 33}" y="53" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">${v}</text>
+          <text x="${x + 33}" y="18" text-anchor="middle" font-size="11" fill="#64748b">x[${i}]</text>`;
+      }).join("");
+      const kX = 60 + pos * 86;
+      const kerBoxes = ker.map((w, j) => {
+        const x = kX + j * 86;
+        return `<rect x="${x}" y="86" width="66" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="${x + 33}" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">× ${w}</text>`;
+      }).join("");
+      const outBoxes = outputs.map((val, i) => {
+        const active = i === pos;
+        const x = 103 + i * 86;
+        return `<rect x="${x}" y="144" width="66" height="40" rx="8" fill="${active ? '#dcfce7' : '#f8fafc'}" stroke="${active ? '#16a34a' : '#cbd5e1'}" stroke-width="${active ? 2.5 : 1.5}"/>
+          <text x="${x + 33}" y="169" text-anchor="middle" font-size="16" font-weight="700" fill="${active ? '#166534' : '#334155'}">${val}</text>`;
+      }).join("");
+      el("cnnSvg").innerHTML = inBoxes + kerBoxes + outBoxes +
+        `<text x="12" y="52" font-size="12" fill="#475569">输入</text>
+         <text x="12" y="108" font-size="12" fill="#92400e">卷积核</text>
+         <text x="12" y="169" font-size="12" fill="#166534">输出</text>`;
+      el("cnnCaption").innerHTML = `当前窗口 <code>[${seq[pos]}, ${seq[pos + 1]}]</code> 与卷积核 <code>[2, 1]</code> 直接对应相乘再相加（CNN 惯例不翻转核）：<strong>${seq[pos]} × 2 + ${seq[pos + 1]} × 1 = ${curVal}</strong>。输出长度 = ⌊(5 − 2) / 1⌋ + 1 = 4，完整输出 = <strong>[${outputs.join(", ")}]</strong>。`;
+    };
+    el("cnnPosSlider").oninput = draw;
+    draw();
+  }
+
+  if (type === "logistic-odds") {
+    box.innerHTML = `<div class="widget-card">
+      <div class="widget-head">
+        <strong>交互沙盘：逻辑回归 Logit (z)、Odds (e^z) 与 Probability (p) 三者联动</strong>
+      </div>
+      <div class="widget-controls">
+        <label>线性预测值 z = β0 + β1·x：<input type="range" id="logZSlider" min="-4" max="4" step="0.2" value="0"> <span id="logZLabel">0.0</span></label>
+      </div>
+      <svg id="logSvg" class="widget-svg" viewBox="0 0 560 205"></svg>
+      <p class="widget-caption" id="logCaption"></p>
+    </div>`;
+    const draw = () => {
+      const z = Number(el("logZSlider").value);
+      const odds = Math.exp(z);
+      const p = 1 / (1 + Math.exp(-z));
+      el("logZLabel").textContent = z.toFixed(1);
+      const pts = Array.from({length: 81}, (_, i) => {
+        const zv = -4 + i * 0.1;
+        const pv = 1 / (1 + Math.exp(-zv));
+        return `${55 + ((zv + 4) / 8) * 470},${180 - pv * 150}`;
+      }).join(" ");
+      const cx = 55 + ((z + 4) / 8) * 470;
+      const cy = 180 - p * 150;
+      el("logSvg").innerHTML = `
+        <line x1="55" y1="25" x2="55" y2="180" stroke="#94a3b8"/>
+        <line x1="55" y1="180" x2="535" y2="180" stroke="#94a3b8"/>
+        <line x1="55" y1="105" x2="535" y2="105" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+        <line x1="290" y1="25" x2="290" y2="180" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+        <polyline fill="none" stroke="#2563eb" stroke-width="3" points="${pts}"/>
+        <circle cx="${cx}" cy="${cy}" r="6" fill="#dc2626"/>
+        <text x="12" y="36" font-size="11" fill="#475569">p=1.0</text>
+        <text x="12" y="109" font-size="11" fill="#475569">p=0.5</text>
+        <text x="12" y="182" font-size="11" fill="#475569">p=0.0</text>
+        <text x="275" y="196" font-size="11" fill="#475569">z=0</text>`;
+      el("logCaption").innerHTML = `当 <strong>z = ${z.toFixed(1)}</strong> 时：Odds = e<sup>z</sup> = <strong>${odds.toFixed(3)}</strong>，发生概率 p = Odds / (1 + Odds) = <strong>${(p * 100).toFixed(1)}%</strong>。若自变量 x 增加 1 单位，Odds 乘以 e<sup>β1</sup>（固定倍数），而不是概率 p 增加固定值！`;
+    };
+    el("logZSlider").oninput = draw;
+    draw();
+  }
+
+  if (type === "wind-curve") {
+    box.innerHTML = `<div class="widget-card">
+      <div class="widget-head">
+        <strong>交互沙盘：风机功率曲线四区间与常见异常模式辨别（对应 Lecture 7 & 官方样题 2）</strong>
+      </div>
+      <div class="widget-controls">
+        <label>切换运行状态：
+          <select id="windModeSel" style="padding:4px 8px;border-radius:6px;border:1px solid #cbd5e1">
+            <option value="normal">正常运行（正常 S 型功率曲线）</option>
+            <option value="downrating">限电 / Down-rating（额定以下出现水平带）</option>
+            <option value="degradation">叶片结冰 / 性能退化（整条曲线右移下压）</option>
+            <option value="sensor">传感器故障 / 停机零输出（中大风仍为 0 功率）</option>
+          </select>
+        </label>
+      </div>
+      <svg id="windSvg" class="widget-svg" viewBox="0 0 560 215"></svg>
+      <p class="widget-caption" id="windCaption"></p>
+    </div>`;
+    const draw = () => {
+      const mode = el("windModeSel").value;
+      const normalPts = "55,180 120,180 155,168 195,140 235,98 280,58 315,45 450,45 455,180 520,180";
+      let overlay = "";
+      let cap = "<strong>正常运行</strong>：Region 1（低于切入风速 Cut-in，输出 0）→ Region 2（切入到额定 Rated，功率随风速立方快速爬升）→ Region 3（额定到切出 Cut-out，变桨恒定额定功率）→ Region 4（超过切出风速强制停机保护）。";
+      if (mode === "downrating") {
+        overlay = Array.from({length: 14}, (_, i) => `<circle cx="${245 + i * 15}" cy="${100 + (i % 3 - 1) * 3}" r="3.5" fill="#dc2626"/>`).join("") +
+          `<line x1="235" y1="100" x2="450" y2="100" stroke="#dc2626" stroke-dasharray="4 3" stroke-width="1.8"/>`;
+        cap = "<strong>限电 / Down-rating（官方样题 2 考点！）</strong>：电网限功率指令将输出锁死在额定功率以下的某个固定上限，因此在多个中高风速段上形成一条明显的<strong>水平散点带（horizontal band below rated power）</strong>。";
+      } else if (mode === "degradation") {
+        overlay = `<polyline fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="5 3" points="55,180 135,180 180,170 225,148 275,112 325,82 365,68 450,68"/>`;
+        cap = "<strong>性能退化 / 结冰（Degradation）</strong>：同样风速下发电效率整体下降，整条爬坡段向右下方偏移，但不会呈现僵硬的水平截断带。";
+      } else if (mode === "sensor") {
+        overlay = Array.from({length: 12}, (_, i) => `<circle cx="${180 + i * 20}" cy="176" r="3.5" fill="#7c3aed"/>`).join("");
+        cap = "<strong>传感器故障 / 异常停机</strong>：风速已经远超切入风速甚至达到中高风速，但记录的功率始终贴着底线 0（或出现负功率/超额定离群尖峰）。";
+      }
+      el("windSvg").innerHTML = `
+        <line x1="55" y1="20" x2="55" y2="180" stroke="#94a3b8"/>
+        <line x1="55" y1="180" x2="530" y2="180" stroke="#94a3b8"/>
+        <line x1="120" y1="25" x2="120" y2="180" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+        <line x1="315" y1="25" x2="315" y2="180" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+        <line x1="450" y1="25" x2="450" y2="180" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+        <polyline fill="none" stroke="#0284c7" stroke-width="3" points="${normalPts}"/>
+        ${overlay}
+        <text x="102" y="196" font-size="11" fill="#475569">Cut-in</text>
+        <text x="298" y="196" font-size="11" fill="#475569">Rated</text>
+        <text x="430" y="196" font-size="11" fill="#475569">Cut-out</text>
+        <text x="10" y="48" font-size="11" fill="#0284c7">P_rated</text>`;
+      el("windCaption").innerHTML = cap;
+    };
+    el("windModeSel").onchange = draw;
+    draw();
+  }
+
+  if (type === "iou-box") {
+    box.innerHTML = `<div class="widget-card">
+      <div class="widget-head">
+        <strong>交互沙盘：目标检测 Bounding Box 与 IoU（交并比）实时计算演示</strong>
+      </div>
+      <div class="widget-controls">
+        <label>预测框水平偏移 Δx：<input type="range" id="iouDxSlider" min="0" max="120" step="10" value="30"> <span id="iouDxLabel">30</span></label>
+        <label>预测框垂直偏移 Δy：<input type="range" id="iouDySlider" min="0" max="80" step="10" value="20"> <span id="iouDyLabel">20</span></label>
+      </div>
+      <svg id="iouSvg" class="widget-svg" viewBox="0 0 560 205"></svg>
+      <p class="widget-caption" id="iouCaption"></p>
+    </div>`;
+    const draw = () => {
+      const dx = Number(el("iouDxSlider").value);
+      const dy = Number(el("iouDySlider").value);
+      el("iouDxLabel").textContent = dx;
+      el("iouDyLabel").textContent = dy;
+      const gt = { x1: 120, y1: 30, x2: 280, y2: 130 };
+      const pr = { x1: 120 + dx, y1: 30 + dy, x2: 280 + dx, y2: 130 + dy };
+      const ix1 = Math.max(gt.x1, pr.x1), iy1 = Math.max(gt.y1, pr.y1);
+      const ix2 = Math.min(gt.x2, pr.x2), iy2 = Math.min(gt.y2, pr.y2);
+      const iw = Math.max(0, ix2 - ix1), ih = Math.max(0, iy2 - iy1);
+      const inter = iw * ih;
+      const areaA = (gt.x2 - gt.x1) * (gt.y2 - gt.y1);
+      const areaB = (pr.x2 - pr.x1) * (pr.y2 - pr.y1);
+      const union = areaA + areaB - inter;
+      const iou = union > 0 ? inter / union : 0;
+      el("iouSvg").innerHTML = `
+        <rect x="${gt.x1}" y="${gt.y1}" width="160" height="100" fill="rgba(22,163,74,0.14)" stroke="#16a34a" stroke-width="2.5"/>
+        <rect x="${pr.x1}" y="${pr.y1}" width="160" height="100" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="5 3"/>
+        ${inter > 0 ? `<rect x="${ix1}" y="${iy1}" width="${iw}" height="${ih}" fill="rgba(234,88,12,0.35)" stroke="#ea580c" stroke-width="2"/>` : ""}
+        <text x="${gt.x1 + 6}" y="${gt.y1 + 18}" font-size="12" font-weight="700" fill="#166534">Ground Truth (160×100)</text>
+        <text x="${pr.x1 + 6}" y="${pr.y2 - 8}" font-size="12" font-weight="700" fill="#1d4ed8">Predicted Box</text>`;
+      el("iouCaption").innerHTML = `交集面积 = ${iw} × ${ih} = <strong>${inter}</strong>；并集面积 = 16000 + 16000 − ${inter} = <strong>${union}</strong>；<strong>IoU = ${inter} / ${union} = ${iou.toFixed(3)}</strong>（常用合格阈值 IoU ≥ 0.5：当前 <strong>${iou >= 0.5 ? "判定为 TP 命中" : "判定为 FP 漏偏"}</strong>）。`;
+    };
+    el("iouDxSlider").oninput = draw;
+    el("iouDySlider").oninput = draw;
+    draw();
+  }
+
+  if (type === "bond-duration-convexity") {
+    box.innerHTML = `<div class="widget-card">
+      <div class="widget-head">
+        <strong>交互计算沙盘：债券定价、修正久期切线 vs 凸性二阶修正（Q2 & Q3 原题参数：3Y 6% 半年付国债，基准 YTM = 5%）</strong>
+      </div>
+      <div class="widget-controls">
+        <label>利率冲击 Δy (bps)：<input type="range" id="bondDySlider" min="-300" max="300" step="10" value="200"> <span id="bondDyLabel">+200 bps (5.0% -> 7.0%)</span></label>
+      </div>
+      <svg id="bondSvg" class="widget-svg" viewBox="0 0 560 225"></svg>
+      <p class="widget-caption" id="bondCaption"></p>
+    </div>`;
+    const priceAt = y => {
+      let s = 0;
+      for (let k = 1; k <= 6; k++) s += (k < 6 ? 3 : 103) / Math.pow(1 + y / 2, k);
+      return s;
+    };
+    const y0 = 0.05, p0 = priceAt(y0), md = 2.72508, cx = 9.07916;
+    const draw = () => {
+      const bps = Number(el("bondDySlider").value);
+      const dy = bps / 10000;
+      const yNew = y0 + dy;
+      const pTrue = priceAt(yNew);
+      const pDur = p0 * (1 - md * dy);
+      const pDurCx = p0 * (1 - md * dy + 0.5 * cx * dy * dy);
+      const sign = bps >= 0 ? "+" : "";
+      el("bondDyLabel").textContent = `${sign}${bps} bps (${(y0*100).toFixed(1)}% -> ${(yNew*100).toFixed(2)}%)`;
+
+      const mapX = y => 55 + ((y - 0.01) / 0.08) * 475;
+      const mapY = p => 195 - ((p - 90) / 26) * 165;
+      const curvePts = Array.from({length: 65}, (_, i) => {
+        const yv = 0.015 + i * 0.00115;
+        return `${mapX(yv).toFixed(1)},${mapY(priceAt(yv)).toFixed(1)}`;
+      }).join(" ");
+      const tanPts = [0.015, 0.088].map(yv => `${mapX(yv).toFixed(1)},${mapY(p0 * (1 - md * (yv - y0))).toFixed(1)}`).join(" ");
+
+      el("bondSvg").innerHTML = `
+        <line x1="55" y1="20" x2="55" y2="195" stroke="#94a3b8"/>
+        <line x1="55" y1="195" x2="535" y2="195" stroke="#94a3b8"/>
+        <line x1="${mapX(y0)}" y1="22" x2="${mapX(y0)}" y2="195" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+        <line x1="${mapX(yNew)}" y1="22" x2="${mapX(yNew)}" y2="195" stroke="#94a3b8" stroke-dasharray="3 3"/>
+        <polyline fill="none" stroke="#2563eb" stroke-width="3" points="${curvePts}"/>
+        <polyline fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4" points="${tanPts}"/>
+        <circle cx="${mapX(y0)}" cy="${mapY(p0)}" r="5" fill="#0f172a"/>
+        <circle cx="${mapX(yNew)}" cy="${mapY(pTrue)}" r="5.5" fill="#2563eb"/>
+        <circle cx="${mapX(yNew)}" cy="${mapY(pDur)}" r="5" fill="#ea580c"/>
+        <circle cx="${mapX(yNew)}" cy="${mapY(pDurCx)}" r="4.5" fill="#16a34a"/>
+        <text x="64" y="34" font-size="11.5" font-weight="700" fill="#2563eb">-- 真实价格-收益率曲线 (凸向原点)</text>
+        <text x="290" y="34" font-size="11.5" font-weight="700" fill="#ea580c">-- 仅久期切线 (恒在下方)</text>
+        <text x="${mapX(y0)-20}" y="211" font-size="11" fill="#475569">y0=5%</text>
+        <text x="${Math.max(60, Math.min(475, mapX(yNew)-22))}" y="211" font-size="11" font-weight="700" fill="#0f172a">y=${(yNew*100).toFixed(1)}%</text>
+        <text x="12" y="${mapY(112)}" font-size="10.5" fill="#475569">$112</text>
+        <text x="12" y="${mapY(100)}" font-size="10.5" fill="#475569">$100</text>
+        <text x="12" y="${mapY(92)}" font-size="10.5" fill="#475569">$92</text>`;
+
+      const pctTrue = ((pTrue - p0) / p0) * 100;
+      const pctDur = -md * dy * 100;
+      const pctCx = (-md * dy + 0.5 * cx * dy * dy) * 100;
+      const cxBoost = (0.5 * cx * dy * dy) * 100;
+      el("bondCaption").innerHTML = `基准 P0 = <strong>$${p0.toFixed(4)}</strong>（MD=2.7251, CX=9.0792）。当前 Δy=${sign}${bps}bps 时：仅久期切线预测 <strong>$${pDur.toFixed(4)} (${pctDur.toFixed(3)}%)</strong>；加入正凸性项 (+${cxBoost.toFixed(3)}%) 后预测 <strong>$${pDurCx.toFixed(4)} (${pctCx.toFixed(3)}%)</strong>；精确真值 = <strong>$${pTrue.toFixed(4)} (${pctTrue.toFixed(3)}%)</strong>。无论利率大涨还是大跌，切线永远低估真实价格，正凸性始终对持债人有利！`;
+    };
+    el("bondDySlider").oninput = draw;
+    draw();
+  }
+
+  if (type === "portfolio-var-stress") {
+    box.innerHTML = `<div class="widget-card">
+      <div class="widget-head">
+        <strong>交互计算沙盘：双股票组合 VaR、风险分解与危机压力测试（Q4 原题：Stock A $1.7M + Stock B $2.4M - 负债 $3.0M = 权益 $1.1M）</strong>
+      </div>
+      <div class="widget-controls">
+        <label>相关系数 ρ_AB：<input type="range" id="varRhoSlider" min="-0.5" max="0.98" step="0.02" value="0.40"> <span id="varRhoVal">0.40</span></label>
+        <label>Stock A 日波动 σ_A：<input type="range" id="varSigASlider" min="1.0" max="5.0" step="0.1" value="1.5"> <span id="varSigAVal">1.5%</span></label>
+        <button type="button" id="varPresetNorm" style="font-size:11.5px;padding:3px 8px">还原正常情景 (ρ=0.4, σA=1.5%)</button>
+        <button type="button" id="varPresetStress" style="font-size:11.5px;padding:3px 8px">一键压力测试 (ρ=0.9, σA=4.0%)</button>
+      </div>
+      <svg id="varSvg" class="widget-svg" viewBox="0 0 560 195"></svg>
+      <p class="widget-caption" id="varCaption"></p>
+    </div>`;
+    const erfcApprox = x => {
+      const t = 1 / (1 + 0.5 * Math.abs(x));
+      const tau = t * Math.exp(-x * x - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+      return x >= 0 ? tau : 2 - tau;
+    };
+    const draw = () => {
+      const rho = Number(el("varRhoSlider").value);
+      const sA = Number(el("varSigASlider").value) / 100;
+      const sB = 0.02, vA = 1700000, vB = 2400000, vTot = 4100000, vEq = 1100000;
+      const wA = vA / vTot, wB = vB / vTot;
+      el("varRhoVal").textContent = rho.toFixed(2);
+      el("varSigAVal").textContent = (sA * 100).toFixed(1) + "%";
+
+      const varP = wA * wA * sA * sA + wB * wB * sB * sB + 2 * wA * wB * rho * sA * sB;
+      const sigP = Math.sqrt(varP);
+      const std10 = vTot * sigP * Math.sqrt(10);
+      const var10 = 2.326348 * std10;
+      const covAp = wA * sA * sA + wB * rho * sA * sB;
+      const covBp = wB * sB * sB + wA * rho * sA * sB;
+      const mA = (var10 / (vTot * varP)) * covAp;
+      const mB = (var10 / (vTot * varP)) * covBp;
+      const cA = vA * mA, cB = vB * mB;
+      const zInsolv = vEq / std10;
+      const pInsolv = 0.5 * erfcApprox(zInsolv / Math.SQRT2);
+
+      const scale = 390 / 1200000;
+      const wVar = Math.min(390, var10 * scale);
+      const wCA = Math.max(0, cA * scale);
+      const wCB = Math.max(0, cB * scale);
+      const xThresh = 120 + 220000 * scale;
+      const xEq = 120 + vEq * scale;
+
+      el("varSvg").innerHTML = `
+        <text x="12" y="42" font-size="12" font-weight="700" fill="#0f172a">10天 99% VaR</text>
+        <rect x="120" y="24" width="${wVar.toFixed(1)}" height="26" rx="5" fill="${var10 > 220000 ? '#dc2626' : '#16a34a'}"/>
+        <text x="${Math.min(430, 128 + wVar)}" y="42" font-size="12" font-weight="700" fill="#0f172a">$${Math.round(var10).toLocaleString()} (${(var10/vEq*100).toFixed(1)}% Equity)</text>
+
+        <text x="12" y="92" font-size="12" font-weight="700" fill="#2563eb">Stock A 成分</text>
+        <rect x="120" y="74" width="${wCA.toFixed(1)}" height="24" rx="5" fill="#3b82f6"/>
+        <text x="${128 + wCA}" y="90" font-size="11.5" fill="#1d4ed8">$${Math.round(cA).toLocaleString()} (MVaR=${mA.toFixed(4)})</text>
+
+        <text x="12" y="138" font-size="12" font-weight="700" fill="#7c3aed">Stock B 成分</text>
+        <rect x="120" y="120" width="${wCB.toFixed(1)}" height="24" rx="5" fill="#8b5cf6"/>
+        <text x="${128 + wCB}" y="136" font-size="11.5" fill="#6d28d9">$${Math.round(cB).toLocaleString()} (MVaR=${mB.toFixed(4)})</text>
+
+        <line x1="${xThresh}" y1="14" x2="${xThresh}" y2="165" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="${xThresh - 28}" y="180" font-size="10.5" font-weight="700" fill="#b45309">20%警戒($220k)</text>
+        <line x1="${xEq}" y1="14" x2="${xEq}" y2="165" stroke="#991b1b" stroke-width="2" stroke-dasharray="5 3"/>
+        <text x="${xEq - 48}" y="180" font-size="10.5" font-weight="700" fill="#991b1b">权益归零线($1.1M)</text>`;
+
+      const sellRec = mB >= mA ? "Stock B" : "Stock A";
+      el("varCaption").innerHTML = `组合日波动 σ_p = <strong>${(sigP*100).toFixed(4)}%</strong>，10天亏损标准差 = <strong>$${Math.round(std10).toLocaleString()}</strong>；减仓 $150k 应优先卖 <strong>${sellRec}</strong>（Marginal VaR 更高）。技术性破产临界 z = <strong>${zInsolv.toFixed(3)}</strong> -> 10天破产概率 = <strong>${(pInsolv*100).toFixed(4)}%</strong>。`;
+    };
+    el("varRhoSlider").oninput = draw;
+    el("varSigASlider").oninput = draw;
+    el("varPresetNorm").onclick = () => { el("varRhoSlider").value = "0.40"; el("varSigASlider").value = "1.5"; draw(); };
+    el("varPresetStress").onclick = () => { el("varRhoSlider").value = "0.90"; el("varSigASlider").value = "4.0"; draw(); };
+    draw();
+  }
+
+  if (type === "raroc-decision") {
+    box.innerHTML = `<div class="widget-card">
+      <div class="widget-head">
+        <strong>交互计算沙盘：RAROC 银行批贷红线（15%）与三大调优杠杆（Q5 原题：$60M 医疗设备贷款）</strong>
+      </div>
+      <div class="widget-controls">
+        <label>LGD (%)：<input type="range" id="rarocLgd" min="25" max="65" step="0.5" value="50"> <span id="rarocLgdVal">50.0%</span></label>
+        <label>Duration (年)：<input type="range" id="rarocDur" min="2.5" max="5.0" step="0.05" value="4.0"> <span id="rarocDurVal">4.00y</span></label>
+        <label>权证税前收入 ($k)：<input type="range" id="rarocWar" min="0" max="150" step="5" value="0"> <span id="rarocWarVal">$0k</span></label>
+        <button type="button" id="rarocReset" style="font-size:11.5px;padding:3px 8px">重置 Q5-1 基准</button>
+      </div>
+      <svg id="rarocSvg" class="widget-svg" viewBox="0 0 560 170"></svg>
+      <p class="widget-caption" id="rarocCaption"></p>
+    </div>`;
+    const draw = () => {
+      const lgd = Number(el("rarocLgd").value) / 100;
+      const dur = Number(el("rarocDur").value);
+      const war = Number(el("rarocWar").value) * 1000;
+      el("rarocLgdVal").textContent = (lgd * 100).toFixed(1) + "%";
+      el("rarocDurVal").textContent = dur.toFixed(2) + "y";
+      el("rarocWarVal").textContent = "$" + Math.round(war / 1000) + "k";
+
+      const ead = 60000000, pd = 0.011, dR = 0.024, tax = 0.22;
+      const grossRev = (0.074 - 0.055 + 0.006 - 0.002) * ead;
+      const eloss = pd * lgd * ead;
+      const preTax = grossRev - eloss + war;
+      const afterTax = preTax * (1 - tax);
+      const car = ead * dur * dR;
+      const raroc = afterTax / car;
+      const pass = raroc >= 0.15;
+
+      const barW = Math.min(400, (raroc / 0.25) * 400);
+      const x15 = 115 + (0.15 / 0.25) * 400;
+      el("rarocSvg").innerHTML = `
+        <rect x="115" y="42" width="400" height="36" rx="6" fill="#f1f5f9"/>
+        <rect x="115" y="42" width="${Math.max(0, barW).toFixed(1)}" height="36" rx="6" fill="${pass ? '#16a34a' : '#dc2626'}"/>
+        <line x1="${x15}" y1="24" x2="${x15}" y2="96" stroke="#0f172a" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <text x="14" y="65" font-size="13" font-weight="700" fill="#0f172a">税后 RAROC</text>
+        <text x="${Math.min(430, 125 + barW)}" y="65" font-size="13" font-weight="700" fill="#0f172a">${(raroc*100).toFixed(2)}%</text>
+        <text x="${x15 - 48}" y="114" font-size="11.5" font-weight="700" fill="#0f172a">15.0% 批贷红线</text>
+        <text x="115" y="145" font-size="12" fill="#334155">EL = $${Math.round(eloss).toLocaleString()} | 税后净利 = $${Math.round(afterTax).toLocaleString()} | Capital at Risk = $${Math.round(car).toLocaleString()}</text>`;
+      el("rarocCaption").innerHTML = `当前决策：<strong>${pass ? "批准放贷 (RAROC >= 15%)" : "拒绝放贷 (RAROC < 15%)"}</strong>。单动任意一个杠杆到 Q5 反解临界值（LGD <= <strong>41.26%</strong>，或 Duration <= <strong>3.79 年</strong>，或权证税前收入 >= <strong>$57.7k</strong>）即可精准冲过 15% 红线！`;
+    };
+    el("rarocLgd").oninput = draw;
+    el("rarocDur").oninput = draw;
+    el("rarocWar").oninput = draw;
+    el("rarocReset").onclick = () => { el("rarocLgd").value = "50"; el("rarocDur").value = "4.0"; el("rarocWar").value = "0"; draw(); };
+    draw();
+  }
+
+  if (type === "creditmetrics-tail") {
+    box.innerHTML = `<div class="widget-card">
+      <div class="widget-head">
+        <strong>交互计算沙盘：CreditMetrics 单债真实离散重尾 vs 正态低估（Table 5-1）& 违约相关性效应</strong>
+      </div>
+      <div class="widget-controls">
+        <label>查看视角：
+          <select id="cmViewSel" style="padding:4px 8px;border-radius:6px;border:1px solid #cbd5e1">
+            <option value="single">单债 Table 5-1：离散真实 99% VaR ($9.45) vs 正态近似 ($7.43)</option>
+            <option value="corr">组合 100 笔贷款：违约相关性如何拉厚左右双尾 (Adelson 2003)</option>
+          </select>
+        </label>
+        <label id="cmCorrWrap" style="display:none">违约相关性 ρ：<input type="range" id="cmCorrSlider" min="0" max="50" step="5" value="30"> <span id="cmCorrVal">30%</span></label>
+      </div>
+      <svg id="cmSvg" class="widget-svg" viewBox="0 0 560 205"></svg>
+      <p class="widget-caption" id="cmCaption"></p>
+    </div>`;
+    const draw = () => {
+      const mode = el("cmViewSel").value;
+      el("cmCorrWrap").style.display = mode === "corr" ? "inline-flex" : "none";
+      if (mode === "single") {
+        const states = [
+          {name: "AAA..A", loss: -1.2, prob: 6.30, col: "#16a34a"},
+          {name: "BBB", loss: 0, prob: 86.93, col: "#2563eb"},
+          {name: "BB", loss: 5.53, prob: 5.30, col: "#f59e0b"},
+          {name: "B (99%)", loss: 9.45, prob: 1.17, col: "#dc2626"},
+          {name: "CCC", loss: 23.91, prob: 0.12, col: "#991b1b"},
+          {name: "Default", loss: 56.42, prob: 0.18, col: "#450a0a"},
+        ];
+        const mapX = l => 95 + ((l + 5) / 65) * 420;
+        const bars = states.map(s => {
+          const x = mapX(s.loss);
+          const h = Math.max(12, Math.log10(s.prob * 10 + 1) * 52);
+          return `<rect x="${(x - 14).toFixed(1)}" y="${(170 - h).toFixed(1)}" width="28" height="${h.toFixed(1)}" rx="3" fill="${s.col}" fill-opacity="0.82"/>
+            <text x="${x.toFixed(1)}" y="186" text-anchor="middle" font-size="10.5" fill="#334155">${s.name}</text>
+            <text x="${x.toFixed(1)}" y="${(164 - h).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="#475569">${s.prob}%</text>`;
+        }).join("");
+        const xNorm = mapX(7.43), xReal = mapX(9.45);
+        el("cmSvg").innerHTML = `
+          <line x1="45" y1="170" x2="535" y2="170" stroke="#94a3b8"/>
+          ${bars}
+          <line x1="${xNorm}" y1="22" x2="${xNorm}" y2="170" stroke="#ea580c" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="${xNorm - 42}" y="18" font-size="10.5" font-weight="700" fill="#ea580c">正态VaR=$7.43</text>
+          <line x1="${xReal}" y1="36" x2="${xReal}" y2="170" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="${xReal + 6}" y="46" font-size="11" font-weight="700" fill="#dc2626">真实离散VaR=$9.45!</text>`;
+        el("cmCaption").innerHTML = `信用损失高度右偏厚尾（高度采用对数刻度展示尾部）：累计至 BB 仅 98.53%，到 B 才达 99.70% >= 99%，故真实 99% Credit VaR = <strong>$9.45</strong>；而正态近似 0.46 + 2.33×2.99 仅算得 <strong>$7.43</strong>，整整低估了 21%！`;
+      } else {
+        const rho = Number(el("cmCorrSlider").value) / 100;
+        el("cmCorrVal").textContent = Math.round(rho * 100) + "%";
+        // Approximate stylized distribution shape for 100 loans (EL=10 fixed)
+        const pts = Array.from({length: 55}, (_, i) => {
+          const loss = i;
+          let y;
+          if (rho < 0.05) {
+            y = 140 * Math.exp(-Math.pow((loss - 10) / 4.2, 2));
+          } else {
+            const leftPeak = (90 + rho * 95) * Math.exp(-loss / (4.5 - rho * 2.5));
+            const rightTail = (rho * 70) * Math.exp(-Math.pow((loss - (18 + rho * 26)) / (11 + rho * 10), 2));
+            y = leftPeak + rightTail;
+          }
+          return `${55 + (loss / 54) * 470},${(175 - Math.min(148, y)).toFixed(1)}`;
+        }).join(" ");
+        const var999 = 19 + rho * 68;
+        const xVar = 55 + (Math.min(53, var999) / 54) * 470;
+        el("cmSvg").innerHTML = `
+          <line x1="55" y1="20" x2="55" y2="175" stroke="#94a3b8"/>
+          <line x1="55" y1="175" x2="530" y2="175" stroke="#94a3b8"/>
+          <polyline fill="none" stroke="#2563eb" stroke-width="3" points="${pts}"/>
+          <line x1="${55 + (10/54)*470}" y1="25" x2="${55 + (10/54)*470}" y2="175" stroke="#16a34a" stroke-dasharray="4 3"/>
+          <text x="${58 + (10/54)*470}" y="36" font-size="11" font-weight="700" fill="#16a34a">EL = 10 (恒定不变!)</text>
+          <line x1="${xVar}" y1="50" x2="${xVar}" y2="175" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="${Math.max(220, xVar - 105)}" y="62" font-size="11" font-weight="700" fill="#dc2626">99.9% Credit VaR ≈ $${var999.toFixed(0)}</text>
+          <text x="55" y="192" font-size="10.5" fill="#475569">0 损失 (左尾)</text>
+          <text x="455" y="192" font-size="10.5" fill="#475569">集体违约 (右尾)</text>`;
+        el("cmCaption").innerHTML = `当前违约相关性 <strong>ρ = ${Math.round(rho*100)}%</strong>：组合期望损失 <strong>EL = $10 恒定不变</strong>，但随着相关性升高，左尾（全不违约）与右尾（集体大暴雷）同时增厚，<strong>99.9% 极端 Credit VaR 急剧向右飙升</strong>！`;
+      }
+    };
+    el("cmViewSel").onchange = draw;
+    el("cmCorrSlider").oninput = draw;
+    draw();
+  }
 }
 
 /* ================= RENDER RIGHT PANE: SLIDE DECODER + TUTOR ================= */
@@ -2003,7 +2626,7 @@ function renderRightPane() {
         <span style="font-size:12px;color:var(--soft)">💡 提炼口诀：${fmt(m.draft)}</span>
         <button type="button" data-save-msg-draft="${idx}" style="font-size:11.5px;padding:3px 8px">+ 收入小抄</button>
       </div>` : ""}
-    </div>`).join("") : `<p style="font-size:13px;color:var(--muted);padding:8px 2px">哪里卡壳了？比如“这个公式分母为什么减 2？”、“这页图横轴代表啥？”，随时直接发问。</p>`;
+    </div>`).join("") : `<p style="font-size:13px;color:var(--muted);padding:8px 2px">哪里卡壳了？比如“为什么投影 π 要自动去重？”、“这条 SQL 碰到 NULL 会返回几行？”，随时直接发问。</p>`;
 
   el("chatHistory").querySelectorAll("iframe[data-html-id]").forEach(frame => {
     const entry = chatHtmlSnippets.get(frame.dataset.htmlId);
@@ -2081,11 +2704,116 @@ function renderCheatSheet() {
   el("cheatSheetContent").innerHTML = html;
 }
 
+/* ================= VIEW 0: GUIDED READING (why first) ================= */
+function renderGuideView() {
+  const guides = meta.guides || {};
+  const chapters = meta.chapters || [];
+  const available = chapters.filter(c => guides[c.id]);
+  const chId = String(state.mapChapter || chapterOfNode(nodesById[state.node]));
+  el("guideNav").innerHTML = available.map(c => {
+    const on = c.id === chId;
+    return `<button type="button" data-guide-ch="${esc(c.id)}" class="ghost" style="padding:6px 11px;font-size:12.5px;${on ? "background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700" : ""}">${esc(c.label)} · ${esc(c.title)}</button>`;
+  }).join("");
+  const guide = guides[chId] || guides[available[0]?.id];
+  if (!guide) {
+    el("guideContent").innerHTML = `<div class="guide-card"><h3>这一讲的导读还在排队编写</h3>
+      <p class="guide-a" style="margin:0">先用 <strong>🗺️ 思维导图总览</strong> 建立坐标，或直接进 <strong>📖 深度拆解</strong>。导读会按「为什么 → 心智模型 → 能力地图 → 最小闭环」逐讲补齐。</p></div>`;
+    return;
+  }
+  const chapter = chapters.find(c => c.id === chId) || {};
+  el("guideContent").innerHTML = `
+    <div class="guide-hero">
+      <span class="role-badge role-overview">🧭 导读 · ${esc(chapter.label || "")}</span>
+      <h1>${fmt(guide.title)}</h1>
+      <p>${fmt(guide.hook)}</p>
+    </div>
+    <div class="guide-card">
+      <h3>🎬 如果这是一支科普视频，旁白会这么说</h3>
+      ${(guide.script || "").split("\n").filter(Boolean).map(p => `<p class="guide-a">${fmt(p)}</p>`).join("")}
+    </div>
+    <div class="guide-card">
+      <h3>❓ 先回答三个「为什么」</h3>
+      ${(guide.why || []).map(w => `<div class="guide-q">Q：${fmt(w.q)}</div><p class="guide-a">${fmt(w.a)}</p>`).join("")}
+    </div>
+    <div class="guide-card">
+      <h3>🗺️ 能力地图：我想干什么 → 用哪个</h3>
+      <table class="guide-table"><thead><tr><th>我的目的</th><th>用这个语法 / 工具</th><th>去哪个节点</th></tr></thead>
+      <tbody>${(guide.map || []).map(m => `<tr><td>${fmt(m.want)}</td><td>${fmt(m.tool)}</td>
+        <td>${nodesById[m.node] ? `<button type="button" class="ghost" style="padding:2px 8px;font-size:12px" data-select-node="${esc(m.node)}">${esc(nodesById[m.node].title)}</button>` : esc(m.node)}</td></tr>`).join("")}</tbody></table>
+    </div>
+    <div class="guide-card">
+      <h3>⚡ 最小闭环：先把这 ${(guide.minimal || []).length} 条背下来</h3>
+      <pre class="guide-pre">${esc((guide.minimal || []).join("\n"))}</pre>
+    </div>
+    <div class="guide-card">
+      <h3>⚠️ 常见误解（先破再立）</h3>
+      <ul style="margin:0;padding-left:20px">${(guide.myths || []).map(m => `<li style="margin:6px 0;font-size:14px;line-height:1.7">${fmt(m)}</li>`).join("")}</ul>
+    </div>
+    ${guide.watch ? `<div class="guide-card" style="border-color:var(--brand)"><h3>⏱️ 时间不够时</h3><p class="guide-a" style="margin:0">${fmt(guide.watch)}</p></div>` : ""}`;
+}
+
+/* ================= VIEW L: CHAPTER LECTURE ================= */
+function renderLectureView() {
+  const lecs = meta.lectures || {};
+  const chapters = meta.chapters || [];
+  const available = chapters.filter(c => lecs[c.id]);
+  const chId = String(state.mapChapter || chapterOfNode(nodesById[state.node]));
+  el("lectureNav").innerHTML = available.map(c => {
+    const on = c.id === chId;
+    return `<button type="button" data-lecture-ch="${esc(c.id)}" class="ghost" style="padding:6px 11px;font-size:12.5px;${on ? "background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700" : ""}">${esc(c.label)} · ${esc(c.title)}</button>`;
+  }).join("");
+  const lec = lecs[chId] || lecs[available[0]?.id];
+  if (!lec) {
+    el("lectureContent").innerHTML = `<div class="guide-card"><h3>这一讲的精讲还在排队编写</h3>
+      <p class="guide-a" style="margin:0">当前已完成：第 4 讲 SQL。其余讲次会按「① 识别知识点 → ② 换一种讲法 → ③ 考点清单」逐章补齐。</p></div>`;
+    return;
+  }
+  const chapter = chapters.find(c => c.id === chId) || {};
+  el("lectureContent").innerHTML = `
+    <div class="guide-hero">
+      <span class="role-badge role-overview">📚 ${esc(chapter.label || "")} · 本章精讲</span>
+      <h1>${fmt(lec.title)}</h1>
+      <p>${fmt(lec.scene)}</p>
+    </div>
+    ${(meta.decks && meta.decks[chId]) ? `<div style="margin:-6px 0 14px"><a href="/deck/${encodeURIComponent(meta.decks[chId])}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:10px;background:#2563eb;color:#fff;font-weight:700;font-size:13.5px;text-decoration:none">📄 打开本讲完整精讲（独立页）</a></div>` : ""}
+    <div class="guide-card">
+      <h3>① 这一章到底在讲什么（先看清家底）</h3>
+      <div class="kmap">
+        ${[...new Set((lec.map || []).map(m => m.group || "其他"))].map(g => `
+          <div class="kmap-group">
+            <div class="kmap-label">${esc(g)}</div>
+            <div class="kmap-cards">
+              ${(lec.map || []).filter(m => (m.group || "其他") === g).map(m => `<div class="kcard"><span class="kicon">${esc(m.icon || "•")}</span><div><div class="kname">${fmt(m.name)}</div><div class="kone">${fmt(m.one)}</div><span class="kpage">p.${m.page}</span></div></div>`).join("")}
+            </div>
+          </div>`).join("")}
+      </div>
+    </div>
+    <div class="guide-card">
+      <h3>② 换一种讲法：8 步走完整章</h3>
+      <div class="timeline">
+        ${(lec.lesson || []).map((step, i) => `<div class="titem"><div class="tnum">${esc(step.icon || String(i + 1))}</div><div class="tbody">
+          <h4>${fmt(step.h)}</h4>
+          ${(step.p || []).map(t => `<p class="guide-a">${fmt(t)}</p>`).join("")}
+          ${step.code ? `<pre class="tcode">${esc(step.code)}</pre>` : ""}
+          ${step.takeaway ? `<div class="tkey">记住：${fmt(step.takeaway)}</div>` : ""}
+        </div></div>`).join("")}
+      </div>
+    </div>
+    <div class="guide-card">
+      <h3>③ 考点清单：PPT 里最可能出的</h3>
+      <table class="guide-table"><thead><tr><th>考点</th><th>常见问法</th><th>答题要点</th><th>页码</th></tr></thead>
+      <tbody>${(lec.exam || []).map(e => `<tr><td><strong>${fmt(e.point)}</strong></td><td>${fmt(e.ask)}</td><td>${fmt(e.answer)}</td><td>p.${(e.pages || []).join("、")}</td></tr>`).join("")}</tbody></table>
+    </div>
+    ${(lec.skip || []).length ? `<div class="guide-card"><h3>④ 这些先别背（低优先）</h3><ul style="margin:0;padding-left:20px">${lec.skip.map(t => `<li style="margin:6px 0;font-size:14px;line-height:1.7">${fmt(t)}</li>`).join("")}</ul></div>` : ""}`;
+}
+
 /* ================= MODE & NAVIGATION ACTIONS ================= */
 function setMode(mode) {
   state.mode = mode;
   document.querySelectorAll(".mode-tabs button").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
   document.querySelectorAll(".view-panel").forEach(v => v.classList.toggle("active", v.id === `view-${mode}`));
+  if (mode === "lecture") renderLectureView();
+  if (mode === "guide") renderGuideView();
   if (mode === "map") renderMindMapView();
   if (mode === "sketch") renderSketchView();
   if (mode === "cheatsheet") renderCheatSheet();
@@ -2129,9 +2857,15 @@ function renderAll() {
     el("examBadge").hidden = false;
   }
   if (!meta.sketches?.length) el("tabSketch").hidden = true;
+  if (meta.tabSketchLabel) el("tabSketch").textContent = meta.tabSketchLabel;
+  if (meta.tabCheatLabel) el("tabCheat").textContent = meta.tabCheatLabel;
+  if (!meta.guides || !Object.keys(meta.guides).length) el("tabGuide").hidden = true;
+  if (!meta.lectures || !Object.keys(meta.lectures).length) el("tabLecture").hidden = true;
   renderSidebar();
   renderCenterStudy();
   renderRightPane();
+  if (state.mode === "lecture") renderLectureView();
+  if (state.mode === "guide") renderGuideView();
   if (state.mode === "map") renderMindMapView();
   if (state.mode === "sketch") renderSketchView();
   if (state.mode === "cheatsheet") renderCheatSheet();
@@ -2145,12 +2879,21 @@ function bindEvents() {
   });
 
   document.addEventListener("click", e => {
-    const btn = e.target.closest("[data-select-node],[data-open-node],[data-map-ch],[data-jump-map],[data-goto-page],[data-mcq],[data-del-note],[data-toggle-mask],[data-save-msg-draft],[data-expand-html],[data-open-html-tab],[data-toggle-html-code],[data-copy-html]");
+    if (e.target.closest(".jargon-term")) return;
+    const btn = e.target.closest("[data-select-node],[data-open-node],[data-map-ch],[data-guide-ch],[data-lecture-ch],[data-jump-map],[data-goto-page],[data-mcq],[data-del-note],[data-toggle-mask],[data-save-msg-draft],[data-expand-html],[data-open-html-tab],[data-toggle-html-code],[data-copy-html]");
     if (!btn) return;
     if (btn.dataset.selectNode) {
       selectNode(btn.dataset.selectNode);
     } else if (btn.dataset.openNode) {
       selectNode(btn.dataset.openNode, { page: btn.dataset.targetPage ? Number(btn.dataset.targetPage) : null, switchStudy: true });
+    } else if (btn.dataset.lectureCh) {
+      state.mapChapter = btn.dataset.lectureCh;
+      renderLectureView();
+      saveState();
+    } else if (btn.dataset.guideCh) {
+      state.mapChapter = btn.dataset.guideCh;
+      renderGuideView();
+      saveState();
     } else if (btn.dataset.mapCh) {
       state.mapChapter = btn.dataset.mapCh;
       renderMindMapView();

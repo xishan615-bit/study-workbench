@@ -24,6 +24,29 @@ Windows 可直接双击 `打开复习.cmd`。
 - **内置示例**：克隆后无须额外文件即可运行内置概率统计示例。
 - **接入你自己的课程（全本地、不入库）**：在工作区放入 `course.local.json` 与原课件 PDF，运行 `python -m study_workbench --pdf 你的课件.pdf` 即可渲染 `page-build/` 并生成本地复习台（`.gitignore` 默认忽略所有课程 PDF、渲染图、`course.local.json` 与个人学习记录）。
 
+## 给 AI 安装 Skills
+
+仓库里有两份可直接安装的技能，安装后你的 AI 就能按这套方法替你处理**自己的**课件：
+
+- `skills/study-workbench/SKILL.md` —— 把课程 PDF 变成思维导图复习工作台
+- `skills/lecture-deck/SKILL.md` —— 把**一份** PDF 变成一份独立精讲 HTML
+
+```powershell
+# 复制到你的 AI 技能目录（二选一，按你用的客户端）
+xcopy /E /I skills "%USERPROFILE%\.agents\skills"
+xcopy /E /I skills "%USERPROFILE%\.claude\skills"
+```
+
+装好后直接对 AI 说：
+「用 study-workbench 技能，根据我的 PDF 建一门课的复习工作台」
+或「用 lecture-deck 把这一份 PDF 做成精讲」。
+
+技能只包含方法、模板和脚本；**不包含任何课程资料**。别人把 `course.local.json` 和 PDF 放进自己的本地工作区就行。
+
+## 讲义生成器（lecture-deck）
+
+`lecture-deck/` 是与工作台配套的单文件讲义生成器：模板 + 构建脚本 + 校验 + 示例，运行方式见 [lecture-deck/README.md](lecture-deck/README.md)。
+
 ## 项目结构
 
 | 路径 | 内容 |
@@ -33,5 +56,7 @@ Windows 可直接双击 `打开复习.cmd`。
 | `study_workbench/lessons/` | 内置演示课程数据 |
 | `study_workbench/web/workbench.html` | 思维导图、同屏课件破译、黑话气泡、交互沙盘、作图特训与 A4 小抄前端 |
 | `tests/` | 状态持久化、问答上下文、课程加载与导出边界测试 |
+| `skills/` | 可安装的 AI 技能（study-workbench / lecture-deck） |
+| `lecture-deck/` | 单 PDF → 独立精讲 HTML 的模板、脚本、示例与测试 |
 
 详细编写规范见 [课程讲解编写指南](docs/lesson-authoring.md)，开发与验证说明见 [项目说明](docs/development.md)。
